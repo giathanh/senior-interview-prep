@@ -58,7 +58,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W1-B1-05 | System prompts | `B1-accessing-the-api/05-system-prompts.md` |  | ✅ |
 | W1-B1-06 | Temperature | `B1-accessing-the-api/06-temperature.md` | API mới: model mới không nhận temperature | ✅ |
 | W1-B1-07 | Response streaming | `B1-accessing-the-api/07-response-streaming.md` |  | ✅ |
-| W1-B1-08 | Structured data | `B1-accessing-the-api/08-structured-data.md` | API mới: dùng structured outputs, không prefill | ⬜ |
+| W1-B1-08 | Structured data | `B1-accessing-the-api/08-structured-data.md` | API mới: dùng structured outputs, không prefill | ✅ |
 
 ## Nhóm B2
 
