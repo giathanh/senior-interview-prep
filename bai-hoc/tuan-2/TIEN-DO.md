@@ -92,3 +92,16 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Tiếp tục **Nhóm B4-2** (`W2-B4-07` → `W2-B4-12`), không làm sang nhóm C.
   - Các đường dẫn `docs.anthropic.com` hiện chuyển hướng sang `platform.claude.com/docs/en/agents-and-tools/tool-use/...` (có sẵn bản `.md`).
   - Lưu ý API 11/2026 cho B4-2: `W2-B4-10` nhấn mạnh `eager_input_streaming`; `W2-B4-12` dùng `web_search_20260209`; mọi code dùng `claude-opus-5-5` và giữ nguyên `response.content` (bao gồm khối `thinking`).
+
+### 2026-11-27 · Nhóm B4-2
+
+- **Đã xong (6/6):** `W2-B4-07`, `W2-B4-08`, `W2-B4-09`, `W2-B4-10`, `W2-B4-11`, `W2-B4-12`.
+- **Bài ⚠️:** Không có. Cả 6 bài đều đọc được trực tiếp bài giảng trên `academy.claude.com` và đối chiếu tài liệu 11/2026 trên `platform.claude.com`.
+- **Thuật ngữ mới đề xuất:**
+  - `fine-grained tool streaming` → `fine-grained tool streaming`: Truyền mảnh JSON tham số công cụ ngay khi sinh bằng `eager_input_streaming: true`, bỏ đệm và kiểm tra cú pháp phía server.
+  - `dynamic filtering` → `dynamic filtering (lọc động)`: Cơ chế trong `web_search_20260209` tự lọc kết quả tìm kiếm bằng mã trước khi đưa vào context window.
+  - `pause_turn` → `pause_turn`: Giá trị `stop_reason` khi vòng lặp tool phía server tạm dừng và cần gửi lại nguyên tin nhắn `assistant` để chạy tiếp.
+- **Việc phiên sau cần biết:**
+  - Tiếp tục **Nhóm C** (`W2-C01` → `W2-C08`, khoá `tool-use-with-the-messages-api`), không làm sang nhóm D.
+  - Có 2 bài trùng (**↪**, viết ngắn 100–250 từ theo mẫu bài trùng): `W2-C04` (↪ `../B4-tool-use/10-fine-grained-tool-calling.md`, bổ sung phần tự kiểm tra input) và `W2-C06` (↪ `../B4-tool-use/12-the-web-search-tool.md`, bổ sung `allowed_domains`).
+  - Lưu ý API 11/2026 cho Nhóm C: `W2-C02` nhấn mạnh `tool_choice` kiểu `any`/ép một tool cụ thể trả lỗi 400 trên `claude-opus-5-5` và `claude-sonnet-5-5` (dùng `auto` kết hợp `strict: true`); `W2-C07` dùng `computer_toolset_20260801`.
