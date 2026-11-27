@@ -43,7 +43,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W1-A08 | Skills | `A-claude-platform-101/08-skills.md` | Giới thiệu. Chi tiết ở tuần 3 (I) | ✅ |
 | W1-A09 | MCP | `A-claude-platform-101/09-mcp.md` | Giới thiệu. Chi tiết ở tuần 3 (B7, F) | ✅ |
 | W1-A10 | Context management | `A-claude-platform-101/10-context-management.md` |  | ✅ |
-| W1-A11 | What are managed agents? | `A-claude-platform-101/11-what-are-managed-agents.md` | Managed Agents đang beta | ⬜ |
+| W1-A11 | What are managed agents? | `A-claude-platform-101/11-what-are-managed-agents.md` | Managed Agents đang beta | ✅ |
 | W1-A12 | Building your first managed agent | `A-claude-platform-101/12-building-your-first-managed-agent.md` |  | ⬜ |
 | W1-A13 | Building with Claude Code | `A-claude-platform-101/13-building-with-claude-code.md` | Giới thiệu. Chi tiết ở tuần 4 (J, K) | ⬜ |
 
