@@ -26,7 +26,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W2-B4-01 | Introducing tool use | `B4-tool-use/01-introducing-tool-use.md` | Bài chính về tool use | ⬜ |
+| W2-B4-01 | Introducing tool use | `B4-tool-use/01-introducing-tool-use.md` | Bài chính về tool use | ✅ |
 | W2-B4-02 | Project overview | `B4-tool-use/02-project-overview.md` |  | ⬜ |
 | W2-B4-03 | Tool functions | `B4-tool-use/03-tool-functions.md` |  | ⬜ |
 | W2-B4-04 | Tool schemas | `B4-tool-use/04-tool-schemas.md` |  | ⬜ |
