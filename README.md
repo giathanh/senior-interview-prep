@@ -11,6 +11,7 @@ Tài liệu tự ôn gồm hai lộ trình chạy song song:
 |---|---|
 | [`index.html`](index.html) | Checklist tương tác: đánh dấu tiến độ và đọc tóm tắt từng bài học. Mở trực tiếp bằng trình duyệt, tiến độ lưu trong trình duyệt đó. |
 | [`docs/claude-dev-tuan-1.md`](docs/claude-dev-tuan-1.md) | Tóm tắt chi tiết tuần 1 lộ trình Claude Developer, kèm code mẫu chatbot có streaming |
+| [`docs/claude-dev-tuan-2.md`](docs/claude-dev-tuan-2.md) | Tóm tắt chi tiết tuần 2: tool use, structured outputs, prompt engineering, kèm code mẫu app có 2 tool |
 
 Bản checklist trên Claude (lưu tiến độ theo tài khoản): https://claude.ai/artifact/K2QyQRQqtzm57zTreb6be8
 
