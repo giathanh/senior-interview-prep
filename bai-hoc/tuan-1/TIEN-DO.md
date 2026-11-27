@@ -64,7 +64,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W1-B2-01 | Prompt evaluation | `B2-prompt-evaluation/01-prompt-evaluation.md` |  | ⬜ |
+| W1-B2-01 | Prompt evaluation | `B2-prompt-evaluation/01-prompt-evaluation.md` |  | ✅ |
 | W1-B2-02 | A typical eval workflow | `B2-prompt-evaluation/02-a-typical-eval-workflow.md` |  | ⬜ |
 | W1-B2-03 | Generating test datasets | `B2-prompt-evaluation/03-generating-test-datasets.md` |  | ⬜ |
 | W1-B2-04 | Running the eval | `B2-prompt-evaluation/04-running-the-eval.md` |  | ⬜ |
