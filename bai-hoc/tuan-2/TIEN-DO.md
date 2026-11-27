@@ -42,7 +42,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W2-B4-09 | Using multiple tools | `B4-tool-use/09-using-multiple-tools.md` |  | ✅ |
 | W2-B4-10 | Fine grained tool calling | `B4-tool-use/10-fine-grained-tool-calling.md` | eager_input_streaming | ✅ |
 | W2-B4-11 | The text edit tool | `B4-tool-use/11-the-text-edit-tool.md` |  | ✅ |
-| W2-B4-12 | The web search tool | `B4-tool-use/12-the-web-search-tool.md` | API mới: web_search_20260209 | ⬜ |
+| W2-B4-12 | The web search tool | `B4-tool-use/12-the-web-search-tool.md` | API mới: web_search_20260209 | ✅ |
 
 ## Nhóm C
 
