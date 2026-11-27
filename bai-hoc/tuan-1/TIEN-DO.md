@@ -175,3 +175,17 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
 - **Việc phiên sau cần biết:**
   - Nhóm tiếp theo là **B3** (`W1-B3-01` → `W1-B3-05`, 5 bài — *Prompt engineering*). Lưu ý `W1-B3-01` là bài chính về kỹ thuật prompt (tuần 2 nhóm D không lặp lại).
   - Cả 6 bài nhóm B2 đều viết từ tài liệu chính thức `platform.claude.com/docs/en/test-and-evaluate/develop-tests` và `platform.claude.com/cookbook/misc-building-evals` (do trang khoá học cần đăng nhập), qua kiểm tra 400–900 từ không tính code (865–900 từ), `py_compile` (Python 3.9.6) cho 4 bài có code (`B2-03` → `B2-06`) và HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-11-27 · Nhóm B3
+
+- **Bài đã xong:** W1-B3-01, W1-B3-02, W1-B3-03, W1-B3-04, W1-B3-05 (5/5 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `prompt engineering`: kỹ thuật thiết kế và tinh chỉnh prompt để đạt đầu ra ổn định theo tiêu chí.
+  - `few-shot / multishot prompting`: đưa vài ví dụ mẫu (khuyến nghị 3–5) vào prompt để định hướng định dạng, giọng văn và phân loại.
+  - `zero-shot / one-shot`: gọi model không kèm ví dụ (`zero-shot`) hoặc kèm 1 ví dụ (`one-shot`).
+  - `prompt chaining`: tách tác vụ phức tạp thành chuỗi nhiều prompt nhỏ nối tiếp nhau.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B5** (`W1-B5-01` → `W1-B5-07`, 7 bài — *RAG & agentic search*).
+  - Lưu ý riêng cho `W1-B5-03` (*Text embeddings*): Anthropic không có API embedding riêng; kiểm tra tài liệu chính thức (ví dụ Voyage AI) và ghi rõ nhà cung cấp dùng trong bài.
+  - Cả 5 bài nhóm B3 đều viết từ tài liệu chính thức `platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview` và `claude-prompting-best-practices` (do trang khoá học cần đăng nhập), qua kiểm tra 400–900 từ không tính code (793–900 từ), `py_compile` (Python 3.9.6) cho 4 bài có code (`B3-02` → `B3-05`) và HTTP 200 cho toàn bộ link nguồn.
