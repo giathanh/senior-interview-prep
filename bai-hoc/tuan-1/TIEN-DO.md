@@ -132,3 +132,19 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Trang `academy.claude.com/courses/claude-platform-101` yêu cầu đăng nhập để xem bài giảng, nên cả 6 bài nhóm A-1 được viết từ tài liệu chính thức `platform.claude.com/docs/en/` (hỗ trợ hậu tố `.md` đọc trực tiếp, cập nhật 11/2026) và đã ghi rõ trong mục Nguồn.
   - Môi trường có `python3` 3.9.6: khi viết ví dụ code, tránh cú pháp `match`/`case` (3.10+) để qua `py_compile`.
   - Lưu ý review cuối tuần: W1-A01 có khoảng 1064 token tách theo khoảng trắng (gồm markdown), hơi vượt ngưỡng 900 từ trước khi bật kiểm tra tự động; W1-A02 → W1-A06 đều trong khoảng 795–866 từ.
+
+### 2026-11-27 · Nhóm A-2
+
+- **Bài đã xong:** W1-A07, W1-A08, W1-A09, W1-A10, W1-A11, W1-A12, W1-A13 (7/7 ✅; hoàn tất toàn bộ khoá A — Claude Platform 101).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `progressive disclosure`: nạp thông tin theo từng cấp độ khi cần (trong Agent Skills: metadata → `SKILL.md` → tài nguyên/script).
+  - `context rot`: hiện tượng suy giảm độ chính xác và khả năng truy xuất khi ngữ cảnh quá dài và nhiều nhiễu.
+  - `compaction`: nén ngữ cảnh bằng cách thay các lượt hội thoại cũ bằng bản tóm tắt phía server.
+  - `context editing`: chỉnh sửa ngữ cảnh phía server (như xoá `tool_result` hoặc `thinking` cũ) mà không cần sửa lịch sử ở client.
+  - `Zero Data Retention (ZDR)`: chế độ không lưu giữ dữ liệu sau khi xử lý request.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B1** (`W1-B1-01` → `W1-B1-08`, 8 bài — khoá *Building with the Claude API*, module 1).
+  - Lưu ý bài trùng `W1-B1-03` (`↪ W1-A02`): chỉ viết 100–250 từ theo mẫu bài trùng và link tương đối về `../A-claude-platform-101/02-your-first-api-call.md`.
+  - Lưu ý API hiện hành cho nhóm B1: `W1-B1-06` (model mới không nhận `temperature`/`top_p`/`top_k`, trả lỗi 400) và `W1-B1-08` (dùng structured outputs `output_config.format` hoặc `client.messages.parse`, không dùng assistant prefill).
+  - Cả 7 bài nhóm A-2 đều qua kiểm tra 400–900 từ không tính code (817–881 từ), `py_compile` (Python 3.9.6) cho các bài có code (W1-A07, A08, A09, A10, A12) và HTTP 200 cho toàn bộ link nguồn.
