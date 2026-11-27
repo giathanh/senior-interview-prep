@@ -87,7 +87,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 |---|---|---|---|---|
 | W1-B5-01 | Introducing Retrieval Augmented Generation | `B5-rag-agentic-search/01-introducing-retrieval-augmented-generation.md` |  | ✅ |
 | W1-B5-02 | Text chunking strategies | `B5-rag-agentic-search/02-text-chunking-strategies.md` |  | ✅ |
-| W1-B5-03 | Text embeddings | `B5-rag-agentic-search/03-text-embeddings.md` | Anthropic không có API embedding, ghi rõ bài gốc dùng nhà cung cấp nào | ⬜ |
+| W1-B5-03 | Text embeddings | `B5-rag-agentic-search/03-text-embeddings.md` | Anthropic không có API embedding, ghi rõ bài gốc dùng nhà cung cấp nào | ✅ |
 | W1-B5-04 | The full RAG flow | `B5-rag-agentic-search/04-the-full-rag-flow.md` |  | ⬜ |
 | W1-B5-05 | Implementing the RAG flow | `B5-rag-agentic-search/05-implementing-the-rag-flow.md` |  | ⬜ |
 | W1-B5-06 | BM25 lexical search | `B5-rag-agentic-search/06-bm25-lexical-search.md` |  | ⬜ |
