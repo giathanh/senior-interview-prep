@@ -54,7 +54,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W2-C04 | Streaming tool calls: No more frozen spinners | `C-tool-use-messages-api/04-streaming-tool-calls-no-more-frozen-spinners.md` | ↪ W2-B4-10, bổ sung phần tự kiểm tra input | ✅ |
 | W2-C05 | Code execution: Claude runs the code it writes | `C-tool-use-messages-api/05-code-execution-claude-runs-the-code-it-writes.md` |  | ✅ |
 | W2-C06 | Web search: Answers from the sites you trust | `C-tool-use-messages-api/06-web-search-answers-from-the-sites-you-trust.md` | ↪ W2-B4-12, bổ sung allowed_domains | ✅ |
-| W2-C07 | Computer use: Automate desktop software with no API | `C-tool-use-messages-api/07-computer-use-automate-desktop-software-with-no-api.md` | API mới: computer_toolset_20260801 | ⬜ |
+| W2-C07 | Computer use: Automate desktop software with no API | `C-tool-use-messages-api/07-computer-use-automate-desktop-software-with-no-api.md` | API mới: computer_toolset_20260801 | ✅ |
 | W2-C08 | Cut the cost of tool-heavy workflows | `C-tool-use-messages-api/08-cut-the-cost-of-tool-heavy-workflows.md` |  | ⬜ |
 
 ## Nhóm D
