@@ -33,7 +33,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W1-A03 | Choosing the right model | `A-claude-platform-101/03-choosing-the-right-model.md` |  | ✅ |
 | W1-A04 | The agent loop explained | `A-claude-platform-101/04-the-agent-loop-explained.md` |  | ✅ |
 | W1-A05 | What is tool use? | `A-claude-platform-101/05-what-is-tool-use.md` | Giới thiệu ngắn. Chi tiết ở tuần 2 (B4, C) | ✅ |
-| W1-A06 | What is thinking? | `A-claude-platform-101/06-what-is-thinking.md` | API mới: adaptive thinking, không dùng budget_tokens | ⬜ |
+| W1-A06 | What is thinking? | `A-claude-platform-101/06-what-is-thinking.md` | API mới: adaptive thinking, không dùng budget_tokens | ✅ |
 
 ## Nhóm A-2
 
