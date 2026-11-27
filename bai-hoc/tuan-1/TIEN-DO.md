@@ -75,7 +75,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W1-B3-01 | Prompt engineering | `B3-prompt-engineering/01-prompt-engineering.md` | Bài chính về kỹ thuật prompt. Tuần 2 (D) không lặp lại | ⬜ |
+| W1-B3-01 | Prompt engineering | `B3-prompt-engineering/01-prompt-engineering.md` | Bài chính về kỹ thuật prompt. Tuần 2 (D) không lặp lại | ✅ |
 | W1-B3-02 | Being clear and direct | `B3-prompt-engineering/02-being-clear-and-direct.md` |  | ⬜ |
 | W1-B3-03 | Being specific | `B3-prompt-engineering/03-being-specific.md` |  | ⬜ |
 | W1-B3-04 | Structure with XML tags | `B3-prompt-engineering/04-structure-with-xml-tags.md` |  | ⬜ |
