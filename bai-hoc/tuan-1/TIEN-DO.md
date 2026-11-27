@@ -162,3 +162,16 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Nhóm tiếp theo là **B2** (`W1-B2-01` → `W1-B2-06`, 6 bài — *Prompt evaluation*).
   - Trang `academy.claude.com/courses/building-with-the-claude-api` yêu cầu đăng nhập để xem nội dung bài giảng, nên cả 8 bài nhóm B1 đều viết từ tài liệu chính thức `platform.claude.com/docs/en/` và đã ghi chú rõ trong mục Nguồn.
   - Cả 8 bài đều qua kiểm tra độ dài (7 bài thường: 807–882 từ không tính code; bài trùng `W1-B1-03`: 225 từ kèm link tương đối hợp lệ), `py_compile` (Python 3.9.6) cho các bài có code (`B1-02`, `B1-04`, `B1-05`, `B1-06`, `B1-07`, `B1-08`) và HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-11-27 · Nhóm B2
+
+- **Bài đã xong:** W1-B2-01, W1-B2-02, W1-B2-03, W1-B2-04, W1-B2-05, W1-B2-06 (6/6 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `rubric`: thang tiêu chí chấm điểm rõ ràng cho LLM judge hoặc chuyên gia.
+  - `held-out test set`: tập kiểm thử giữ kín, chỉ dùng xác nhận lần cuối để tránh overfitting (học tủ).
+  - `synthetic data`: dữ liệu kiểm thử tổng hợp do model sinh ra từ tập ví dụ hạt giống.
+  - `hybrid grading`: chấm điểm hai tầng kết hợp code-based (lọc nhanh cú pháp/ràng buộc cứng) và LLM judge (đánh giá chất lượng nội dung).
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B3** (`W1-B3-01` → `W1-B3-05`, 5 bài — *Prompt engineering*). Lưu ý `W1-B3-01` là bài chính về kỹ thuật prompt (tuần 2 nhóm D không lặp lại).
+  - Cả 6 bài nhóm B2 đều viết từ tài liệu chính thức `platform.claude.com/docs/en/test-and-evaluate/develop-tests` và `platform.claude.com/cookbook/misc-building-evals` (do trang khoá học cần đăng nhập), qua kiểm tra 400–900 từ không tính code (865–900 từ), `py_compile` (Python 3.9.6) cho 4 bài có code (`B2-03` → `B2-06`) và HTTP 200 cho toàn bộ link nguồn.
