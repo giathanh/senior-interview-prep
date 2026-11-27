@@ -28,7 +28,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W1-A01 | What is the Claude Platform? | `A-claude-platform-101/01-what-is-the-claude-platform.md` |  | ⬜ |
+| W1-A01 | What is the Claude Platform? | `A-claude-platform-101/01-what-is-the-claude-platform.md` |  | ✅ |
 | W1-A02 | Your first API call | `A-claude-platform-101/02-your-first-api-call.md` | Bài chính về request đầu tiên. W1-B1-03 trỏ về đây | ⬜ |
 | W1-A03 | Choosing the right model | `A-claude-platform-101/03-choosing-the-right-model.md` |  | ⬜ |
 | W1-A04 | The agent loop explained | `A-claude-platform-101/04-the-agent-loop-explained.md` |  | ⬜ |
