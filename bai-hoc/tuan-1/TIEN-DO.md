@@ -91,7 +91,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W1-B5-04 | The full RAG flow | `B5-rag-agentic-search/04-the-full-rag-flow.md` |  | ✅ |
 | W1-B5-05 | Implementing the RAG flow | `B5-rag-agentic-search/05-implementing-the-rag-flow.md` |  | ✅ |
 | W1-B5-06 | BM25 lexical search | `B5-rag-agentic-search/06-bm25-lexical-search.md` |  | ✅ |
-| W1-B5-07 | A Multi-Index RAG pipeline | `B5-rag-agentic-search/07-a-multi-index-rag-pipeline.md` |  | ⬜ |
+| W1-B5-07 | A Multi-Index RAG pipeline | `B5-rag-agentic-search/07-a-multi-index-rag-pipeline.md` |  | ✅ |
 
 ## Nhóm B6
 
