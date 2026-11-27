@@ -189,3 +189,22 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Nhóm tiếp theo là **B5** (`W1-B5-01` → `W1-B5-07`, 7 bài — *RAG & agentic search*).
   - Lưu ý riêng cho `W1-B5-03` (*Text embeddings*): Anthropic không có API embedding riêng; kiểm tra tài liệu chính thức (ví dụ Voyage AI) và ghi rõ nhà cung cấp dùng trong bài.
   - Cả 5 bài nhóm B3 đều viết từ tài liệu chính thức `platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview` và `claude-prompting-best-practices` (do trang khoá học cần đăng nhập), qua kiểm tra 400–900 từ không tính code (793–900 từ), `py_compile` (Python 3.9.6) cho 4 bài có code (`B3-02` → `B3-05`) và HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-11-27 · Nhóm B5
+
+- **Bài đã xong:** W1-B5-01, W1-B5-02, W1-B5-03, W1-B5-04, W1-B5-05, W1-B5-06, W1-B5-07 (7/7 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `chunk overlap`: độ chồng lấp giữa hai đoạn liên tiếp khi chia đoạn để không đứt ý tại điểm cắt.
+  - `vector store`: kho lưu trữ vector embedding và metadata phục vụ tìm kiếm lân cận gần nhất.
+  - `cosine similarity`: độ tương đồng cosin đo góc giữa hai vector ngữ nghĩa (trùng với tích vô hướng khi vector chuẩn hoá độ dài 1).
+  - `BM25 (Best Matching 25)`: thuật toán xếp hạng tìm kiếm từ khoá (`lexical search`) cải tiến từ TF-IDF bằng bão hoà tần suất và chuẩn hoá độ dài.
+  - `hybrid search`: tìm kiếm kết hợp song song chỉ mục ngữ nghĩa (embedding) và chỉ mục từ khoá (BM25).
+  - `Reciprocal Rank Fusion (RRF)`: kỹ thuật hợp nhất danh sách xếp hạng từ nhiều chỉ mục theo thứ hạng (`1 / (k + rank)`), không lệ thuộc thang điểm thô.
+  - `reranking`: bước chấm điểm lại tập ứng viên rộng để lọc ra top-K đoạn liên quan nhất trước khi đưa vào prompt.
+  - `Contextual Retrieval`: kỹ thuật gắn ngữ cảnh ngắn vào đầu mỗi đoạn trước khi tạo embedding và lập chỉ mục BM25.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B6** (`W1-B6-01` → `W1-B6-08`, 8 bài — *Features of Claude*).
+  - Lưu ý đặc biệt cho nhóm B6: `W1-B6-01` bổ sung cho `W1-A06` không lặp lại (dùng `adaptive thinking`, không `budget_tokens`); `W1-B6-04` (Citations không dùng chung với structured outputs); `W1-B6-05` là bài chính về prompt caching; `W1-B6-08` (Files API đã ra khỏi beta, `client.files.*` không cần beta header).
+  - Bài `W1-B5-03` đã nêu rõ Anthropic không có API embedding riêng và minh hoạ bằng Voyage AI (MongoDB Atlas Embedding API, thế hệ `voyage-4*`, `input_type="document"`/`"query"`) theo tài liệu chính thức `platform.claude.com/docs/en/build-with-claude/embeddings`.
+  - Cả 7 bài nhóm B5 đều viết từ tài liệu chính thức (`embeddings`, `search-results`, `anthropic.com/research/contextual-retrieval`, Claude Cookbook; do trang khoá học cần đăng nhập), qua kiểm tra 400–900 từ không tính code (757–878 từ), `py_compile` (Python 3.9.6) cho 5 bài có code (`B5-02`, `B5-03`, `B5-05`, `B5-06`, `B5-07`) và HTTP 200 cho toàn bộ link nguồn.
