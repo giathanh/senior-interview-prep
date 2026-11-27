@@ -79,3 +79,16 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
 
 <!-- Thêm mục mới bên dưới dòng này -->
+
+### 2026-11-27 · Nhóm B4-1
+
+- **Đã xong (6/6):** `W2-B4-01`, `W2-B4-02`, `W2-B4-03`, `W2-B4-04`, `W2-B4-05`, `W2-B4-06`.
+- **Bài ⚠️:** Không có. Cả 6 bài đều đọc được trực tiếp trang bài giảng gốc trên `academy.claude.com` và đối chiếu tài liệu chính thức trên `platform.claude.com`.
+- **Thuật ngữ mới đề xuất:**
+  - `client tool` → `client tool (công cụ phía client)`: Công cụ do ứng dụng của bạn thực thi sau khi Claude trả về khối `tool_use`.
+  - `tool function` → `tool function (hàm công cụ)`: Hàm nghiệp vụ thuần trong ứng dụng chạy khi xử lý yêu cầu gọi công cụ.
+  - `strict tool use` → `strict tool use`: Chế độ `strict: true` trên định nghĩa tool, bắt buộc `additionalProperties: false` để đầu vào khớp tuyệt đối JSON schema.
+- **Việc phiên sau cần biết:**
+  - Tiếp tục **Nhóm B4-2** (`W2-B4-07` → `W2-B4-12`), không làm sang nhóm C.
+  - Các đường dẫn `docs.anthropic.com` hiện chuyển hướng sang `platform.claude.com/docs/en/agents-and-tools/tool-use/...` (có sẵn bản `.md`).
+  - Lưu ý API 11/2026 cho B4-2: `W2-B4-10` nhấn mạnh `eager_input_streaming`; `W2-B4-12` dùng `web_search_20260209`; mọi code dùng `claude-opus-5-5` và giữ nguyên `response.content` (bao gồm khối `thinking`).
