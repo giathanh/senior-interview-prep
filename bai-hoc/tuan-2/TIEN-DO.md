@@ -30,7 +30,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W2-B4-02 | Project overview | `B4-tool-use/02-project-overview.md` |  | ✅ |
 | W2-B4-03 | Tool functions | `B4-tool-use/03-tool-functions.md` |  | ✅ |
 | W2-B4-04 | Tool schemas | `B4-tool-use/04-tool-schemas.md` |  | ✅ |
-| W2-B4-05 | Handling message blocks | `B4-tool-use/05-handling-message-blocks.md` |  | ⬜ |
+| W2-B4-05 | Handling message blocks | `B4-tool-use/05-handling-message-blocks.md` |  | ✅ |
 | W2-B4-06 | Sending tool results | `B4-tool-use/06-sending-tool-results.md` | Nhấn mạnh tool_use_id và is_error | ⬜ |
 
 ## Nhóm B4-2
