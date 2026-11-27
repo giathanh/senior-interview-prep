@@ -52,7 +52,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
 | W1-B1-01 | Accessing the API | `B1-accessing-the-api/01-accessing-the-api.md` |  | ✅ |
-| W1-B1-02 | Getting an API key | `B1-accessing-the-api/02-getting-an-api-key.md` | Nhấn mạnh cách giữ key an toàn | ⬜ |
+| W1-B1-02 | Getting an API key | `B1-accessing-the-api/02-getting-an-api-key.md` | Nhấn mạnh cách giữ key an toàn | ✅ |
 | W1-B1-03 | Making a request | `B1-accessing-the-api/03-making-a-request.md` | ↪ W1-A02 | ⬜ |
 | W1-B1-04 | Multi-turn conversations | `B1-accessing-the-api/04-multi-turn-conversations.md` |  | ⬜ |
 | W1-B1-05 | System prompts | `B1-accessing-the-api/05-system-prompts.md` |  | ⬜ |
