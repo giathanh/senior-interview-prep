@@ -148,3 +148,17 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Lưu ý bài trùng `W1-B1-03` (`↪ W1-A02`): chỉ viết 100–250 từ theo mẫu bài trùng và link tương đối về `../A-claude-platform-101/02-your-first-api-call.md`.
   - Lưu ý API hiện hành cho nhóm B1: `W1-B1-06` (model mới không nhận `temperature`/`top_p`/`top_k`, trả lỗi 400) và `W1-B1-08` (dùng structured outputs `output_config.format` hoặc `client.messages.parse`, không dùng assistant prefill).
   - Cả 7 bài nhóm A-2 đều qua kiểm tra 400–900 từ không tính code (817–881 từ), `py_compile` (Python 3.9.6) cho các bài có code (W1-A07, A08, A09, A10, A12) và HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-11-27 · Nhóm B1
+
+- **Bài đã xong:** W1-B1-01, W1-B1-02, W1-B1-03 (↪ W1-A02), W1-B1-04, W1-B1-05, W1-B1-06, W1-B1-07, W1-B1-08 (8/8 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `Workload Identity Federation (WIF)`: cơ chế trao đổi token ngắn hạn từ nhà cung cấp định danh cloud/CI thay cho API key tĩnh.
+  - `Server-Sent Events (SSE)`: giao thức đẩy sự kiện một chiều từ server về client dùng trong streaming.
+  - `constrained decoding`: giải mã ràng buộc theo ngữ pháp để ép đầu ra tuân thủ JSON Schema.
+  - `prefill`: kỹ thuật điền sẵn đầu lượt `assistant` để ép định dạng (đã loại bỏ trên các model mới).
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B2** (`W1-B2-01` → `W1-B2-06`, 6 bài — *Prompt evaluation*).
+  - Trang `academy.claude.com/courses/building-with-the-claude-api` yêu cầu đăng nhập để xem nội dung bài giảng, nên cả 8 bài nhóm B1 đều viết từ tài liệu chính thức `platform.claude.com/docs/en/` và đã ghi chú rõ trong mục Nguồn.
+  - Cả 8 bài đều qua kiểm tra độ dài (7 bài thường: 807–882 từ không tính code; bài trùng `W1-B1-03`: 225 từ kèm link tương đối hợp lệ), `py_compile` (Python 3.9.6) cho các bài có code (`B1-02`, `B1-04`, `B1-05`, `B1-06`, `B1-07`, `B1-08`) và HTTP 200 cho toàn bộ link nguồn.
