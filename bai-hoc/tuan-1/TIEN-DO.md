@@ -117,3 +117,18 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
 
 <!-- Thêm mục mới bên dưới dòng này -->
+
+### 2026-11-27 · Nhóm A-1
+
+- **Bài đã xong:** W1-A01, W1-A02, W1-A03, W1-A04, W1-A05, W1-A06 (6/6 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `Managed Agents`: hạ tầng agent dựng sẵn do Anthropic quản lý.
+  - `strict tool use` (`strict: true`): chế độ ép tham số tool khớp chính xác JSON Schema.
+  - `interleaved thinking`: suy luận xen kẽ giữa các lượt gọi tool.
+  - `thinking signature`: chuỗi mã hoá phần suy luận cần giữ nguyên khi gửi lại trong hội thoại nhiều lượt.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **A-2** (W1-A07 → W1-A13).
+  - Trang `academy.claude.com/courses/claude-platform-101` yêu cầu đăng nhập để xem bài giảng, nên cả 6 bài nhóm A-1 được viết từ tài liệu chính thức `platform.claude.com/docs/en/` (hỗ trợ hậu tố `.md` đọc trực tiếp, cập nhật 11/2026) và đã ghi rõ trong mục Nguồn.
+  - Môi trường có `python3` 3.9.6: khi viết ví dụ code, tránh cú pháp `match`/`case` (3.10+) để qua `py_compile`.
+  - Lưu ý review cuối tuần: W1-A01 có khoảng 1064 token tách theo khoảng trắng (gồm markdown), hơi vượt ngưỡng 900 từ trước khi bật kiểm tra tự động; W1-A02 → W1-A06 đều trong khoảng 795–866 từ.
