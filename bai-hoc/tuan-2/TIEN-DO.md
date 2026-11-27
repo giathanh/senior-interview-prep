@@ -105,3 +105,16 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Tiếp tục **Nhóm C** (`W2-C01` → `W2-C08`, khoá `tool-use-with-the-messages-api`), không làm sang nhóm D.
   - Có 2 bài trùng (**↪**, viết ngắn 100–250 từ theo mẫu bài trùng): `W2-C04` (↪ `../B4-tool-use/10-fine-grained-tool-calling.md`, bổ sung phần tự kiểm tra input) và `W2-C06` (↪ `../B4-tool-use/12-the-web-search-tool.md`, bổ sung `allowed_domains`).
   - Lưu ý API 11/2026 cho Nhóm C: `W2-C02` nhấn mạnh `tool_choice` kiểu `any`/ép một tool cụ thể trả lỗi 400 trên `claude-opus-5-5` và `claude-sonnet-5-5` (dùng `auto` kết hợp `strict: true`); `W2-C07` dùng `computer_toolset_20260801`.
+
+### 2026-11-27 · Nhóm C
+
+- **Đã xong (8/8):** `W2-C01`, `W2-C02`, `W2-C03`, `W2-C04` (↪ `W2-B4-10`), `W2-C05`, `W2-C06` (↪ `W2-B4-12`), `W2-C07`, `W2-C08`.
+- **Bài ⚠️:** Không có. Cả 8 bài đều đọc được trực tiếp trang bài giảng trên `academy.claude.com/courses/tool-use-with-the-messages-api` và đối chiếu tài liệu chính thức 11/2026 trên `platform.claude.com`.
+- **Thuật ngữ mới đề xuất:**
+  - `grammar-constrained sampling` → `grammar-constrained sampling (lấy mẫu ràng buộc theo văn phạm)`: Cơ chế API biên dịch JSON Schema thành văn phạm để chỉ cho phép mô hình chọn token khớp lược đồ khi bật `strict: true`.
+  - `client toolset` → `client toolset`: Một mục khai báo gộp nhiều công cụ thành viên chạy phía client (như `computer_toolset_20260801`, không có `name`, nhận diện qua `toolset_name`).
+  - `programmatic tool calling` → `programmatic tool calling (gọi công cụ qua kịch bản)`: Chế độ Claude viết kịch bản chạy trong container `code_execution` để gọi các công cụ có `allowed_callers`, giữ kết quả trung gian ngoài ngữ cảnh Claude.
+  - `automatic caching` → `automatic caching`: Đặt một `cache_control` ở cấp ngoài cùng của request để API tự di chuyển điểm lưu đệm theo lịch sử hội thoại.
+- **Việc phiên sau cần biết:**
+  - Tiếp tục **Nhóm D** (`W2-D01` → `W2-D06`, thư mục `D-prompt-engineering-docs/`, nguồn từ tài liệu chính thức `platform.claude.com/docs/en/...` — lưu ý `docs.anthropic.com` chuyển hướng sang `platform.claude.com` có sẵn bản `.md`). Không làm sang Nhóm OT trong cùng phiên.
+  - Lưu ý nội dung cho Nhóm D: `W2-D01` tránh lặp lại nội dung `W1-B3`; `W2-D06` cần bám sát API 11/2026 cho model mới (`thinking: {type: "adaptive"}`, không dùng `budget_tokens` hay `temperature`/`top_p`/`top_k`, điều khiển độ sâu suy luận bằng `output_config.effort`, không dùng prefill mà dùng structured outputs).
