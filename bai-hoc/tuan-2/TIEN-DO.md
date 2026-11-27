@@ -48,7 +48,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W2-C01 | Creating tools that Claude picks | `C-tool-use-messages-api/01-creating-tools-that-claude-picks.md` |  | ⬜ |
+| W2-C01 | Creating tools that Claude picks | `C-tool-use-messages-api/01-creating-tools-that-claude-picks.md` |  | ✅ |
 | W2-C02 | Strict tool use: Stop rejecting your own calls | `C-tool-use-messages-api/02-strict-tool-use-stop-rejecting-your-own-calls.md` | API mới: tool_choice any/tool lỗi 400 trên Opus 5.5, Sonnet 5.5 | ⬜ |
 | W2-C03 | Parallel tool calling: Cut the latency | `C-tool-use-messages-api/03-parallel-tool-calling-cut-the-latency.md` |  | ⬜ |
 | W2-C04 | Streaming tool calls: No more frozen spinners | `C-tool-use-messages-api/04-streaming-tool-calls-no-more-frozen-spinners.md` | ↪ W2-B4-10, bổ sung phần tự kiểm tra input | ⬜ |
