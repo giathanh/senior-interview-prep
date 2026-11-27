@@ -13,6 +13,7 @@ Tài liệu tự ôn gồm hai lộ trình chạy song song:
 | [`docs/claude-dev-tuan-1.md`](docs/claude-dev-tuan-1.md) | Tóm tắt chi tiết tuần 1 lộ trình Claude Developer, kèm code mẫu chatbot có streaming |
 | [`docs/claude-dev-tuan-2.md`](docs/claude-dev-tuan-2.md) | Tóm tắt chi tiết tuần 2: tool use, structured outputs, prompt engineering, kèm code mẫu app có 2 tool |
 | [`docs/claude-dev-tuan-3.md`](docs/claude-dev-tuan-3.md) | Tóm tắt chi tiết tuần 3: các mẫu agent, MCP cơ bản và nâng cao, subagents, skills, kèm code MCP server và agent |
+| [`bai-hoc/`](bai-hoc/PLAN.md) | Kế hoạch soạn 149 bài học tiếng Việt theo từng bài gốc trên Claude Academy, chia theo 4 tuần (đang thực hiện) |
 | [`docs/claude-dev-tuan-4.md`](docs/claude-dev-tuan-4.md) | Tóm tắt chi tiết tuần 4: Claude Code, bảo mật, evals, chiến lược thi, kèm code eval chọn model |
 
 Bản checklist trên Claude (lưu tiến độ theo tài khoản): https://claude.ai/artifact/K2QyQRQqtzm57zTreb6be8

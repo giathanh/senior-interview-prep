@@ -1,0 +1,81 @@
+# Tuần 2: Tool use và prompt engineering: tiến độ
+
+Worktree: `../senior-interview-prep-tuan-2` · Nhánh: `bai-hoc/tuan-2` · Mọi đường dẫn bên dưới tính từ `bai-hoc/tuan-2/`
+
+## Nguồn
+
+- **B**: Building with the Claude API · <https://academy.claude.com/courses/building-with-the-claude-api>
+- **C**: Tool use with the Messages API · <https://academy.claude.com/courses/tool-use-with-the-messages-api>
+- **D**: Prompt engineering (tài liệu chính thức) · <https://docs.anthropic.com>
+
+**Trạng thái:** ⬜ chưa làm · ✅ xong · ⚠️ xong nhưng thiếu nguồn hoặc có chỗ chưa chắc (ghi lý do vào Ghi chú bàn giao)
+
+**↪** trong cột Ghi chú: bài trùng, chỉ viết phần bổ sung 100–250 từ và link tới bài chính.
+
+## Thứ tự phiên
+
+Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
+
+1. Nhóm **B4-1** (6 bài)
+2. Nhóm **B4-2** (6 bài)
+3. Nhóm **C** (8 bài)
+4. Nhóm **D** (6 bài)
+5. Nhóm **OT** (1 bài)
+
+## Nhóm B4-1
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W2-B4-01 | Introducing tool use | `B4-tool-use/01-introducing-tool-use.md` | Bài chính về tool use | ⬜ |
+| W2-B4-02 | Project overview | `B4-tool-use/02-project-overview.md` |  | ⬜ |
+| W2-B4-03 | Tool functions | `B4-tool-use/03-tool-functions.md` |  | ⬜ |
+| W2-B4-04 | Tool schemas | `B4-tool-use/04-tool-schemas.md` |  | ⬜ |
+| W2-B4-05 | Handling message blocks | `B4-tool-use/05-handling-message-blocks.md` |  | ⬜ |
+| W2-B4-06 | Sending tool results | `B4-tool-use/06-sending-tool-results.md` | Nhấn mạnh tool_use_id và is_error | ⬜ |
+
+## Nhóm B4-2
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W2-B4-07 | Multi-turn conversations with tools | `B4-tool-use/07-multi-turn-conversations-with-tools.md` |  | ⬜ |
+| W2-B4-08 | Implementing multiple turns | `B4-tool-use/08-implementing-multiple-turns.md` |  | ⬜ |
+| W2-B4-09 | Using multiple tools | `B4-tool-use/09-using-multiple-tools.md` |  | ⬜ |
+| W2-B4-10 | Fine grained tool calling | `B4-tool-use/10-fine-grained-tool-calling.md` | eager_input_streaming | ⬜ |
+| W2-B4-11 | The text edit tool | `B4-tool-use/11-the-text-edit-tool.md` |  | ⬜ |
+| W2-B4-12 | The web search tool | `B4-tool-use/12-the-web-search-tool.md` | API mới: web_search_20260209 | ⬜ |
+
+## Nhóm C
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W2-C01 | Creating tools that Claude picks | `C-tool-use-messages-api/01-creating-tools-that-claude-picks.md` |  | ⬜ |
+| W2-C02 | Strict tool use: Stop rejecting your own calls | `C-tool-use-messages-api/02-strict-tool-use-stop-rejecting-your-own-calls.md` | API mới: tool_choice any/tool lỗi 400 trên Opus 5.5, Sonnet 5.5 | ⬜ |
+| W2-C03 | Parallel tool calling: Cut the latency | `C-tool-use-messages-api/03-parallel-tool-calling-cut-the-latency.md` |  | ⬜ |
+| W2-C04 | Streaming tool calls: No more frozen spinners | `C-tool-use-messages-api/04-streaming-tool-calls-no-more-frozen-spinners.md` | ↪ W2-B4-10, bổ sung phần tự kiểm tra input | ⬜ |
+| W2-C05 | Code execution: Claude runs the code it writes | `C-tool-use-messages-api/05-code-execution-claude-runs-the-code-it-writes.md` |  | ⬜ |
+| W2-C06 | Web search: Answers from the sites you trust | `C-tool-use-messages-api/06-web-search-answers-from-the-sites-you-trust.md` | ↪ W2-B4-12, bổ sung allowed_domains | ⬜ |
+| W2-C07 | Computer use: Automate desktop software with no API | `C-tool-use-messages-api/07-computer-use-automate-desktop-software-with-no-api.md` | API mới: computer_toolset_20260801 | ⬜ |
+| W2-C08 | Cut the cost of tool-heavy workflows | `C-tool-use-messages-api/08-cut-the-cost-of-tool-heavy-workflows.md` |  | ⬜ |
+
+## Nhóm D
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W2-D01 | Quy trình: tiêu chí thành công, eval và lặp | `D-prompt-engineering-docs/01-quy-trinh-tieu-chi-thanh-cong-eval-va-lap.md` | Không lặp W1-B3 | ⬜ |
+| W2-D02 | System prompt và vai trò | `D-prompt-engineering-docs/02-system-prompt-va-vai-tro.md` |  | ⬜ |
+| W2-D03 | Chia nhỏ tác vụ (prompt chaining) | `D-prompt-engineering-docs/03-chia-nho-tac-vu-prompt-chaining.md` |  | ⬜ |
+| W2-D04 | Làm việc với context dài | `D-prompt-engineering-docs/04-lam-viec-voi-context-dai.md` |  | ⬜ |
+| W2-D05 | Giảm bịa thông tin và tăng tính nhất quán | `D-prompt-engineering-docs/05-giam-bia-thong-tin-va-tang-tinh-nhat-quan.md` |  | ⬜ |
+| W2-D06 | Viết prompt cho model mới (thinking, effort, chỉ dẫn tích cực) | `D-prompt-engineering-docs/06-viet-prompt-cho-model-moi.md` |  | ⬜ |
+
+## Nhóm OT
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W2-OT | Ôn tập tuần 2 (15 câu) | `on-tap-tuan-2.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ⬜ |
+
+## Ghi chú bàn giao
+
+Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
+
+<!-- Thêm mục mới bên dưới dòng này -->

@@ -1,0 +1,96 @@
+# Tuần 4: Claude Code, evals, bảo mật và ôn thi: tiến độ
+
+Worktree: `../senior-interview-prep-tuan-4` · Nhánh: `bai-hoc/tuan-4` · Mọi đường dẫn bên dưới tính từ `bai-hoc/tuan-4/`
+
+## Nguồn
+
+- **J**: Claude Code 101 · <https://academy.claude.com/courses/claude-code-101>
+- **B**: Building with the Claude API · <https://academy.claude.com/courses/building-with-the-claude-api>
+- **K**: Claude Code in action · <https://academy.claude.com/courses/claude-code-in-action>
+- **L**: Introduction to evals · <https://academy.claude.com/courses/introduction-to-evals>
+- **M**: Bảo mật (tự biên soạn từ tài liệu chính thức) · <https://docs.anthropic.com>
+- **N**: Ôn thi (tự biên soạn)
+
+**Trạng thái:** ⬜ chưa làm · ✅ xong · ⚠️ xong nhưng thiếu nguồn hoặc có chỗ chưa chắc (ghi lý do vào Ghi chú bàn giao)
+
+**↪** trong cột Ghi chú: bài trùng, chỉ viết phần bổ sung 100–250 từ và link tới bài chính.
+
+## Thứ tự phiên
+
+Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
+
+1. Nhóm **J-1** (7 bài)
+2. Nhóm **J-2** (9 bài)
+3. Nhóm **K-1** (5 bài)
+4. Nhóm **K-2** (4 bài)
+5. Nhóm **L-M** (6 bài)
+6. Nhóm **N** (2 bài)
+
+## Nhóm J-1
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W4-J01 | What is Claude Code? | `J-claude-code-101/01-what-is-claude-code.md` | Bài chính về Claude Code | ⬜ |
+| W4-J02 | How Claude Code works | `J-claude-code-101/02-how-claude-code-works.md` |  | ⬜ |
+| W4-J03 | Installing Claude Code | `J-claude-code-101/03-installing-claude-code.md` |  | ⬜ |
+| W4-J04 | Your first prompt | `J-claude-code-101/04-your-first-prompt.md` |  | ⬜ |
+| W4-J05 | The explore → plan → code → commit workflow | `J-claude-code-101/05-the-explore-plan-code-commit-workflow.md` |  | ⬜ |
+| W4-J06 | Context management | `J-claude-code-101/06-context-management.md` |  | ⬜ |
+| W4-J07 | Code review | `J-claude-code-101/07-code-review.md` |  | ⬜ |
+
+## Nhóm J-2
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W4-J08 | The CLAUDE.md file | `J-claude-code-101/08-the-claude-md-file.md` |  | ⬜ |
+| W4-J09 | Subagents | `J-claude-code-101/09-subagents.md` | ↪ W3-H (cả khoá subagents) | ⬜ |
+| W4-J10 | Skills | `J-claude-code-101/10-skills.md` | ↪ W3-I (cả khoá skills) | ⬜ |
+| W4-J11 | MCP | `J-claude-code-101/11-mcp.md` | Bài chính về thêm MCP server vào Claude Code | ⬜ |
+| W4-J12 | Hooks | `J-claude-code-101/12-hooks.md` | Bài chính về hooks | ⬜ |
+| W4-B8-01 | Anthropic apps: Claude Code and computer use | `B8-claude-code-computer-use/01-anthropic-apps-claude-code-and-computer-use.md` |  | ⬜ |
+| W4-B8-02 | Claude Code setup | `B8-claude-code-computer-use/02-claude-code-setup.md` | ↪ W4-J03 | ⬜ |
+| W4-B8-03 | Claude Code in action | `B8-claude-code-computer-use/03-claude-code-in-action.md` | ↪ W4-J04, W4-J05 | ⬜ |
+| W4-B8-04 | Adding MCP servers to Claude Code | `B8-claude-code-computer-use/04-adding-mcp-servers-to-claude-code.md` | ↪ W4-J11 | ⬜ |
+
+## Nhóm K-1
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W4-K01 | Steering long sessions | `K-claude-code-in-action/01-steering-long-sessions.md` |  | ⬜ |
+| W4-K02 | Writing a CLAUDE.md that Claude actually follows | `K-claude-code-in-action/02-writing-a-claude-md-that-claude-actually-follows.md` | Không lặp W4-J08, tập trung cách viết để Claude làm theo | ⬜ |
+| W4-K03 | Verification skills | `K-claude-code-in-action/03-verification-skills.md` |  | ⬜ |
+| W4-K04 | Permission modes | `K-claude-code-in-action/04-permission-modes.md` |  | ⬜ |
+| W4-K05 | Hooks | `K-claude-code-in-action/05-hooks.md` | ↪ W4-J12, bổ sung ví dụ nâng cao | ⬜ |
+
+## Nhóm K-2
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W4-K06 | Scheduled tasks and headless | `K-claude-code-in-action/06-scheduled-tasks-and-headless.md` |  | ⬜ |
+| W4-K07 | GitHub Actions and Code Review | `K-claude-code-in-action/07-github-actions-and-code-review.md` |  | ⬜ |
+| W4-K08 | Trust it: Verifying unsupervised runs | `K-claude-code-in-action/08-trust-it-verifying-unsupervised-runs.md` |  | ⬜ |
+| W4-K09 | Plugins | `K-claude-code-in-action/09-plugins.md` |  | ⬜ |
+
+## Nhóm L-M
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W4-L01 | When to use what model | `L-intro-evals/01-when-to-use-what-model.md` |  | ⬜ |
+| W4-L02 | Build a minimum viable eval | `L-intro-evals/02-build-a-minimum-viable-eval.md` | Liên kết W1-B2 (prompt evaluation) | ⬜ |
+| W4-L03 | Iterate the prompt before you upgrade the model | `L-intro-evals/03-iterate-the-prompt-before-you-upgrade-the-model.md` |  | ⬜ |
+| W4-L04 | Evals in production: CI, batch, and drift | `L-intro-evals/04-evals-in-production-ci-batch-and-drift.md` |  | ⬜ |
+| W4-M01 | Prompt injection và cách phòng | `M-bao-mat/01-prompt-injection-va-cach-phong.md` | Tự biên soạn từ tài liệu chính thức | ⬜ |
+| W4-M02 | Guardrails, quản lý API key và quyền | `M-bao-mat/02-guardrails-quan-ly-api-key-va-quyen.md` | Tự biên soạn từ tài liệu chính thức | ⬜ |
+
+## Nhóm N
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W4-N01 | Đề ôn tổng hợp 30 câu theo tỷ trọng phần thi | `N-on-thi/01-de-on-tong-hop-30-cau-theo-ty-trong-phan-thi.md` | Chỉ đọc mục 'Tự kiểm tra' và 'Lưu ý' của các bài, không đọc toàn bộ | ⬜ |
+| W4-N02 | Chiến lược làm bài thi và tự đánh giá | `N-on-thi/02-chien-luoc-lam-bai-thi-va-tu-danh-gia.md` |  | ⬜ |
+
+## Ghi chú bàn giao
+
+Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
+
+<!-- Thêm mục mới bên dưới dòng này -->

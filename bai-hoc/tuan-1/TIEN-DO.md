@@ -1,0 +1,119 @@
+# Tuần 1: Nền tảng Claude API: tiến độ
+
+Worktree: `../senior-interview-prep-tuan-1` · Nhánh: `bai-hoc/tuan-1` · Mọi đường dẫn bên dưới tính từ `bai-hoc/tuan-1/`
+
+## Nguồn
+
+- **A**: Claude Platform 101 · <https://academy.claude.com/courses/claude-platform-101>
+- **B**: Building with the Claude API · <https://academy.claude.com/courses/building-with-the-claude-api>
+
+**Trạng thái:** ⬜ chưa làm · ✅ xong · ⚠️ xong nhưng thiếu nguồn hoặc có chỗ chưa chắc (ghi lý do vào Ghi chú bàn giao)
+
+**↪** trong cột Ghi chú: bài trùng, chỉ viết phần bổ sung 100–250 từ và link tới bài chính.
+
+## Thứ tự phiên
+
+Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
+
+1. Nhóm **A-1** (6 bài)
+2. Nhóm **A-2** (7 bài)
+3. Nhóm **B1** (8 bài)
+4. Nhóm **B2** (6 bài)
+5. Nhóm **B3** (5 bài)
+6. Nhóm **B5** (7 bài)
+7. Nhóm **B6** (8 bài)
+8. Nhóm **OT** (1 bài)
+
+## Nhóm A-1
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-A01 | What is the Claude Platform? | `A-claude-platform-101/01-what-is-the-claude-platform.md` |  | ⬜ |
+| W1-A02 | Your first API call | `A-claude-platform-101/02-your-first-api-call.md` | Bài chính về request đầu tiên. W1-B1-03 trỏ về đây | ⬜ |
+| W1-A03 | Choosing the right model | `A-claude-platform-101/03-choosing-the-right-model.md` |  | ⬜ |
+| W1-A04 | The agent loop explained | `A-claude-platform-101/04-the-agent-loop-explained.md` |  | ⬜ |
+| W1-A05 | What is tool use? | `A-claude-platform-101/05-what-is-tool-use.md` | Giới thiệu ngắn. Chi tiết ở tuần 2 (B4, C) | ⬜ |
+| W1-A06 | What is thinking? | `A-claude-platform-101/06-what-is-thinking.md` | API mới: adaptive thinking, không dùng budget_tokens | ⬜ |
+
+## Nhóm A-2
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-A07 | Built-in tools | `A-claude-platform-101/07-built-in-tools.md` | Giới thiệu. Chi tiết ở tuần 2 (C05–C07) | ⬜ |
+| W1-A08 | Skills | `A-claude-platform-101/08-skills.md` | Giới thiệu. Chi tiết ở tuần 3 (I) | ⬜ |
+| W1-A09 | MCP | `A-claude-platform-101/09-mcp.md` | Giới thiệu. Chi tiết ở tuần 3 (B7, F) | ⬜ |
+| W1-A10 | Context management | `A-claude-platform-101/10-context-management.md` |  | ⬜ |
+| W1-A11 | What are managed agents? | `A-claude-platform-101/11-what-are-managed-agents.md` | Managed Agents đang beta | ⬜ |
+| W1-A12 | Building your first managed agent | `A-claude-platform-101/12-building-your-first-managed-agent.md` |  | ⬜ |
+| W1-A13 | Building with Claude Code | `A-claude-platform-101/13-building-with-claude-code.md` | Giới thiệu. Chi tiết ở tuần 4 (J, K) | ⬜ |
+
+## Nhóm B1
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-B1-01 | Accessing the API | `B1-accessing-the-api/01-accessing-the-api.md` |  | ⬜ |
+| W1-B1-02 | Getting an API key | `B1-accessing-the-api/02-getting-an-api-key.md` | Nhấn mạnh cách giữ key an toàn | ⬜ |
+| W1-B1-03 | Making a request | `B1-accessing-the-api/03-making-a-request.md` | ↪ W1-A02 | ⬜ |
+| W1-B1-04 | Multi-turn conversations | `B1-accessing-the-api/04-multi-turn-conversations.md` |  | ⬜ |
+| W1-B1-05 | System prompts | `B1-accessing-the-api/05-system-prompts.md` |  | ⬜ |
+| W1-B1-06 | Temperature | `B1-accessing-the-api/06-temperature.md` | API mới: model mới không nhận temperature | ⬜ |
+| W1-B1-07 | Response streaming | `B1-accessing-the-api/07-response-streaming.md` |  | ⬜ |
+| W1-B1-08 | Structured data | `B1-accessing-the-api/08-structured-data.md` | API mới: dùng structured outputs, không prefill | ⬜ |
+
+## Nhóm B2
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-B2-01 | Prompt evaluation | `B2-prompt-evaluation/01-prompt-evaluation.md` |  | ⬜ |
+| W1-B2-02 | A typical eval workflow | `B2-prompt-evaluation/02-a-typical-eval-workflow.md` |  | ⬜ |
+| W1-B2-03 | Generating test datasets | `B2-prompt-evaluation/03-generating-test-datasets.md` |  | ⬜ |
+| W1-B2-04 | Running the eval | `B2-prompt-evaluation/04-running-the-eval.md` |  | ⬜ |
+| W1-B2-05 | Model based grading | `B2-prompt-evaluation/05-model-based-grading.md` |  | ⬜ |
+| W1-B2-06 | Code based grading | `B2-prompt-evaluation/06-code-based-grading.md` |  | ⬜ |
+
+## Nhóm B3
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-B3-01 | Prompt engineering | `B3-prompt-engineering/01-prompt-engineering.md` | Bài chính về kỹ thuật prompt. Tuần 2 (D) không lặp lại | ⬜ |
+| W1-B3-02 | Being clear and direct | `B3-prompt-engineering/02-being-clear-and-direct.md` |  | ⬜ |
+| W1-B3-03 | Being specific | `B3-prompt-engineering/03-being-specific.md` |  | ⬜ |
+| W1-B3-04 | Structure with XML tags | `B3-prompt-engineering/04-structure-with-xml-tags.md` |  | ⬜ |
+| W1-B3-05 | Providing examples | `B3-prompt-engineering/05-providing-examples.md` |  | ⬜ |
+
+## Nhóm B5
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-B5-01 | Introducing Retrieval Augmented Generation | `B5-rag-agentic-search/01-introducing-retrieval-augmented-generation.md` |  | ⬜ |
+| W1-B5-02 | Text chunking strategies | `B5-rag-agentic-search/02-text-chunking-strategies.md` |  | ⬜ |
+| W1-B5-03 | Text embeddings | `B5-rag-agentic-search/03-text-embeddings.md` | Anthropic không có API embedding, ghi rõ bài gốc dùng nhà cung cấp nào | ⬜ |
+| W1-B5-04 | The full RAG flow | `B5-rag-agentic-search/04-the-full-rag-flow.md` |  | ⬜ |
+| W1-B5-05 | Implementing the RAG flow | `B5-rag-agentic-search/05-implementing-the-rag-flow.md` |  | ⬜ |
+| W1-B5-06 | BM25 lexical search | `B5-rag-agentic-search/06-bm25-lexical-search.md` |  | ⬜ |
+| W1-B5-07 | A Multi-Index RAG pipeline | `B5-rag-agentic-search/07-a-multi-index-rag-pipeline.md` |  | ⬜ |
+
+## Nhóm B6
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-B6-01 | Extended thinking | `B6-features-of-claude/01-extended-thinking.md` | Bổ sung cho W1-A06, không lặp. API mới: adaptive thinking | ⬜ |
+| W1-B6-02 | Image support | `B6-features-of-claude/02-image-support.md` |  | ⬜ |
+| W1-B6-03 | PDF support | `B6-features-of-claude/03-pdf-support.md` |  | ⬜ |
+| W1-B6-04 | Citations | `B6-features-of-claude/04-citations.md` | Không dùng chung với structured outputs | ⬜ |
+| W1-B6-05 | Prompt caching | `B6-features-of-claude/05-prompt-caching.md` | Bài chính về caching | ⬜ |
+| W1-B6-06 | Rules of prompt caching | `B6-features-of-claude/06-rules-of-prompt-caching.md` |  | ⬜ |
+| W1-B6-07 | Prompt caching in action | `B6-features-of-claude/07-prompt-caching-in-action.md` |  | ⬜ |
+| W1-B6-08 | Code execution and the Files API | `B6-features-of-claude/08-code-execution-and-the-files-api.md` | API mới: Files API đã ra khỏi beta | ⬜ |
+
+## Nhóm OT
+
+| Mã | Bài gốc | File | Ghi chú | Trạng thái |
+|---|---|---|---|---|
+| W1-OT | Ôn tập tuần 1 (15 câu) | `on-tap-tuan-1.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ⬜ |
+
+## Ghi chú bàn giao
+
+Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
+
+<!-- Thêm mục mới bên dưới dòng này -->
