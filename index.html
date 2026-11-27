@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Lộ trình ôn senior</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one narrow column; the header doubles as a two-track progress switch, weeks stack below as a blueprint-style checklist; each linked item opens an in-page summary view. */
+:root {
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --ink: #142030;
+  --muted: #586779;
+  --line: #d9e1ea;
+  --grid: rgba(36, 87, 214, 0.06);
+  --accent: #2457d6;
+  --accent-soft: #e5ecfc;
+  --done: #1b8656;
+  --done-soft: #e3f4ec;
+  --warn-soft: #fff4dc;
+  --warn-ink: #7a5300;
+  --font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141c; --surface: #151d28; --ink: #e5ebf3; --muted: #94a2b4; --line: #263244;
+    --grid: rgba(122, 162, 255, 0.06); --accent: #7aa2ff; --accent-soft: #1b2946;
+    --done: #4cc38a; --done-soft: #15302a; --warn-soft: #2f2612; --warn-ink: #f0c66b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141c; --surface: #151d28; --ink: #e5ebf3; --muted: #94a2b4; --line: #263244;
+  --grid: rgba(122, 162, 255, 0.06); --accent: #7aa2ff; --accent-soft: #1b2946;
+  --done: #4cc38a; --done-soft: #15302a; --warn-soft: #2f2612; --warn-ink: #f0c66b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--accent-soft);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Header */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4.5vw, 2.15rem);
+  line-height: 1.2;
+  margin: 4px 0 0;
+  text-wrap: balance;
+}
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 560px) { .tabs { grid-template-columns: 1fr; } }
+.tab {
+  appearance: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.tab:hover { border-color: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tab-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tab-name { font-weight: 600; font-size: 15.5px; min-width: 0; }
+.tab-sub { font-size: 13px; color: var(--muted); }
+.tab-pct {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width .3s ease; }
+.bar.is-full > span { background: var(--done); }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.status::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+.status[data-state="cloud"]::before, .status[data-state="saved"]::before { background: var(--done); }
+.status[data-state="saving"]::before, .status[data-state="loading"]::before { background: var(--accent); }
+.status[data-state="error"]::before, .status[data-state="stale"]::before { background: var(--warn-ink); }
+
+/* Track panel */
+.panel { display: flex; flex-direction: column; gap: 18px; }
+.panel-intro { display: flex; flex-direction: column; gap: 6px; }
+.panel-intro h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; text-wrap: balance; }
+.panel-intro p { margin: 0; color: var(--muted); max-width: 65ch; }
+
+.callout {
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: 14px;
+}
+.callout strong { font-weight: 600; }
+
+.weights {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.weights h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.weights .note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.wrow {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+@media (max-width: 520px) { .wrow { grid-template-columns: minmax(0, 1fr) 3.2rem; } .wrow .wbar { grid-column: 1 / -1; grid-row: 2; } }
+.wname { min-width: 0; }
+.wbar { height: 8px; border-radius: 4px; background: var(--accent-soft); overflow: hidden; }
+.wbar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.wpct { font-family: var(--font-mono); font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.weeks { display: flex; flex-direction: column; gap: 14px; }
+.week {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.week.is-current { border-color: var(--accent); }
+.week-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.week-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 99px;
+}
+.pill-now { background: var(--accent-soft); color: var(--accent); }
+.pill-done { background: var(--done-soft); color: var(--done); }
+.week-title { margin: 2px 0 0; font-size: 16.5px; font-weight: 600; grid-column: 1; text-wrap: balance; }
+.week-count {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.week-head .bar { grid-column: 1 / -1; height: 4px; margin-top: 4px; }
+
+.items { list-style: none; margin: 0; padding: 6px 0; }
+.item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 16px; scroll-margin-block: 24px; }
+.item:hover { background: var(--bg); }
+.item.is-flash { background: var(--accent-soft); }
+.item input {
+  width: 18px; height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--done);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.item input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.item-body { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.item label { cursor: pointer; }
+.item.is-done label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.tag-build { background: var(--done-soft); color: var(--done); }
+.note-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.note-link:hover { text-decoration: underline; }
+.note-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* Summary view */
+.note { display: flex; flex-direction: column; gap: 22px; }
+.back {
+  appearance: none;
+  align-self: flex-start;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.back:hover { border-color: var(--accent); }
+.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.note-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.85rem);
+  line-height: 1.25;
+  margin: 0;
+  text-wrap: balance;
+}
+.note-meta { margin: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.note-basis { margin: 0; font-size: 13px; color: var(--muted); max-width: 65ch; }
+.note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
+.note-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.note-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--done); cursor: pointer; }
+.source-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+.source-link:hover { text-decoration: underline; }
+.note-sections { display: flex; flex-direction: column; gap: 14px; }
+.note-sec {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px 18px;
+}
+.note-sec h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 600; text-wrap: balance; }
+.note-sec ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.note-sec li::marker { color: var(--accent); }
+.note-sec strong { font-weight: 600; }
+.tips {
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--accent-soft);
+}
+.tips h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--accent); }
+.tips ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+
+footer { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+footer p { margin: 0; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar > span, .tab { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead" id="masthead">
+    <div>
+      <p class="eyebrow">Ôn phỏng vấn · cấp Senior</p>
+      <h1>Lộ trình ôn senior</h1>
+      <p class="lede">Hai lộ trình song song: 6 tuần ôn system design và 4 tuần chuẩn bị thi Claude Certified Developer: Foundations. Đánh dấu từng mục khi bạn học xong, bấm “Xem tóm tắt” để đọc nội dung chính của bài.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Chọn lộ trình" id="tabs"></div>
+    <p class="status" id="status" data-state="loading" role="status" aria-live="polite">Đang tải tiến độ…</p>
+  </header>
+
+  <main id="panels"></main>
+  <section class="note" id="note-view" hidden></section>
+
+  <footer>
+    <p>Thông tin về phần thi và tỷ trọng điểm của chứng chỉ Claude lấy từ trang cộng đồng không chính thức, tổng hợp ngày 27/11/2026. Hãy đối chiếu với hướng dẫn thi chính thức trước khi đăng ký.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ACADEMY_BASIS = "Tóm tắt dựa trên dàn bài và mục tiêu khoá học trên Claude Academy (xem ngày 27/11/2026), kết hợp tài liệu API hiện hành. Đây không phải bản chép lại video bài giảng.";
+
+  var NOTES = {
+    "hello-interview": {
+      title: "System Design in a Hurry: khung trả lời",
+      meta: "Hello Interview · miễn phí",
+      basis: "Tóm tắt theo hiểu biết của tôi về nội dung trang, chưa đối chiếu lại từng câu với bản hiện tại.",
+      source: { label: "Mở Hello Interview", href: "https://www.hellointerview.com/learn/system-design" },
+      sections: [
+        { h: "Khung 6 bước cho buổi 45 phút", points: [
+          ["Yêu cầu (~5 phút).", " Chốt 3 tính năng chính dạng “người dùng có thể…”, rồi các yêu cầu phi chức năng có con số: quy mô, độ trễ, ưu tiên consistency hay availability, độ bền dữ liệu."],
+          ["Core entities (~2 phút).", " Liệt kê các thực thể chính (User, Post, Follow…). Chưa cần schema chi tiết."],
+          ["API (~5 phút).", " Mỗi yêu cầu chức năng có ít nhất một endpoint. Mặc định dùng REST. Lấy danh tính người dùng từ token, không nhận từ body."],
+          ["Data flow (tuỳ đề).", " Chỉ cần với hệ thống kiểu pipeline xử lý dữ liệu, ví dụ crawler hay hệ thống tổng hợp số liệu."],
+          ["High-level design (~10–15 phút).", " Đi lần lượt từng API, vẽ các thành phần đủ để đáp ứng nó. Bắt đầu đơn giản, đừng tối ưu sớm."],
+          ["Deep dives (~10 phút).", " Quay lại các yêu cầu phi chức năng: điểm nghẽn, cách scale, trường hợp biên, xử lý lỗi."]
+        ]},
+        { h: "Ước lượng nhanh", points: [
+          "Chỉ ước lượng khi con số thay đổi quyết định thiết kế, ví dụ cần shard hay không, cache có vừa bộ nhớ không.",
+          "Nói ra kết luận rút ra từ con số, đừng chỉ đọc phép tính."
+        ]},
+        { h: "Kỳ vọng theo cấp", points: [
+          ["Mid-level:", " hoàn thành thiết kế tổng thể chạy được, có thể cần gợi ý để đi sâu."],
+          ["Senior:", " đi nhanh qua phần tổng thể, tự chọn 2–3 điểm đi sâu quan trọng nhất và giải thích rõ trade-off."],
+          ["Staff:", " dẫn dắt toàn bộ buổi, nhìn thêm từ góc vận hành, chi phí và tác động lên nhiều đội."]
+        ]},
+        { h: "Nên đọc tiếp trên trang", points: [
+          ["Core concepts:", " scaling, CAP, caching, sharding, consistent hashing, indexing, networking."],
+          ["Key technologies:", " Redis, Kafka, PostgreSQL, DynamoDB, Cassandra, Elasticsearch, API gateway, Flink."],
+          ["Patterns:", " real-time updates, xử lý tranh chấp (contention), quy trình nhiều bước, scale đọc, scale ghi, file lớn, tác vụ chạy lâu."]
+        ]}
+      ],
+      tips: [
+        "Viết yêu cầu và API lên bảng trước khi vẽ. Người phỏng vấn chấm cả cách bạn chia thời gian.",
+        "Ở cấp senior, đừng đợi được hỏi mới đi sâu. Hãy tự nói: “Điểm rủi ro nhất ở đây là…, tôi muốn đi sâu vào nó.”"
+      ]
+    },
+
+    "platform-101": {
+      title: "Claude Platform 101",
+      meta: "Claude Academy · 13 bài · 1,5 giờ · 1 quiz",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/claude-platform-101" },
+      sections: [
+        { h: "Bắt đầu với API", points: [
+          ["Claude Platform", " gồm API, các SDK chính thức, Console để quản lý key và theo dõi sử dụng."],
+          ["Request đầu tiên:", " gọi `messages.create` với `model`, `max_tokens` và `messages`. Phản hồi là danh sách content block, cần kiểm tra `type` trước khi đọc."],
+          ["Chọn model bằng eval nhỏ", " trên dữ liệu thật thay vì đoán. So chất lượng, độ trễ và chi phí cho đúng tác vụ của bạn."]
+        ]},
+        { h: "Agent loop, tool use và thinking", points: [
+          ["Agent loop:", " gửi request → model trả `tool_use` (stop_reason là `tool_use`) → code của bạn chạy tool → gửi lại `tool_result` → lặp đến khi model trả `end_turn`."],
+          "Khoá học cho viết loop bằng tay trước, sau đó dùng Tool Runner của SDK để SDK tự chạy vòng lặp.",
+          ["Tool", " được mô tả bằng `name`, `description` và `input_schema` (JSON Schema). Mô tả tốt quyết định model có chọn đúng tool không."],
+          ["Thinking:", " model suy nghĩ trước khi trả lời. Các model mới dùng adaptive thinking, mức độ điều chỉnh qua `effort`."]
+        ]},
+        { h: "Mở rộng agent", points: [
+          ["Built-in tools:", " web search, web fetch, code execution chạy phía Anthropic, bạn không phải tự thực thi."],
+          ["Skills:", " gói hướng dẫn và script, chỉ được nạp khi tác vụ cần."],
+          ["MCP:", " chuẩn để kết nối agent với hệ thống bên ngoài."],
+          ["Context management:", " context editing xoá bớt kết quả tool cũ, compaction tóm tắt phần hội thoại cũ khi gần đầy context."]
+        ]},
+        { h: "Managed Agents và Claude Code", points: [
+          ["Managed Agents:", " Anthropic chạy vòng lặp agent và cung cấp sandbox. Bạn tạo agent một lần (cấu hình có version), mỗi lần chạy là một session."],
+          "Bài cuối hướng dẫn dùng Claude Code để viết code tích hợp API nhanh hơn."
+        ]}
+      ],
+      tips: [
+        "Phân biệt rõ ba thứ: Tool Runner (helper trong SDK, chạy loop cho tool bạn tự định nghĩa), Claude Agent SDK (bộ khung của Claude Code, có sẵn tool đọc ghi file, bash), Managed Agents (Anthropic host cả loop lẫn sandbox).",
+        "Câu hỏi kiểu “vì sao agent dừng” thường xoay quanh `stop_reason`: `end_turn`, `max_tokens`, `tool_use`, `refusal`."
+      ]
+    },
+
+    "building-api": {
+      title: "Building with the Claude API",
+      meta: "Claude Academy · 67 bài · 9 giờ · 8 quiz",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/building-with-the-claude-api" },
+      sections: [
+        { h: "1. Truy cập Claude qua API", points: [
+          "Lấy API key và để trong biến môi trường, không viết thẳng vào code.",
+          ["Multi-turn:", " API không lưu trạng thái, mỗi request phải gửi lại toàn bộ lịch sử. Tin nhắn đầu tiên là `user`."],
+          ["System prompt", " đặt vai trò và quy tắc chung cho cả cuộc hội thoại."],
+          ["Temperature:", " khoá học có dạy, nhưng các model mới không còn nhận `temperature`/`top_p` (trả lỗi 400). Hãy điều khiển hành vi bằng prompt và `effort`."],
+          ["Streaming", " để hiện chữ dần và tránh timeout khi đầu ra dài."],
+          ["Structured data:", " nay nên dùng structured outputs (`output_config.format`). Kiểu prefill câu trả lời không còn dùng được trên model mới."]
+        ]},
+        { h: "2. Đánh giá prompt (eval)", points: [
+          "Quy trình: viết prompt → tạo bộ test (có thể nhờ Claude sinh) → chạy → chấm điểm → sửa prompt → lặp lại.",
+          ["Chấm bằng code:", " kiểm tra định dạng, JSON hợp lệ, regex, so khớp đáp án."],
+          ["Chấm bằng model:", " một LLM chấm theo rubric, dùng cho câu trả lời mở."]
+        ]},
+        { h: "3. Kỹ thuật prompt", points: [
+          "Rõ ràng và trực tiếp: nói thẳng việc cần làm, kèm bối cảnh và lý do.",
+          "Cụ thể: định dạng, độ dài, tiêu chí đạt.",
+          ["XML tags", " để tách dữ liệu đầu vào khỏi hướng dẫn, ví dụ `<document>…</document>`."],
+          "Ví dụ mẫu (few-shot): đưa vài ví dụ đa dạng, sát với dữ liệu thật."
+        ]},
+        { h: "4. Tool use", points: [
+          "Viết hàm tool và JSON schema, xử lý các content block trong phản hồi.",
+          ["Trả kết quả:", " gửi `tool_result` kèm đúng `tool_use_id`. Lỗi thì trả `is_error: true`, đừng bỏ qua."],
+          "Hội thoại nhiều lượt với tool, nhiều tool cùng lúc, streaming input của tool (fine-grained).",
+          ["Tool do Anthropic định nghĩa:", " text editor tool (sửa file) và web search tool."]
+        ]},
+        { h: "5. RAG và agentic search", points: [
+          ["Chunking:", " chia theo kích thước, theo cấu trúc tài liệu, có phần chồng lấn."],
+          ["Embeddings", " cho tìm kiếm theo nghĩa, BM25 cho tìm kiếm theo từ khoá."],
+          "Kết hợp nhiều chỉ mục (hybrid) rồi gộp kết quả để tăng độ chính xác."
+        ]},
+        { h: "6. Các tính năng của Claude", points: [
+          "Extended thinking, đầu vào ảnh và PDF, citations (trích dẫn nguồn chính xác).",
+          ["Prompt caching:", " cache khớp theo phần đầu của request (tools → system → messages). Tối đa 4 điểm đánh dấu, cache sống 5 phút hoặc 1 giờ, prompt quá ngắn sẽ không được cache."],
+          "Code execution và Files API (tải file lên một lần, dùng lại nhiều request)."
+        ]},
+        { h: "7. MCP, Claude Code và agent", points: [
+          ["MCP:", " xây server có tools, resources, prompts và một client gọi chúng. Dùng inspector để test."],
+          "Claude Code và computer use, thêm MCP server vào Claude Code.",
+          ["Workflow:", " chaining (nối các bước), routing (phân loại rồi chuyển hướng), parallelization (chạy song song)."],
+          ["Agent:", " model tự chọn tool và số bước, cần quan sát môi trường sau mỗi hành động. Chọn workflow khi các bước đã biết trước."]
+        ]}
+      ],
+      tips: [
+        "Khoá này phủ phần lớn đề thi. Nên học hết và làm đủ 8 quiz.",
+        "Một số bài được ghi hình trước các thay đổi API gần đây (temperature, prefill, `budget_tokens`). Khi bài giảng và tài liệu khác nhau, hãy theo tài liệu."
+      ]
+    },
+
+    "tool-use": {
+      title: "Tool use with the Messages API",
+      meta: "Claude Academy · 9 bài · 1,5 giờ · 1 quiz",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/tool-use-with-the-messages-api" },
+      sections: [
+        { h: "Thiết kế tool để Claude chọn đúng", points: [
+          "Mô tả nói rõ tool làm gì, khi nào nên dùng và khi nào không.",
+          "Mỗi tham số có mô tả, tên tool phân biệt rõ, tránh nhiều tool chồng chéo chức năng."
+        ]},
+        { h: "Độ tin cậy và tốc độ", points: [
+          ["Strict tool use:", " đặt `strict: true` trên định nghĩa tool, schema có `additionalProperties: false`. Input khi đó luôn khớp schema, bạn không phải từ chối lời gọi sai."],
+          ["Parallel tool calls:", " một lượt có thể chứa nhiều `tool_use`. Chạy song song rồi trả tất cả `tool_result` trong một tin nhắn `user` duy nhất."],
+          ["Streaming tool calls:", " `eager_input_streaming: true` cho input chảy về dần, giao diện không bị đứng. Đổi lại, bạn phải tự kiểm tra input trước khi chạy."]
+        ]},
+        { h: "Tool do Anthropic cung cấp", points: [
+          ["Code execution:", " Claude chạy code nó viết trong sandbox."],
+          ["Web search:", " giới hạn nguồn bằng `allowed_domains`."],
+          ["Computer use:", " điều khiển phần mềm desktop không có API."]
+        ]},
+        { h: "Giảm chi phí khi dùng nhiều tool", points: [
+          "Cache định nghĩa tool: giữ danh sách tool cố định và đúng thứ tự giữa các request.",
+          ["Programmatic tool calling:", " Claude gọi tool từ trong code, kết quả trung gian không đổ vào context."],
+          ["Tool search:", " khi có rất nhiều tool, đánh dấu `defer_loading` để chỉ nạp tool khi cần."]
+        ]}
+      ],
+      tips: [
+        "Trên Opus 5.5 và Sonnet 5.5, `tool_choice` kiểu `any` hoặc ép một tool cụ thể trả lỗi 400. Dùng `auto` kết hợp `strict: true` và chỉ dẫn trong prompt.",
+        "Câu hỏi hay gặp: vì sao model ngừng gọi tool song song? Thường do trả `tool_result` tách thành nhiều tin nhắn."
+      ]
+    },
+
+    "prompt-eng": {
+      title: "Prompt engineering (tài liệu chính thức)",
+      meta: "Anthropic Docs · đọc khoảng 1–2 giờ",
+      basis: "Tóm tắt theo hiểu biết của tôi về phần prompt engineering trong tài liệu của Anthropic.",
+      source: { label: "Mở tài liệu", href: "https://docs.anthropic.com" },
+      sections: [
+        { h: "Làm gì trước khi viết prompt", points: [
+          "Định nghĩa tiêu chí thành công đo được và có một bộ test nhỏ. Không có eval thì không biết prompt mới có tốt hơn không."
+        ]},
+        { h: "Các kỹ thuật chính", points: [
+          ["Rõ ràng, trực tiếp:", " giải thích bối cảnh, người đọc kết quả, và lý do của từng yêu cầu."],
+          ["Ví dụ (multishot):", " 3–5 ví dụ đa dạng, bọc trong thẻ XML."],
+          ["Cho Claude suy nghĩ:", " bật adaptive thinking và chỉnh `effort` cho bài toán khó."],
+          ["XML tags:", " tách hướng dẫn, dữ liệu và định dạng đầu ra."],
+          ["Vai trò trong system prompt:", " giúp giọng văn và chuyên môn ổn định."],
+          ["Chia nhỏ tác vụ (prompt chaining):", " mỗi bước một prompt, dễ kiểm tra từng bước."],
+          ["Context dài:", " đặt tài liệu dài lên đầu, câu hỏi ở cuối."],
+          ["Định dạng đầu ra:", " cần JSON thì dùng structured outputs thay vì chỉ dặn bằng lời."]
+        ]},
+        { h: "Lưu ý với model mới", points: [
+          "Model mới làm theo chỉ dẫn rất sát. Prompt dày đặc chữ in hoa “PHẢI”, “KHÔNG BAO GIỜ” có thể khiến model quá thận trọng.",
+          "Nói điều bạn muốn model làm, thay vì chỉ liệt kê điều cấm.",
+          "Giảm bịa thông tin: cho phép trả lời “không biết”, yêu cầu trích dẫn từ tài liệu."
+        ]}
+      ],
+      tips: [
+        "Đề thi hay đưa một prompt có vấn đề và hỏi cách sửa tốt nhất. Đáp án thường là thêm bối cảnh, tách dữ liệu bằng XML hoặc dùng structured outputs.",
+        "Phân biệt system prompt (quy tắc chung, ổn định, nên cache) với nội dung đổi theo từng request (đặt sau)."
+      ]
+    },
+
+    "mcp-intro": {
+      title: "Introduction to Model Context Protocol",
+      meta: "Claude Academy · 10 bài · 1 giờ · 1 quiz",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/introduction-to-model-context-protocol" },
+      sections: [
+        { h: "MCP là gì", points: [
+          "Chuẩn mở để ứng dụng AI kết nối với dữ liệu và công cụ. Viết server một lần, mọi ứng dụng hỗ trợ MCP đều dùng được.",
+          ["Kiến trúc:", " host (ứng dụng như Claude Code) chứa client, mỗi client giữ một kết nối tới một server. Các bên trao đổi bằng JSON-RPC."]
+        ]},
+        { h: "Ba loại năng lực của server", points: [
+          ["Tools:", " model quyết định gọi, có thể thay đổi dữ liệu (gửi email, ghi database)."],
+          ["Resources:", " dữ liệu chỉ để đọc, định danh bằng URI. Ứng dụng quyết định đưa vào context."],
+          ["Prompts:", " mẫu prompt dựng sẵn, người dùng chủ động chọn (ví dụ một lệnh slash)."]
+        ]},
+        { h: "Xây server và client bằng Python", points: [
+          ["Server:", " Python SDK có decorator `@mcp.tool()`, `@mcp.resource(\"uri\")`, `@mcp.prompt()`. Docstring và type hint trở thành mô tả và schema."],
+          ["Server Inspector:", " giao diện để thử từng tool, resource, prompt mà không cần ứng dụng thật."],
+          ["Client:", " liệt kê tool, gọi tool, đọc resource, lấy prompt, rồi chuyển kết quả cho Claude."]
+        ]}
+      ],
+      tips: [
+        "Câu hỏi kinh điển: dữ liệu nên là tool hay resource? Có hành động hoặc model cần tự quyết thì là tool. Chỉ cung cấp dữ liệu để đọc thì là resource.",
+        "Nhớ ai điều khiển: tools do model, resources do ứng dụng, prompts do người dùng."
+      ]
+    },
+
+    "mcp-advanced": {
+      title: "Model Context Protocol: Advanced topics",
+      meta: "Claude Academy · 11 bài · 1,5 giờ · 1 quiz",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/model-context-protocol-advanced-topics" },
+      sections: [
+        { h: "Tính năng nâng cao", points: [
+          ["Sampling:", " server nhờ client gọi LLM hộ. Server không cần API key riêng, client giữ quyền kiểm soát và chi phí."],
+          ["Notifications:", " server gửi log và tiến độ cho tác vụ chạy lâu, người dùng không phải chờ trong im lặng."],
+          ["Roots:", " client cho server biết thư mục hoặc URI nào được phép truy cập, tạo ranh giới an toàn."]
+        ]},
+        { h: "Các loại thông điệp", points: [
+          ["Request:", " có `id`, bên kia phải trả lời."],
+          ["Result hoặc error:", " câu trả lời cho một request."],
+          ["Notification:", " không có `id`, không cần trả lời."]
+        ]},
+        { h: "Transport", points: [
+          ["STDIO:", " client chạy server như một tiến trình con, giao tiếp qua stdin/stdout. Mở đầu bằng bắt tay `initialize` rồi `initialized`. Chỉ dùng trên cùng máy."],
+          ["Streamable HTTP:", " server là một endpoint HTTP. Phản hồi có thể là JSON hoặc stream SSE. Phiên được theo dõi bằng header session id."],
+          ["Stateless HTTP:", " tắt trạng thái phiên để chạy nhiều bản server sau load balancer. Đổi lại mất các tính năng cần server chủ động gửi về client như sampling hay notification theo phiên."]
+        ]}
+      ],
+      tips: [
+        "Chọn STDIO cho công cụ chạy local của một người dùng, Streamable HTTP cho server dùng chung hoặc từ xa.",
+        "Đề có thể hỏi vì sao một server HTTP scale ngang bị lỗi. Thường là do phụ thuộc trạng thái phiên mà không bật chế độ stateless."
+      ]
+    },
+
+    "subagents-skills": {
+      title: "Subagents và Agent Skills",
+      meta: "Claude Academy · 2 khoá · 4 + 6 bài · 1 giờ 45 phút",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở danh sách khoá học", href: "https://academy.claude.com/courses" },
+      sections: [
+        { h: "Subagents: giao việc cho agent phụ", points: [
+          "Subagent chạy trong context riêng và chỉ trả về bản tóm tắt, giúp context chính gọn và tập trung.",
+          ["Tạo subagent:", " file Markdown trong `.claude/agents/`, frontmatter khai báo tên, mô tả (khi nào dùng), danh sách tool và model."],
+          ["Thiết kế tốt:", " mô tả rõ phạm vi, chỉ cấp tool cần thiết, yêu cầu đầu ra có cấu trúc."],
+          ["Nên dùng:", " tìm kiếm rộng, đọc nhiều file, review code."],
+          ["Tránh:", " chia nhỏ việc cần trao đổi qua lại liên tục, hoặc tạo subagent cho việc vài bước là xong."]
+        ]},
+        { h: "Agent Skills: dạy quy chuẩn một lần", points: [
+          ["Skill", " là thư mục có file `SKILL.md` (frontmatter `name`, `description`) cùng tài liệu và script đi kèm."],
+          ["Progressive disclosure:", " lúc đầu Claude chỉ thấy mô tả, khi yêu cầu khớp mới nạp nội dung đầy đủ. Vì vậy phần mô tả quyết định skill có được dùng không."],
+          "Có thể khai báo trước các tool được phép, tách skill lớn thành nhiều file.",
+          "Chia sẻ qua repo hoặc plugin. Gỡ lỗi bằng trình kiểm tra và `claude --debug`."
+        ]},
+        { h: "Chọn cơ chế nào", points: [
+          ["CLAUDE.md:", " quy ước chung, luôn được nạp."],
+          ["Skills:", " quy trình chuyên biệt, nạp khi cần."],
+          ["Subagents:", " việc cần context riêng."],
+          ["Hooks:", " lệnh chắc chắn chạy theo sự kiện, không phụ thuộc vào việc model có nhớ hay không."],
+          ["MCP:", " kết nối hệ thống bên ngoài."]
+        ]}
+      ],
+      tips: [
+        "Câu hỏi tình huống hay gặp: “muốn chắc chắn luôn chạy formatter sau khi sửa file” thì dùng hook, không dùng CLAUDE.md hay skill.",
+        "Skill không được kích hoạt thường do phần `description` quá chung chung."
+      ]
+    },
+
+    "effective-agents": {
+      title: "Building effective agents",
+      meta: "Bài viết của Anthropic · 12/2024 · đọc khoảng 20 phút",
+      basis: "Tóm tắt theo hiểu biết của tôi về bài viết gốc.",
+      source: { label: "Mở bài viết", href: "https://www.anthropic.com/research/building-effective-agents" },
+      sections: [
+        { h: "Workflow hay agent", points: [
+          ["Workflow:", " LLM và tool đi theo luồng do code định sẵn. Dễ đoán, dễ kiểm soát."],
+          ["Agent:", " LLM tự quyết định các bước và tool. Linh hoạt hơn nhưng tốn hơn và khó đoán hơn."],
+          "Bắt đầu bằng giải pháp đơn giản nhất. Nhiều khi một lời gọi LLM có retrieval và ví dụ là đủ."
+        ]},
+        { h: "Các mẫu workflow", points: [
+          ["Augmented LLM:", " khối nền gồm LLM cộng retrieval, tool và bộ nhớ."],
+          ["Prompt chaining:", " chia thành các bước nối tiếp, có thể chèn bước kiểm tra giữa chừng."],
+          ["Routing:", " phân loại đầu vào rồi chuyển tới prompt hoặc model phù hợp."],
+          ["Parallelization:", " chia việc chạy song song, hoặc chạy cùng việc nhiều lần rồi bỏ phiếu."],
+          ["Orchestrator-workers:", " một LLM chia việc động cho các worker rồi tổng hợp."],
+          ["Evaluator-optimizer:", " một LLM tạo kết quả, một LLM khác đánh giá và góp ý, lặp đến khi đạt."]
+        ]},
+        { h: "Khi nào dùng agent và cách làm tốt", points: [
+          "Dùng cho bài toán mở, không đoán trước được số bước.",
+          "Sau mỗi bước, agent cần thông tin thật từ môi trường (kết quả tool, kết quả test). Đặt điểm dừng như số vòng tối đa, và chạy trong sandbox.",
+          ["Ba nguyên tắc:", " giữ thiết kế đơn giản, minh bạch (cho thấy agent đang lập kế hoạch gì), và đầu tư vào giao diện tool."],
+          ["Giao diện tool:", " viết tài liệu tool như viết cho một lập trình viên mới, thiết kế tham số sao cho khó dùng sai."]
+        ]}
+      ],
+      tips: [
+        "Domain Agents & Workflows (~15%) hay hỏi chọn mẫu nào cho tình huống nào. Hãy học thuộc 5 mẫu workflow kèm một ví dụ cho mỗi mẫu.",
+        "Khi đề có các bước cố định và cần độ ổn định cao, đáp án thường là workflow, không phải agent."
+      ]
+    },
+
+    "mcp-spec": {
+      title: "Đặc tả MCP: đọc gì để tự viết server",
+      meta: "modelcontextprotocol.io",
+      basis: "Tóm tắt theo hiểu biết của tôi về cấu trúc tài liệu đặc tả.",
+      source: { label: "Mở đặc tả MCP", href: "https://modelcontextprotocol.io" },
+      sections: [
+        { h: "Các phần nên đọc", points: [
+          ["Architecture:", " vai trò host, client, server."],
+          ["Lifecycle:", " bắt tay `initialize`, hai bên khai báo năng lực (capabilities) mình hỗ trợ."],
+          ["Server features:", " tools, resources, prompts."],
+          ["Client features:", " sampling, roots, elicitation (server hỏi thêm thông tin từ người dùng)."],
+          ["Transports:", " STDIO và Streamable HTTP."],
+          ["Authorization:", " server HTTP dùng OAuth 2.1."]
+        ]},
+        { h: "Gợi ý bài tự làm", points: [
+          "Viết server có 2 tool (một đọc, một ghi) và 1 resource, chạy bằng STDIO.",
+          "Kiểm tra bằng MCP Inspector, rồi thêm vào Claude Code bằng `claude mcp add`.",
+          "Viết một agent gọi server qua MCP connector của Messages API, hoặc qua client tự viết.",
+          "Mở rộng: chuyển sang Streamable HTTP và thử chế độ stateless."
+        ]}
+      ],
+      tips: [
+        "Không cần học thuộc toàn bộ đặc tả. Tập trung vào lifecycle, ba loại năng lực của server và cách chọn transport."
+      ]
+    },
+
+    "claude-code": {
+      title: "Claude Code 101 và Claude Code in Action",
+      meta: "Claude Academy · 12 + 9 bài · 2,5 giờ",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở Claude Code 101", href: "https://academy.claude.com/courses/claude-code-101" },
+      sections: [
+        { h: "Claude Code 101", points: [
+          "Claude Code là coding agent chạy trong terminal, IDE và desktop. Nó thu thập context, hành động, rồi kiểm tra kết quả.",
+          ["Chế độ quyền:", " mặc định hỏi trước khi sửa, accept edits (tự sửa file), auto, và Plan Mode (chỉ lập kế hoạch, chưa sửa)."],
+          ["Quy trình:", " explore → plan → code → commit."],
+          ["Quản lý context:", " `/clear` để bắt đầu lại, `/compact` để tóm tắt, `/context` để xem đang dùng bao nhiêu."],
+          ["Tuỳ biến:", " CLAUDE.md (quy ước, lệnh build và test), subagents, skills, MCP, hooks."]
+        ]},
+        { h: "Claude Code in Action", points: [
+          ["Điều khiển phiên dài:", " Plan Mode, compaction, rewind về checkpoint trước."],
+          ["CLAUDE.md hiệu quả:", " ngắn, cụ thể, có lệnh chạy test để Claude tự kiểm tra."],
+          ["Tự động hoá:", " tác vụ theo lịch, chạy không tương tác bằng `claude -p`, GitHub Actions và code review tự động."],
+          ["Tin tưởng kết quả:", " kiểm tra phiên chạy không giám sát bằng test và review diff. Đóng gói skills, hooks, lệnh thành plugin cho cả đội."]
+        ]}
+      ],
+      tips: [
+        "Domain Claude Code chỉ chiếm khoảng 3% điểm. Học đủ để phân biệt các cơ chế tuỳ biến, đừng dành quá nhiều thời gian.",
+        "Phần hooks và quyền cũng liên quan tới domain Security & Safety (~8%)."
+      ]
+    },
+
+    "evals": {
+      title: "Introduction to evals",
+      meta: "Claude Academy · 4 bài · 1 giờ · 1 quiz",
+      basis: ACADEMY_BASIS,
+      source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/introduction-to-evals" },
+      sections: [
+        { h: "Trước khi ra mắt", points: [
+          ["Đặt ngưỡng chính xác tối thiểu", " dựa trên cái giá của một lần trả lời sai."],
+          ["Chọn model rẻ nhất đạt ngưỡng,", " tính theo chi phí mỗi tác vụ hoàn thành, không theo giá mỗi request."],
+          ["Eval tối thiểu:", " lấy case từ dữ liệu thật của bạn, có cả ca khó và ca biên."],
+          ["Chấm điểm:", " bằng code khi có đáp án xác định, bằng LLM judge với rubric rõ cho câu trả lời mở."],
+          "Sửa prompt trước, chỉ nâng lên model đắt hơn khi prompt tốt nhất vẫn chưa đạt."
+        ]},
+        { h: "Sau khi ra mắt", points: [
+          ["CI:", " một bộ eval nhỏ chặn merge khi chất lượng tụt."],
+          ["Bộ eval đầy đủ:", " chạy qua Batch API để rẻ hơn 50%."],
+          ["Phát hiện drift:", " lấy mẫu traffic thật hằng đêm để chấm điểm."]
+        ]}
+      ],
+      tips: [
+        "Kết hợp với domain Model Selection (~17%): đề hay hỏi cách chứng minh một model rẻ hơn là đủ tốt. Đáp án là eval trên dữ liệu thật.",
+        "Nên kiểm tra LLM judge bằng vài case chấm tay trước khi tin điểm của nó."
+      ]
+    },
+
+    "mock-exam": {
+      title: "Luyện đề thi thử",
+      meta: "AICertGuides · trang cộng đồng, không chính thức",
+      basis: "Thông tin về hình thức thi lấy từ trang cộng đồng, chưa xác nhận với Anthropic.",
+      source: { label: "Mở AICertGuides", href: "https://aicertguides.com/blog/claude-certified-developer-foundations-exam-guide" },
+      sections: [
+        { h: "Hình thức thi (theo nguồn không chính thức)", points: [
+          "53 câu trắc nghiệm một hoặc nhiều đáp án, trong 120 phút, tức khoảng 2 phút mỗi câu.",
+          "Cần đạt 720/1000 điểm. Chứng chỉ có hiệu lực 12 tháng.",
+          "Thi có giám sát, xác minh danh tính, qua Pearson."
+        ]},
+        { h: "Cách dùng đề thử hiệu quả", points: [
+          "Làm bài chẩn đoán trước để biết domain nào yếu.",
+          "Ôn theo domain yếu, ưu tiên domain có tỷ trọng cao.",
+          "Làm ít nhất 2 đề đầy đủ có bấm giờ.",
+          "Với mỗi câu sai, ghi lại thuộc domain nào và vì sao sai.",
+          "Gợi ý của tôi: chỉ đăng ký thi khi đạt ổn định khoảng 80% trên đề thử."
+        ]}
+      ],
+      tips: [
+        "Câu hỏi thật có thể khác đề thử. Dùng đề thử để luyện tốc độ và tìm lỗ hổng, đừng học thuộc đáp án."
+      ]
+    }
+  };
+
+  var TRACKS = [
+    {
+      id: "system-design",
+      name: "System design",
+      sub: "6 tuần · 1–1,5 giờ ngày thường, 3–4 giờ cuối tuần",
+      intro: "Với mỗi đề luyện, tự vẽ và trình bày trong 45 phút trước, sau đó mới đọc lời giải.",
+      weeks: [
+        { id: "sd1", label: "Tuần 1", title: "Khung trả lời và kiến thức nền", items: [
+          { id: "sd1-1", text: "Đọc phần khung trả lời trong System Design in a Hurry", kind: "learn", note: "hello-interview" },
+          { id: "sd1-2", text: "Luyện ước lượng nhanh: QPS, dung lượng, băng thông", kind: "learn" },
+          { id: "sd1-3", text: "DNS, load balancer (L4 và L7), CDN", kind: "learn" },
+          { id: "sd1-4", text: "Thiết kế API: REST, gRPC, phân trang, versioning", kind: "learn" },
+          { id: "sd1-5", text: "URL Shortener", kind: "practice" },
+          { id: "sd1-6", text: "Pastebin", kind: "practice" }
+        ]},
+        { id: "sd2", label: "Tuần 2", title: "Lưu trữ dữ liệu", items: [
+          { id: "sd2-1", text: "SQL hay NoSQL: khi nào chọn loại nào", kind: "learn" },
+          { id: "sd2-2", text: "Index (B-tree, LSM tree) và replication", kind: "learn" },
+          { id: "sd2-3", text: "Sharding và consistent hashing", kind: "learn" },
+          { id: "sd2-4", text: "CAP, PACELC và các mức consistency", kind: "learn" },
+          { id: "sd2-5", text: "Chiến lược cache: cache-aside, write-through, invalidation", kind: "learn" },
+          { id: "sd2-6", text: "Đọc DDIA chương 2, 3, 5, 6", kind: "learn" },
+          { id: "sd2-7", text: "Ticketmaster (tranh chấp ghế, locking)", kind: "practice" }
+        ]},
+        { id: "sd3", label: "Tuần 3", title: "Xử lý bất đồng bộ và phân tán", items: [
+          { id: "sd3-1", text: "Message queue và Kafka: partition, consumer group", kind: "learn" },
+          { id: "sd3-2", text: "Idempotency và delivery semantics", kind: "learn" },
+          { id: "sd3-3", text: "Rate limiting: token bucket, sliding window", kind: "learn" },
+          { id: "sd3-4", text: "Distributed lock, saga và 2PC", kind: "learn" },
+          { id: "sd3-5", text: "Đọc DDIA chương 7, 9, 11", kind: "learn" },
+          { id: "sd3-6", text: "Rate Limiter", kind: "practice" },
+          { id: "sd3-7", text: "Notification System", kind: "practice" }
+        ]},
+        { id: "sd4", label: "Tuần 4", title: "Các đề kinh điển", items: [
+          { id: "sd4-1", text: "News Feed: fan-out on write và fan-out on read", kind: "practice" },
+          { id: "sd4-2", text: "WhatsApp: WebSocket, trạng thái online", kind: "practice" },
+          { id: "sd4-3", text: "Uber: geo index (geohash, quadtree)", kind: "practice" },
+          { id: "sd4-4", text: "Dropbox: chia nhỏ file, đồng bộ", kind: "practice" },
+          { id: "sd4-5", text: "YouTube: upload, transcode, streaming", kind: "practice" }
+        ]},
+        { id: "sd5", label: "Tuần 5", title: "Các phần đi sâu cho cấp senior", items: [
+          { id: "sd5-1", text: "Độ tin cậy: SLO, retry, circuit breaker, backpressure", kind: "learn" },
+          { id: "sd5-2", text: "Observability: metrics, log, tracing", kind: "learn" },
+          { id: "sd5-3", text: "Multi-region, bảo mật và chi phí", kind: "learn" },
+          { id: "sd5-4", text: "Đọc 3 bài engineering blog (Uber, Discord, Stripe)", kind: "learn" },
+          { id: "sd5-5", text: "Ad Click Aggregator (Top-K)", kind: "practice" },
+          { id: "sd5-6", text: "Job Scheduler", kind: "practice" },
+          { id: "sd5-7", text: "Payment System", kind: "practice" }
+        ]},
+        { id: "sd6", label: "Tuần 6", title: "Phỏng vấn thử", items: [
+          { id: "sd6-1", text: "Phỏng vấn thử buổi 1 (45 phút, bấm giờ)", kind: "practice" },
+          { id: "sd6-2", text: "Phỏng vấn thử buổi 2", kind: "practice" },
+          { id: "sd6-3", text: "Phỏng vấn thử buổi 3", kind: "practice" },
+          { id: "sd6-4", text: "Phỏng vấn thử buổi 4", kind: "practice" },
+          { id: "sd6-5", text: "Ôn lại các điểm yếu ghi nhận sau mỗi buổi", kind: "learn" },
+          { id: "sd6-6", text: "Chuẩn bị 2–3 câu chuyện về hệ thống bạn từng thiết kế", kind: "learn" }
+        ]}
+      ]
+    },
+    {
+      id: "claude-dev",
+      name: "Claude Developer: Foundations",
+      sub: "4 tuần · khoảng 1 giờ mỗi ngày",
+      intro: "Hơn một nửa số điểm nằm ở tích hợp API và chọn model, nên dành nhiều thời gian nhất cho tuần 1 và 2.",
+      callout: true,
+      weights: [
+        ["Applications & Integration", 33.1],
+        ["Model Selection & Optimisation", 16.8],
+        ["Agents & Workflows", 14.7],
+        ["Prompt & Context Engineering", 11.0],
+        ["Tools & MCP", 10.6],
+        ["Security & Safety", 8.1],
+        ["Claude Code", 3.1],
+        ["Eval, Testing & Debugging", 2.6]
+      ],
+      weeks: [
+        { id: "cd0", label: "Trước khi bắt đầu", title: "Kiểm tra điều kiện thi", items: [
+          { id: "cd0-1", text: "Hỏi công ty có thuộc Claude Partner Network không", kind: "learn" },
+          { id: "cd0-2", text: "Đọc hướng dẫn thi chính thức và xác nhận lại tỷ trọng các phần", kind: "learn" }
+        ]},
+        { id: "cd1", label: "Tuần 1", title: "Nền tảng Claude API", items: [
+          { id: "cd1-1", text: "Claude Platform 101 (1,5 giờ)", kind: "learn", note: "platform-101" },
+          { id: "cd1-2", text: "Building with the Claude API (9 giờ)", kind: "learn", note: "building-api" },
+          { id: "cd1-3", text: "Chatbot có streaming", kind: "build" },
+          { id: "cd1-4", text: "Thử nhiều model, đếm token, dùng prompt caching và Batch API", kind: "build" }
+        ]},
+        { id: "cd2", label: "Tuần 2", title: "Prompt engineering và tool use", items: [
+          { id: "cd2-1", text: "Tool use with the Messages API (1,5 giờ)", kind: "learn", note: "tool-use" },
+          { id: "cd2-2", text: "Đọc phần prompt engineering trong tài liệu chính thức", kind: "learn", note: "prompt-eng" },
+          { id: "cd2-3", text: "App có 2–3 tool, structured output và xử lý lỗi", kind: "build" }
+        ]},
+        { id: "cd3", label: "Tuần 3", title: "Agents và MCP", items: [
+          { id: "cd3-1", text: "Introduction to Model Context Protocol (1 giờ)", kind: "learn", note: "mcp-intro" },
+          { id: "cd3-2", text: "Model Context Protocol: Advanced topics (1,5 giờ)", kind: "learn", note: "mcp-advanced" },
+          { id: "cd3-3", text: "Introduction to subagents và Introduction to agent skills", kind: "learn", note: "subagents-skills" },
+          { id: "cd3-4", text: "Đọc bài Building effective agents", kind: "learn", note: "effective-agents" },
+          { id: "cd3-5", text: "Tự viết một MCP server và một agent dùng server đó", kind: "build", note: "mcp-spec" }
+        ]},
+        { id: "cd4", label: "Tuần 4", title: "Claude Code, bảo mật, eval và thi thử", items: [
+          { id: "cd4-1", text: "Claude Code 101 hoặc Claude Code in Action", kind: "learn", note: "claude-code" },
+          { id: "cd4-2", text: "Introduction to evals (1 giờ)", kind: "learn", note: "evals" },
+          { id: "cd4-3", text: "Ôn bảo mật: prompt injection, guardrails, quản lý API key, hooks", kind: "learn" },
+          { id: "cd4-4", text: "Làm đề thi thử", kind: "practice", note: "mock-exam" },
+          { id: "cd4-5", text: "Ôn lại phần còn yếu, rồi đăng ký thi", kind: "learn" }
+        ]}
+      ]
+    }
+  ];
+
+  var KIND_LABEL = { practice: "Luyện đề", build: "Tự làm" };
+  var LS_KEY = "senior-prep-progress-v1";
+  var STATUS_TEXT = {
+    loading: "Đang tải tiến độ…",
+    cloud: "Tiến độ được lưu vào tài khoản của bạn.",
+    saving: "Đang lưu…",
+    saved: "Đã lưu.",
+    stale: "Chưa kết nối được nơi lưu. Tiến độ hiển thị có thể chưa mới nhất.",
+    local: "Tiến độ chỉ lưu trên trình duyệt này.",
+    error: "Không lưu được vào tài khoản. Tiến độ vẫn được giữ trên trình duyệt này."
+  };
+
+  var done = readLocal();
+  var ref = null, unsub = null, saveTimer = null, saving = false, again = false, loadTimer = null, firstSnap = true;
+  var current = TRACKS[0].id;
+  var tabEls = {}, panelEls = {}, weekEls = {}, itemEls = {};
+  var noteIndex = {};   // note key -> { track, week, item }
+  var openNote = null;  // { key, itemId, cb }
+  var returnTo = null;  // item id to scroll back to
+
+  function readLocal() {
+    try {
+      var v = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+      return v && typeof v === "object" ? v : {};
+    } catch (e) { return {}; }
+  }
+  function writeLocal() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(done)); } catch (e) {}
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  // Text with `code` spans, built without HTML parsing.
+  function rich(parent, text) {
+    String(text).split("`").forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) parent.appendChild(el("code", null, part));
+      else parent.appendChild(document.createTextNode(part));
+    });
+    return parent;
+  }
+  function point(p) {
+    var li = el("li");
+    if (Array.isArray(p)) {
+      rich(li.appendChild(el("strong")), p[0]);
+      rich(li, p[1]);
+    } else {
+      rich(li, p);
+    }
+    return li;
+  }
+  function bar(cls) {
+    var b = el("div", "bar" + (cls ? " " + cls : ""));
+    b.appendChild(el("span"));
+    return b;
+  }
+  function setBar(b, d, t) {
+    var pct = t ? Math.round((d / t) * 100) : 0;
+    b.firstChild.style.width = pct + "%";
+    b.classList.toggle("is-full", t > 0 && d === t);
+    return pct;
+  }
+  function setStatus(state) {
+    var s = document.getElementById("status");
+    s.dataset.state = state;
+    s.textContent = STATUS_TEXT[state];
+  }
+  function allItems(track) {
+    var out = [];
+    track.weeks.forEach(function (w) { out = out.concat(w.items); });
+    return out;
+  }
+  function countDone(items) {
+    var n = 0;
+    items.forEach(function (it) { if (done[it.id]) n++; });
+    return n;
+  }
+
+  function build() {
+    var tabs = document.getElementById("tabs");
+    var panels = document.getElementById("panels");
+    TRACKS.forEach(function (t) {
+      var tab = el("button", "tab");
+      tab.type = "button";
+      tab.id = "tab-" + t.id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel-" + t.id);
+      var top = el("span", "tab-top");
+      var nm = el("span", "tab-name", t.name);
+      var pct = el("span", "tab-pct", "0%");
+      top.appendChild(nm); top.appendChild(pct);
+      var b = bar();
+      var sub = el("span", "tab-sub", t.sub);
+      tab.appendChild(top); tab.appendChild(b); tab.appendChild(sub);
+      tab.addEventListener("click", function () { location.hash = t.id; });
+      tabs.appendChild(tab);
+      tabEls[t.id] = { tab: tab, pct: pct, bar: b };
+
+      var panel = el("section", "panel");
+      panel.id = "panel-" + t.id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      var intro = el("div", "panel-intro");
+      intro.appendChild(el("h2", null, t.name));
+      intro.appendChild(el("p", null, t.intro));
+      panel.appendChild(intro);
+
+      if (t.callout) {
+        var c = el("div", "callout");
+        c.appendChild(el("strong", null, "Làm việc này trước: "));
+        c.appendChild(document.createTextNode("hiện chỉ thành viên Claude Partner Network mới đăng ký thi được. Nếu công ty bạn chưa phải đối tác, bạn vẫn học được các khoá trên Claude Academy và nhận chứng chỉ hoàn thành."));
+        panel.appendChild(c);
+      }
+
+      if (t.weights) {
+        var wbox = el("div", "weights");
+        wbox.appendChild(el("h3", null, "Tỷ trọng điểm theo phần thi"));
+        var max = 0;
+        t.weights.forEach(function (w) { if (w[1] > max) max = w[1]; });
+        t.weights.forEach(function (w) {
+          var row = el("div", "wrow");
+          row.appendChild(el("span", "wname", w[0]));
+          var wb = el("div", "wbar");
+          var fill = el("span");
+          fill.style.width = (w[1] / max * 100) + "%";
+          wb.appendChild(fill);
+          row.appendChild(wb);
+          row.appendChild(el("span", "wpct", w[1].toFixed(1).replace(".", ",") + "%"));
+          wbox.appendChild(row);
+        });
+        wbox.appendChild(el("p", "note", "Theo trang cộng đồng không chính thức. 53 câu, 120 phút, cần đạt 720/1000, hiệu lực 12 tháng (chưa xác nhận với Anthropic)."));
+        panel.appendChild(wbox);
+      }
+
+      var weeks = el("div", "weeks");
+      t.weeks.forEach(function (w) {
+        var card = el("article", "week");
+        var head = el("div", "week-head");
+        var label = el("div", "week-label");
+        label.appendChild(el("span", null, w.label));
+        var pill = el("span", "pill");
+        pill.hidden = true;
+        label.appendChild(pill);
+        head.appendChild(label);
+        var count = el("span", "week-count", "0/" + w.items.length);
+        head.appendChild(count);
+        head.appendChild(el("h3", "week-title", w.title));
+        var wb2 = bar();
+        head.appendChild(wb2);
+        card.appendChild(head);
+
+        var ul = el("ul", "items");
+        w.items.forEach(function (it) {
+          var li = el("li", "item");
+          li.id = "item-" + it.id;
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = "cb-" + it.id;
+          cb.addEventListener("change", function () { toggle(it.id, cb.checked); });
+          var body = el("div", "item-body");
+          var lab = el("label", null, it.text);
+          lab.htmlFor = cb.id;
+          body.appendChild(lab);
+          if (KIND_LABEL[it.kind]) body.appendChild(el("span", "tag" + (it.kind === "build" ? " tag-build" : ""), KIND_LABEL[it.kind]));
+          if (it.note && NOTES[it.note]) {
+            var a = el("a", "note-link", "Xem tóm tắt →");
+            a.href = "#note-" + it.note;
+            body.appendChild(a);
+            noteIndex[it.note] = { track: t, week: w, item: it };
+          }
+          li.appendChild(cb); li.appendChild(body);
+          ul.appendChild(li);
+          itemEls[it.id] = { li: li, cb: cb };
+        });
+        card.appendChild(ul);
+        weeks.appendChild(card);
+        weekEls[w.id] = { card: card, pill: pill, count: count, bar: wb2, week: w };
+      });
+      panel.appendChild(weeks);
+      panels.appendChild(panel);
+      panelEls[t.id] = panel;
+    });
+  }
+
+  function renderNote(key) {
+    var n = NOTES[key], ix = noteIndex[key];
+    var view = document.getElementById("note-view");
+    view.textContent = "";
+
+    var back = el("button", "back", "← Quay lại checklist");
+    back.type = "button";
+    back.addEventListener("click", function () {
+      returnTo = ix.item.id;
+      location.hash = ix.track.id;
+    });
+    view.appendChild(back);
+
+    var head = el("header", "note-head");
+    head.appendChild(el("p", "eyebrow", ix.track.name + " · " + ix.week.label));
+    head.appendChild(el("h2", null, n.title));
+    head.appendChild(el("p", "note-meta", n.meta));
+    head.appendChild(el("p", "note-basis", n.basis));
+    var actions = el("div", "note-actions");
+    var check = el("label", "note-check");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "note-cb";
+    cb.checked = !!done[ix.item.id];
+    cb.addEventListener("change", function () { toggle(ix.item.id, cb.checked); });
+    check.appendChild(cb);
+    check.appendChild(document.createTextNode("Đã học xong mục này"));
+    actions.appendChild(check);
+    var src = el("a", "source-link", n.source.label + " ↗");
+    src.href = n.source.href;
+    src.target = "_blank";
+    src.rel = "noopener";
+    actions.appendChild(src);
+    head.appendChild(actions);
+    view.appendChild(head);
+
+    var secs = el("div", "note-sections");
+    n.sections.forEach(function (s) {
+      var box = el("section", "note-sec");
+      box.appendChild(el("h3", null, s.h));
+      var ul = el("ul");
+      s.points.forEach(function (p) { ul.appendChild(point(p)); });
+      box.appendChild(ul);
+      secs.appendChild(box);
+    });
+    view.appendChild(secs);
+
+    if (n.tips && n.tips.length) {
+      var tips = el("aside", "tips");
+      tips.appendChild(el("h3", null, "Mẹo ôn thi"));
+      var tl = el("ul");
+      n.tips.forEach(function (p) { tl.appendChild(point(p)); });
+      tips.appendChild(tl);
+      view.appendChild(tips);
+    }
+
+    openNote = { key: key, itemId: ix.item.id, cb: cb };
+  }
+
+  function sync() {
+    Object.keys(itemEls).forEach(function (id) {
+      var on = !!done[id];
+      itemEls[id].cb.checked = on;
+      itemEls[id].li.classList.toggle("is-done", on);
+    });
+    if (openNote) openNote.cb.checked = !!done[openNote.itemId];
+    updateCounts();
+  }
+
+  function updateCounts() {
+    TRACKS.forEach(function (t) {
+      var items = allItems(t);
+      var pct = setBar(tabEls[t.id].bar, countDone(items), items.length);
+      tabEls[t.id].pct.textContent = pct + "%";
+      var currentFound = false;
+      t.weeks.forEach(function (w) {
+        var e = weekEls[w.id];
+        var d = countDone(w.items), n = w.items.length;
+        e.count.textContent = d + "/" + n;
+        setBar(e.bar, d, n);
+        var complete = d === n;
+        var isCurrent = !complete && !currentFound;
+        if (isCurrent) currentFound = true;
+        e.card.classList.toggle("is-current", isCurrent);
+        if (complete) { e.pill.hidden = false; e.pill.className = "pill pill-done"; e.pill.textContent = "Xong"; }
+        else if (isCurrent) { e.pill.hidden = false; e.pill.className = "pill pill-now"; e.pill.textContent = "Đang học"; }
+        else { e.pill.hidden = true; }
+      });
+    });
+  }
+
+  function showTrack(id) {
+    if (!panelEls[id]) id = TRACKS[0].id;
+    current = id;
+    openNote = null;
+    document.getElementById("note-view").hidden = true;
+    document.getElementById("masthead").hidden = false;
+    document.getElementById("panels").hidden = false;
+    TRACKS.forEach(function (t) {
+      var on = t.id === id;
+      panelEls[t.id].hidden = !on;
+      tabEls[t.id].tab.setAttribute("aria-selected", on ? "true" : "false");
+      tabEls[t.id].tab.tabIndex = on ? 0 : -1;
+    });
+    if (returnTo && itemEls[returnTo]) {
+      var li = itemEls[returnTo].li;
+      returnTo = null;
+      li.scrollIntoView({ block: "center" });
+      li.classList.add("is-flash");
+      setTimeout(function () { li.classList.remove("is-flash"); }, 1200);
+    }
+  }
+
+  function showNote(key) {
+    renderNote(key);
+    current = noteIndex[key].track.id;
+    document.getElementById("masthead").hidden = true;
+    document.getElementById("panels").hidden = true;
+    document.getElementById("note-view").hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    var h = location.hash.slice(1);
+    if (h.indexOf("note-") === 0) {
+      var key = h.slice(5);
+      if (NOTES[key] && noteIndex[key]) {
+        returnTo = noteIndex[key].item.id;
+        showNote(key);
+        return;
+      }
+    }
+    showTrack(h);
+  }
+
+  function toggle(id, on) {
+    if (on) done[id] = true; else delete done[id];
+    itemEls[id].cb.checked = on;
+    itemEls[id].li.classList.toggle("is-done", on);
+    if (openNote && openNote.itemId === id) openNote.cb.checked = on;
+    updateCounts();
+    writeLocal();
+    if (!ref) return;
+    setStatus("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flush, 600);
+  }
+
+  function payload() {
+    var copy = {};
+    Object.keys(done).forEach(function (k) { copy[k] = true; });
+    return { done: copy, updatedAt: new Date().toISOString() };
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  async function flush() {
+    saveTimer = null;
+    if (!ref) return;
+    if (saving) { again = true; return; }
+    saving = true;
+    try {
+      try {
+        await ref.set(payload());
+      } catch (e) {
+        if (e && e.code === "unavailable") {
+          await wait(700 + Math.random() * 800);
+          await ref.set(payload());
+        } else { throw e; }
+      }
+      if (!saveTimer) setStatus("saved");
+    } catch (e) {
+      goLocal("error");
+    } finally {
+      saving = false;
+      if (again && ref) { again = false; flush(); }
+    }
+  }
+
+  function goLocal(state) {
+    clearTimeout(loadTimer);
+    if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    ref = null;
+    setStatus(state);
+  }
+
+  async function init() {
+    if (!window.claude || typeof window.claude.use !== "function") { setStatus("local"); return; }
+    var db = null, user = null, uid = null;
+    try {
+      var got = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      db = got[0]; user = got[1];
+      uid = user ? await user.id() : null;
+    } catch (e) {}
+    if (!db || !uid) { setStatus("local"); return; }
+    try { ref = db.doc("data/users/" + uid + "/progress"); }
+    catch (e) { ref = null; setStatus("local"); return; }
+
+    loadTimer = setTimeout(function () { if (ref) setStatus("stale"); }, 10000);
+    unsub = ref.onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) {
+        clearTimeout(loadTimer);
+        var s = document.getElementById("status").dataset.state;
+        if (s === "loading" || s === "stale") setStatus("cloud");
+      }
+      if (saveTimer || saving || snap.metadata.hasPendingWrites) return;
+      var data = snap.exists ? snap.data() : undefined;
+      if (!snap.exists) {
+        if (snap.metadata.fromCache) return;
+        // First visit with an account: keep progress already ticked in this browser and save it once.
+        if (firstSnap && Object.keys(done).length) {
+          firstSnap = false;
+          setStatus("saving");
+          flush();
+          return;
+        }
+        firstSnap = false;
+        done = {};
+      } else {
+        firstSnap = false;
+        var d = data && data.done && typeof data.done === "object" ? data.done : {};
+        done = {};
+        Object.keys(d).forEach(function (k) { if (d[k] === true && itemEls[k]) done[k] = true; });
+      }
+      writeLocal();
+      sync();
+    }, function () {
+      goLocal("local");
+    });
+  }
+
+  build();
+  sync();
+  route();
+  window.addEventListener("hashchange", route);
+  document.getElementById("tabs").addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var i = TRACKS.findIndex(function (t) { return t.id === current; });
+    var next = TRACKS[(i + (e.key === "ArrowRight" ? 1 : TRACKS.length - 1)) % TRACKS.length].id;
+    location.hash = next;
+    tabEls[next].tab.focus();
+  });
+  init();
+})();
+</script>
+
+</body>
+</html>

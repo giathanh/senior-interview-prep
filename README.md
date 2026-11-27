@@ -1,0 +1,79 @@
+# Lộ trình ôn phỏng vấn Senior
+
+Tài liệu tự ôn gồm hai lộ trình chạy song song:
+
+1. **System design**: 6 tuần, để chuẩn bị phỏng vấn cấp senior.
+2. **Claude Certified Developer: Foundations**: 4 tuần cùng một bước chuẩn bị.
+
+## Nội dung
+
+| File | Nội dung |
+|---|---|
+| [`index.html`](index.html) | Checklist tương tác: đánh dấu tiến độ và đọc tóm tắt từng bài học. Mở trực tiếp bằng trình duyệt, tiến độ lưu trong trình duyệt đó. |
+| [`docs/claude-dev-tuan-1.md`](docs/claude-dev-tuan-1.md) | Tóm tắt chi tiết tuần 1 lộ trình Claude Developer, kèm code mẫu chatbot có streaming |
+
+Bản checklist trên Claude (lưu tiến độ theo tài khoản): https://claude.ai/artifact/K2QyQRQqtzm57zTreb6be8
+
+## Lộ trình 1: System design (6 tuần)
+
+Giả định học 1–1,5 giờ vào ngày thường và 3–4 giờ vào cuối tuần. Với mỗi đề, tự vẽ và trình bày trong 45 phút trước, sau đó mới đọc lời giải.
+
+| Tuần | Chủ đề | Học gì | Đề luyện |
+|---|---|---|---|
+| 1 | Khung trả lời và kiến thức nền | Khung trả lời của Hello Interview, ước lượng nhanh (QPS, dung lượng, băng thông), DNS, load balancer, CDN, thiết kế API | URL Shortener, Pastebin |
+| 2 | Lưu trữ dữ liệu | SQL hay NoSQL, index, replication, sharding, consistent hashing, CAP/PACELC, các chiến lược cache. Đọc DDIA chương 2, 3, 5, 6 | Ticketmaster |
+| 3 | Xử lý bất đồng bộ và phân tán | Message queue và Kafka, idempotency, rate limiting, distributed lock, saga và 2PC. Đọc DDIA chương 7, 9, 11 | Rate Limiter, Notification System |
+| 4 | Các đề kinh điển | Fan-out, WebSocket, geo index, chia nhỏ file, streaming video | News Feed, WhatsApp, Uber, Dropbox, YouTube |
+| 5 | Các phần đi sâu cho cấp senior | SLO, retry, circuit breaker, backpressure, observability, multi-region, bảo mật, chi phí | Ad Click Aggregator, Job Scheduler, Payment System |
+| 6 | Phỏng vấn thử | 4–5 buổi có bấm giờ, ôn điểm yếu, chuẩn bị 2–3 câu chuyện về hệ thống từng thiết kế | Đề ngẫu nhiên |
+
+**Những điều giúp bạn đạt cấp senior:**
+- Tự dẫn dắt buổi phỏng vấn.
+- Ước lượng bằng con số cụ thể và dùng chúng để giải thích lựa chọn.
+- Chủ động chỉ ra điểm nghẽn và điểm có thể làm sập toàn hệ thống.
+- Nói rõ mình đánh đổi điều gì.
+- Nhắc đến phần vận hành.
+
+**Tài liệu miễn phí:**
+- [Hello Interview](https://www.hellointerview.com)
+- [System Design Primer](https://github.com/donnemartin/system-design-primer)
+- [System Design 101](https://github.com/ByteByteGoHq/system-design-101)
+- [Khoá System Design của Karan Pratap Singh](https://github.com/karanpratapsingh/system-design)
+- Sách *Designing Data-Intensive Applications*
+- Engineering blog của Uber, Netflix, Discord, Stripe
+
+## Lộ trình 2: Claude Certified Developer: Foundations (4 tuần)
+
+> **Làm việc này trước:** hiện chỉ thành viên Claude Partner Network mới đăng ký thi được. Hãy hỏi công ty bạn trước khi bắt đầu.
+
+**Tỷ trọng điểm** (theo trang cộng đồng không chính thức, chưa xác nhận với Anthropic):
+
+| Phần thi | Tỷ trọng |
+|---|---|
+| Applications & Integration | 33,1% |
+| Model Selection & Optimisation | 16,8% |
+| Agents & Workflows | 14,7% |
+| Prompt & Context Engineering | 11,0% |
+| Tools & MCP | 10,6% |
+| Security & Safety | 8,1% |
+| Claude Code | 3,1% |
+| Eval, Testing & Debugging | 2,6% |
+
+Theo cùng nguồn này, bài thi có 53 câu trong 120 phút, cần đạt 720/1000 điểm, chứng chỉ có hiệu lực 12 tháng.
+
+| Tuần | Khoá học trên [Claude Academy](https://academy.claude.com/courses) | Tự làm |
+|---|---|---|
+| 1 | Claude Platform 101, Building with the Claude API | Chatbot có streaming. Thử nhiều model, đếm token, dùng prompt caching và Batch API |
+| 2 | Tool use with the Messages API, phần prompt engineering trong tài liệu chính thức | App có 2–3 tool, có structured output và xử lý lỗi |
+| 3 | Introduction to MCP, MCP: Advanced topics, Introduction to subagents, Introduction to agent skills, bài *Building effective agents* | Một MCP server và một agent dùng server đó |
+| 4 | Claude Code 101 hoặc Claude Code in Action, Introduction to evals | Ôn bảo mật, làm đề thi thử, ôn lại phần còn yếu |
+
+**Tài liệu bổ sung:**
+- [Tài liệu chính thức của Anthropic](https://docs.anthropic.com)
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Đặc tả MCP](https://modelcontextprotocol.io)
+- [AICertGuides](https://aicertguides.com/blog/claude-certified-developer-foundations-exam-guide): đề thi thử, trang cộng đồng không chính thức
+
+---
+
+*Tổng hợp ngày 27/11/2026. Các bản tóm tắt khoá học dựa trên dàn bài công khai trên Claude Academy và tài liệu API, không phải bản chép lại video bài giảng.*
