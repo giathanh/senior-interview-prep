@@ -249,3 +249,16 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Điểm lệch còn lại giữa bài gốc và tài liệu: bài *Sharing skills* bảo khởi động lại nếu `.claude/agents` chưa có khi mở phiên, còn tài liệu subagent nói Claude Code theo dõi thư mục này. Đã ghi cả hai trong Lưu ý của W3-I05.
   - Nhóm I không có code Python; ví dụ là `SKILL.md`, cây thư mục, JSON managed settings và lệnh shell.
   - Cả 6 bài qua kiểm tra 400–900 từ không tính code (856–889 từ), HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trỏ đúng file.
+
+### 2026-12-08 · Nhóm OT
+
+- **Đã xong (1/1):** `W3-OT` (`on-tap-tuan-3.md`, 15 câu). Tuần 3 đã xong toàn bộ 41/41 bài.
+- **Cách làm:** Chỉ đọc mục "Lưu ý", "Tự kiểm tra" (và "Phần bổ sung" của bài trùng E01) của 40 bài, theo PLAN.md. Mục "Bạn sẽ học được gì" của bài ôn tập tổng hợp từ bảng chủ đề. Định dạng theo `on-tap-tuan-2.md`.
+- **Phân bổ câu hỏi:** MCP cơ bản (B7, E) 4 câu; MCP nâng cao (F) 4 câu; workflow và agent (B9, G) 3 câu; subagent (H) 2 câu; skill (I) 2 câu. Đáp án phân bổ A 3, B 5, C 4, D 3.
+- **Độ dài:** Phần ngoài câu hỏi khoảng 560 từ. Tính cả 15 câu và đáp án là khoảng 1.760 từ, tương đương bài ôn tập tuần 2 (khoảng 1.650 từ). Vẫn chưa có quy định độ dài riêng cho bài ôn tập.
+- **Thuật ngữ mới đề xuất:** Không có; bài ôn tập chỉ dùng thuật ngữ đã đề xuất ở các nhóm trước.
+- **Việc phiên sau cần biết:**
+  - Tuần 3 đã xong. Nhánh `bai-hoc/tuan-3` sẵn sàng để mở PR vào `main` (chưa mở PR; chỉ làm khi người dùng yêu cầu).
+  - Sau khi merge: gộp thuật ngữ mới từ các mục bàn giao B7-1 → I vào `THUAT-NGU.md`. Link sang tuần 2 trong `W3-B9-01` (`../../tuan-2/B4-tool-use/08-implementing-multiple-turns.md`) chỉ mở được sau khi nhánh tuần 2 được merge.
+  - Nên chốt quy định độ dài cho bài ôn tập trong `PLAN.md` hoặc `MAU-BAI-HOC.md` (đề xuất: phần ngoài câu hỏi 400–900 từ, không giới hạn phần 15 câu).
+  - Các điểm dễ lỗi thời trong tuần 3: SDK Python MCP bản 1 → bản 2, giao thức `2026-07-28`, phiên bản Claude Code (wizard `/agents` đã gỡ, `/reload-skills`, `claude plugin validate`). Khi cập nhật bài, đối chiếu lại `https://code.claude.com/docs/en/sub-agents.md`, `https://code.claude.com/docs/en/skills.md` và changelog đặc tả MCP.
