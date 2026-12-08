@@ -134,3 +134,15 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
 - **Việc phiên sau cần biết:**
   - Tiếp tục **Nhóm OT** (`W2-OT`, file `on-tap-tuan-2.md`, 15 câu). Chỉ đọc các mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của 26 bài trong tuần.
   - Các điểm API nên có trong đề ôn: `thinking: {"type": "disabled"}` và `budget_tokens` trả lỗi 400 trên `claude-opus-5-5`; `effort` mặc định `medium` trên Opus 5.5 (`high` trên đa số model khác); system message giữa hội thoại không được là phần tử đầu tiên của `messages`; tài liệu dài đặt trước, câu hỏi đặt sau; citations không dùng chung với structured outputs.
+
+### 2026-12-08 · Nhóm OT
+
+- **Đã xong (1/1):** `W2-OT` (`on-tap-tuan-2.md`, 15 câu). Tuần 2 đã xong toàn bộ 27/27 bài.
+- **Bài ⚠️:** Không có.
+- **Cách làm:** Chỉ đọc mục "Bạn sẽ học được gì", "Lưu ý", phần đáp án của "Tự kiểm tra" và "Phần bổ sung" (bài trùng) của 26 bài. Câu hỏi được viết mới theo dạng tình huống, mỗi câu gộp kiến thức của 1–3 bài: 6 câu nhóm B4, 5 câu nhóm C, 4 câu nhóm D. Đáp án có link về bài gốc.
+- **Độ dài:** Phần ngoài câu hỏi khoảng 455 từ. Tính cả 15 câu và đáp án là khoảng 1.650 từ, vượt mức 900 của bài thường vì yêu cầu 15 câu. Chưa có quy định độ dài riêng cho bài ôn tập (tuần 1 chưa làm bài OT để đối chiếu).
+- **Thuật ngữ mới đề xuất:** Không có.
+- **Việc sau khi xong tuần (người dùng):**
+  - Review cuối tuần theo `PROMPT-PHIEN.md`, rồi mở PR `bai-hoc/tuan-2` → `main`.
+  - Sau khi merge: gộp thuật ngữ mới từ các mục bàn giao vào `THUAT-NGU.md`. Hai link sang tuần 1 trong `W2-D01` sẽ mở được sau khi merge.
+  - Nên chốt một quy định độ dài cho bài ôn tập trong `PLAN.md` hoặc `MAU-BAI-HOC.md` trước khi làm OT của các tuần khác.
