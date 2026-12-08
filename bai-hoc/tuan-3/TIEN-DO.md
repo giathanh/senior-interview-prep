@@ -133,3 +133,18 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
     - Tài liệu SDK: `https://py.sdk.modelcontextprotocol.io/` (các trang `client/`, `servers/tools/`, `servers/handling-errors/`).
   - **Giao thức MCP bản mới nhất là `2026-07-28`:** không giữ trạng thái (không còn bắt tay `initialize`, có `server/discover`), và **đánh dấu deprecated sampling, roots và logging qua giao thức**. Điều này ảnh hưởng trực tiếp nhóm **F-1** (Sampling, Notifications, Roots) và nhóm **F-2** (StreamableHTTP, state): cần đọc trang `https://modelcontextprotocol.io/docs/learn/architecture` và ghi rõ trong Lưu ý của từng bài.
   - Bài B7-01 đến B7-05 viết từ trang bài gốc kết hợp tài liệu chính thức, qua kiểm tra 400–900 từ không tính code (862–889 từ), `py_compile` (Python 3.9.6) cho 3 bài có code Python (B7-02, B7-03, B7-04) và HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-12-08 · Nhóm B7-2
+
+- **Bài đã xong:** W3-B7-06, W3-B7-07, W3-B7-08, W3-B7-09, W3-B7-10, W3-E01 (6/6 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `resource template`: resource có URI chứa tham số trong ngoặc nhọn (`docs://documents/{doc_id}`), SDK tách tham số và truyền vào hàm.
+  - `MIME type`: nhãn kiểu nội dung (`text/plain`, `application/json`) giúp client biết cách giải mã resource.
+  - `model-controlled / application-controlled / user-controlled`: bên quyết định dùng tool (model), resource (ứng dụng), prompt (người dùng).
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **F-1** (`W3-F01` → `W3-F06`: Sampling, Notifications, Roots và các bài walkthrough).
+  - Đã đối chiếu thêm API SDK Python bản 2 với mã nguồn: `@mcp.resource(uri, mime_type=...)` (mặc định `text/plain`, SDK không tự đoán; `list`/`dict` được chuyển thành JSON, `bytes` thành base64); `ResourceError` trong `mcp.server.mcpserver.exceptions`; `from mcp.server.mcpserver import Message, UserMessage, AssistantMessage`; `client.read_resource(uri: str)` trả `.contents` gồm `TextResourceContents`/`BlobResourceContents` (trường `mime_type`, `text`, `blob`, import từ `mcp.types`); `client.get_prompt(name, arguments: dict[str, str])` trả `.messages` (mỗi tin có `role`, `content`).
+  - **Lưu ý cho nhóm F-1:** giao thức `2026-07-28` đã deprecated sampling, roots và logging qua giao thức (xem ghi chú phiên B7-1). SDK bản 2 vẫn có `sampling_callback`, `list_roots_callback`, `logging_callback` trên `Client`; với kết nối `2026-07-28`, log chỉ được gửi khi request mang `io.modelcontextprotocol/logLevel` trong `_meta` (tham số `log_level` của `Client`). Cần đọc trang bài gốc (đọc được không cần đăng nhập) của khoá F, rồi đối chiếu `https://modelcontextprotocol.io/docs/learn/architecture` trước khi viết.
+  - Khoá E (*Introduction to MCP*) gần như trùng nguyên văn module B7 (cùng dự án, cùng SDK bản 1); chỉ khác: không có bài *Project setup* riêng, thêm bài *MCP review* và bài kiểm tra cuối.
+  - Cả 5 bài B7 qua kiểm tra 400–900 từ không tính code (822–862 từ), W3-E01 có phần bổ sung 234 từ; `py_compile` (Python 3.9.6) cho 5 bài có code (B7-06 → B7-10); HTTP 200 cho toàn bộ link nguồn, link tương đối trong W3-E01 đều trỏ đúng file.
