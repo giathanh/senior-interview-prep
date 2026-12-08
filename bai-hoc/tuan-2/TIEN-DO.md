@@ -61,7 +61,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W2-D01 | Quy trình: tiêu chí thành công, eval và lặp | `D-prompt-engineering-docs/01-quy-trinh-tieu-chi-thanh-cong-eval-va-lap.md` | Không lặp W1-B3 | ⬜ |
+| W2-D01 | Quy trình: tiêu chí thành công, eval và lặp | `D-prompt-engineering-docs/01-quy-trinh-tieu-chi-thanh-cong-eval-va-lap.md` | Không lặp W1-B3 | ✅ |
 | W2-D02 | System prompt và vai trò | `D-prompt-engineering-docs/02-system-prompt-va-vai-tro.md` |  | ⬜ |
 | W2-D03 | Chia nhỏ tác vụ (prompt chaining) | `D-prompt-engineering-docs/03-chia-nho-tac-vu-prompt-chaining.md` |  | ⬜ |
 | W2-D04 | Làm việc với context dài | `D-prompt-engineering-docs/04-lam-viec-voi-context-dai.md` |  | ⬜ |
