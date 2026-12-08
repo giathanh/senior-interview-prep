@@ -24,7 +24,7 @@ Bật `stateless_http=True` thì server không tạo session, nên instance nào
 
 Bật `stateless_http` khi cần scale ngang và không cần server gọi ngược client. Bật `json_response` khi không cần streaming hoặc phải tích hợp với hệ thống chỉ hiểu JSON thuần.
 
-Lời khuyên quan trọng nhất của bài giảng: **phát triển và kiểm thử bằng đúng transport và chế độ sẽ dùng khi chạy thật**, vì hành vi stateful và stateless khác nhau nhiều.
+Lời khuyên của bài giảng: **kiểm thử bằng đúng transport và chế độ sẽ dùng khi chạy thật**, vì stateful và stateless khác nhau nhiều.
 
 ### Giao thức `2026-07-28`: stateless từ thiết kế
 
