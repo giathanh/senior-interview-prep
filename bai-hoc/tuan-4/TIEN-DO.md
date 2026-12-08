@@ -34,7 +34,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W4-J02 | How Claude Code works | `J-claude-code-101/02-how-claude-code-works.md` |  | ✅ |
 | W4-J03 | Installing Claude Code | `J-claude-code-101/03-installing-claude-code.md` |  | ✅ |
 | W4-J04 | Your first prompt | `J-claude-code-101/04-your-first-prompt.md` |  | ✅ |
-| W4-J05 | The explore → plan → code → commit workflow | `J-claude-code-101/05-the-explore-plan-code-commit-workflow.md` |  | ⬜ |
+| W4-J05 | The explore → plan → code → commit workflow | `J-claude-code-101/05-the-explore-plan-code-commit-workflow.md` |  | ✅ |
 | W4-J06 | Context management | `J-claude-code-101/06-context-management.md` |  | ⬜ |
 | W4-J07 | Code review | `J-claude-code-101/07-code-review.md` |  | ⬜ |
 
