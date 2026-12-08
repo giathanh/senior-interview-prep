@@ -210,3 +210,21 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Bài G viết 12/2024 nêu tên mô hình cũ; bài học thay bằng `claude-haiku-5-5` / `claude-opus-5-5` và ghi chú trong Lưu ý.
   - B9-01 link tới `../../tuan-2/B4-tool-use/08-implementing-multiple-turns.md`: file có trên nhánh `bai-hoc/tuan-2`, sẽ mở được khi các nhánh tuần được gộp vào `main`.
   - Cả 8 bài qua kiểm tra 400–900 từ không tính code (861–887 từ), `py_compile` cho 7 bài có code Python, HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trong tuần 3 trỏ đúng file.
+
+### 2026-12-08 · Nhóm H
+
+- **Bài đã xong:** W3-H01, W3-H02, W3-H03, W3-H04 (4/4 ✅).
+- **Bài ⚠️:** Không có. Cả 4 trang bài gốc đọc được đầy đủ (có phần Summary dạng văn bản).
+- **Thuật ngữ mới đề xuất:**
+  - `subagent`: trợ lý chuyên biệt Claude Code giao việc cho; chạy trong ngữ cảnh riêng, chỉ trả bản tóm tắt về luồng chính.
+  - `main thread` (luồng chính): hội thoại chính với người dùng, nơi agent cha quyết định giao việc.
+  - `frontmatter`: khối YAML giữa hai dòng `---` ở đầu file markdown, chứa cấu hình.
+  - `input prompt` (lời giao việc): prompt agent chính viết để khởi động subagent, được định hướng bởi `description`.
+  - `anti-pattern` (phản mẫu): cách làm phổ biến nhưng gây hại; ở đây là subagent "chuyên gia", pipeline tuần tự, subagent chạy test.
+  - `transcript`: file lưu toàn bộ hội thoại của subagent, tách khỏi ngữ cảnh chính.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **I** (`W3-I01` → `W3-I06`: khoá *Introduction to agent skills*, `https://academy.claude.com/courses/introduction-to-agent-skills`). Lấy slug bài bằng `grep -o 'introduction-to-agent-skills/[a-z0-9-]*'` trên trang khoá; trang bài có phần Summary đọc được bằng curl (trích đoạn giữa dòng `Transcript` và `Next lesson`).
+  - Nhóm H là về Claude Code, không phải Claude API: ví dụ code là file cấu hình markdown, không có khối Python. Nhóm I nhiều khả năng cũng vậy.
+  - Đối chiếu với tài liệu `https://code.claude.com/docs/en/sub-agents` (bản `.md` tải được bằng curl). Những điểm khác bài gốc đã ghi vào Lưu ý: wizard `/agents` bị gỡ từ Claude Code v2.1.198 (bài gốc tự ghi chú); Claude Code theo dõi `.claude/agents/` và `~/.claude/agents/` nên **không cần khởi động lại** khi thêm file (trừ thư mục `--add-dir`); subagent tuỳ chỉnh mặc định chạy nền; tên trường camelCase, gõ sai bị bỏ qua không báo lỗi; subagent nhận system prompt riêng cộng thông tin môi trường, không nhận system prompt của Claude Code.
+  - Các trường frontmatter đầy đủ theo tài liệu: `name`, `description` (bắt buộc), `tools`, `disallowedTools`, `model` (`sonnet`/`opus`/`haiku`/`fable`/ID đầy đủ/`inherit`), `permissionMode`, `maxTurns`, `skills`, `mcpServers`, `hooks`, `memory`, `background`, `effort`, `isolation`, `color` (`red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, `cyan`)… Trường `skills` liên quan nhóm I.
+  - Cả 4 bài qua kiểm tra 400–900 từ không tính code (873–899 từ), HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trỏ đúng file.
