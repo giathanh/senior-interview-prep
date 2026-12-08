@@ -98,7 +98,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
 | W1-B6-01 | Extended thinking | `B6-features-of-claude/01-extended-thinking.md` | Bổ sung cho W1-A06, không lặp. API mới: adaptive thinking | ✅ |
-| W1-B6-02 | Image support | `B6-features-of-claude/02-image-support.md` |  | ⬜ |
+| W1-B6-02 | Image support | `B6-features-of-claude/02-image-support.md` |  | ✅ |
 | W1-B6-03 | PDF support | `B6-features-of-claude/03-pdf-support.md` |  | ⬜ |
 | W1-B6-04 | Citations | `B6-features-of-claude/04-citations.md` | Không dùng chung với structured outputs | ⬜ |
 | W1-B6-05 | Prompt caching | `B6-features-of-claude/05-prompt-caching.md` | Bài chính về caching | ⬜ |
