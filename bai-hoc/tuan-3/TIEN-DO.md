@@ -100,7 +100,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W3-I02 | Creating your first skill | `I-agent-skills/02-creating-your-first-skill.md` |  | ✅ |
 | W3-I03 | Configuration and multi-file skills | `I-agent-skills/03-configuration-and-multi-file-skills.md` |  | ✅ |
 | W3-I04 | Skills vs. other Claude Code features | `I-agent-skills/04-skills-vs-other-claude-code-features.md` |  | ✅ |
-| W3-I05 | Sharing skills | `I-agent-skills/05-sharing-skills.md` |  | ⬜ |
+| W3-I05 | Sharing skills | `I-agent-skills/05-sharing-skills.md` |  | ✅ |
 | W3-I06 | Troubleshooting skills | `I-agent-skills/06-troubleshooting-skills.md` |  | ⬜ |
 
 ## Nhóm OT
