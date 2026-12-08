@@ -116,4 +116,4 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
 - **Việc phiên sau cần biết:**
   - J12 đã là bài chính về hook (sự kiện, matcher, exit code, `CLAUDE_PROJECT_DIR`, ví dụ chặn file nhạy cảm). W4-K05 chỉ nên bổ sung phần nâng cao: hook đầu ra JSON, `Stop` hook ép chạy test, hook kiểu `prompt`/`http`, `onFailure: "block"`.
   - J08 đã nói vị trí, `/init`, `@import`, giới hạn ~200 dòng, `.claude/rules/`. W4-K02 nên tập trung vào cách viết để Claude làm theo, tránh lặp.
-  - J11 và B8-01 có link trước tới `../M-bao-mat/01-prompt-injection-va-cach-phong.md` (W4-M01).
+  - J11 có link trước tới `../M-bao-mat/01-prompt-injection-va-cach-phong.md` (W4-M01).
