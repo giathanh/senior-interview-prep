@@ -228,3 +228,24 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Đối chiếu với tài liệu `https://code.claude.com/docs/en/sub-agents` (bản `.md` tải được bằng curl). Những điểm khác bài gốc đã ghi vào Lưu ý: wizard `/agents` bị gỡ từ Claude Code v2.1.198 (bài gốc tự ghi chú); Claude Code theo dõi `.claude/agents/` và `~/.claude/agents/` nên **không cần khởi động lại** khi thêm file (trừ thư mục `--add-dir`); subagent tuỳ chỉnh mặc định chạy nền; tên trường camelCase, gõ sai bị bỏ qua không báo lỗi; subagent nhận system prompt riêng cộng thông tin môi trường, không nhận system prompt của Claude Code.
   - Các trường frontmatter đầy đủ theo tài liệu: `name`, `description` (bắt buộc), `tools`, `disallowedTools`, `model` (`sonnet`/`opus`/`haiku`/`fable`/ID đầy đủ/`inherit`), `permissionMode`, `maxTurns`, `skills`, `mcpServers`, `hooks`, `memory`, `background`, `effort`, `isolation`, `color` (`red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, `cyan`)… Trường `skills` liên quan nhóm I.
   - Cả 4 bài qua kiểm tra 400–900 từ không tính code (873–899 từ), HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trỏ đúng file.
+
+### 2026-12-08 · Nhóm I
+
+- **Bài đã xong:** W3-I01 → W3-I06 (6/6 ✅).
+- **Bài ⚠️:** Không có. Cả 6 trang bài gốc có phần Summary văn bản đầy đủ; bài gốc đã tự ghi chú các thay đổi phiên bản Claude Code.
+- **Thuật ngữ mới đề xuất:**
+  - `skill` / `SKILL.md`: thư mục chỉ dẫn và tài nguyên Claude Code nạp theo nhu cầu; file chính bắt buộc tên `SKILL.md`.
+  - `Agent Skills open standard`: chuẩn mở định nghĩa định dạng skill, dùng được ngoài Claude Code (`https://agentskills.io`).
+  - `semantic matching` (khớp theo ý nghĩa): so yêu cầu với `description` theo ý, không cần trùng từ.
+  - `progressive disclosure` (tiết lộ dần): chỉ nạp `name`/`description` lúc đầu, nạp `SKILL.md` khi khớp, đọc file phụ khi cần.
+  - `allowed-tools` / `disallowed-tools`: cấp quyền trước cho tool trong lượt gọi skill (không giới hạn tool) / lấy bớt tool khi skill hoạt động.
+  - `managed settings`: cấu hình do quản trị viên triển khai, ưu tiên cao nhất.
+  - `plugin` / `marketplace`: gói mở rộng Claude Code / nơi phân phối plugin.
+  - `hook`: lệnh chạy theo sự kiện (event-driven), đối lập với skill chạy theo yêu cầu (request-driven).
+  - `preload` skill: nạp toàn bộ skill vào subagent khi khởi động qua trường `skills`.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **OT** (`W3-OT`: ôn tập tuần 3, 15 câu, file `bai-hoc/tuan-3/on-tap-tuan-3.md`). Theo PLAN.md, phiên OT **chỉ đọc** các mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của 41 bài, không đọc toàn bộ. Có thể tham khảo định dạng `bai-hoc/tuan-2/on-tap-tuan-2.md` trên nhánh `origin/bai-hoc/tuan-2` (`git show origin/bai-hoc/tuan-2:bai-hoc/tuan-2/on-tap-tuan-2.md`).
+  - Đối chiếu với `https://code.claude.com/docs/en/skills` (bản `.md` tải được). Thứ tự ưu tiên trùng tên: Enterprise → Personal → Project; skill plugin có namespace nên tồn tại song song. Custom command đã gộp vào skill; `disable-model-invocation: true` chặn Claude tự chạy (và chặn preload vào subagent). Ngoài Claude Code (claude.ai, Skills API) chỉ nhận trường chuẩn: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`.
+  - Điểm lệch còn lại giữa bài gốc và tài liệu: bài *Sharing skills* bảo khởi động lại nếu `.claude/agents` chưa có khi mở phiên, còn tài liệu subagent nói Claude Code theo dõi thư mục này. Đã ghi cả hai trong Lưu ý của W3-I05.
+  - Nhóm I không có code Python; ví dụ là `SKILL.md`, cây thư mục, JSON managed settings và lệnh shell.
+  - Cả 6 bài qua kiểm tra 400–900 từ không tính code (856–889 từ), HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trỏ đúng file.
