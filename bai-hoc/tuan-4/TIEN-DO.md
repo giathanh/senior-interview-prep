@@ -139,3 +139,15 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - K09 có link trước tới `../M-bao-mat/02-guardrails-quan-ly-api-key-va-quyen.md` (W4-M02), nhắc plugin là rủi ro chuỗi cung ứng. M02 có thể nhắc lại ý này.
   - K07 có ví dụ API key lưu trong `secrets` của GitHub; M02 (quản lý API key) có thể link về K07.
   - K06 ghi rõ `claude -p` không có `--bare` sẽ chạy hook và MCP của repo chưa tin mà không hỏi; M01 (prompt injection) có thể dùng làm ví dụ.
+
+### 2026-12-08 · Nhóm L-M
+
+- **Đã xong (6/6):** W4-L01 → W4-L04, W4-M01, W4-M02, tất cả ✅. Không có bài ⚠️.
+- **Nguồn:** khoá Introduction to evals có 4 bài, đọc được dạng văn bản (kèm video không xem được). Một số khối code/cấu hình chỉ hiện "Loading": mẫu prompt judge, schema, `golden.json` (L02), prompt mới (L03), workflow YAML (L04). Code trong các bài này tự viết theo mô tả và đã ghi rõ trong mục Lưu ý. Slug bài L04 là `evals-in-production`. Bài M01, M02 tự biên soạn từ: mitigate-jailbreaks, reduce-prompt-leak, api-keys, workspaces, authentication (platform.claude.com) và security, permissions, managed-settings (code.claude.com).
+- **Khác biệt bài giảng và tài liệu (đã ghi trong bài):** demo của khoá evals dùng Haiku 4.5, Sonnet 5, Opus 5 với giá tháng 8/2026; L01 ghi thêm giá hiện hành đã đối chiếu trang Pricing (Haiku 5.5 $0.10/$0.50 cho prompt ≤100K, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Fable 5.2 $8/$40). Trang reduce-prompt-leak còn nhắc prefill, M02 ghi rõ prefill không còn dùng được.
+- **Code:** 6 khối Python (L01–L04, M01, M02) qua `py_compile`; L03 chạy thử phần format prompt và tách JSON sau `</source>`. JSON settings (M02) hợp lệ. Không gọi API.
+- **Thuật ngữ mới đề xuất:** accuracy floor → ngưỡng độ chính xác; cost per completed task → chi phí cho mỗi tác vụ hoàn thành; golden set → bộ đáp án mong đợi (`golden.json`); smoke eval → smoke eval (bộ eval rút gọn chạy mỗi PR); drift → drift (trôi chất lượng); regression → hồi quy; threat model → mô hình mối đe doạ; indirect prompt injection → prompt injection gián tiếp; defense in depth → phòng thủ nhiều lớp; least privilege → đặc quyền tối thiểu; service account → service account (danh tính không phải người); Workload Identity Federation → WIF (đổi danh tính môi trường lấy token ngắn hạn); workspace → workspace.
+- **Việc phiên sau cần biết:**
+  - Nhóm N chỉ đọc mục "Tự kiểm tra" và "Lưu ý" của các bài. Các bài tuần 4 đều có mục "Câu bẫy" trong Lưu ý, dùng được trực tiếp làm câu hỏi ôn.
+  - Tỷ trọng phần thi nằm trong `README.md` ở gốc repo (Applications & Integration 33,1%, Model Selection 16,8%, Agents 14,7%, Prompt & Context 11,0%, Tools & MCP 10,6%, Security 8,1%, Claude Code 3,1%, Eval 2,6%).
+  - Tuần 2 và tuần 3 chưa merge vào `main`; muốn đọc bài các tuần đó thì vào worktree `../senior-interview-prep-tuan-2`, `../senior-interview-prep-tuan-3`.
