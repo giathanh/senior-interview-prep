@@ -81,7 +81,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W3-B9-05 | Agents and tools | `B9-agents-workflows/05-agents-and-tools.md` |  | ✅ |
 | W3-B9-06 | Environment inspection | `B9-agents-workflows/06-environment-inspection.md` |  | ✅ |
 | W3-B9-07 | Workflows vs agents | `B9-agents-workflows/07-workflows-vs-agents.md` |  | ✅ |
-| W3-G01 | Building effective agents | `G-building-effective-agents/01-building-effective-agents.md` | Bài viết, không phải khoá học. Tổng hợp 5 mẫu workflow và nguyên tắc agent | ⬜ |
+| W3-G01 | Building effective agents | `G-building-effective-agents/01-building-effective-agents.md` | Bài viết, không phải khoá học. Tổng hợp 5 mẫu workflow và nguyên tắc agent | ✅ |
 
 ## Nhóm H
 
