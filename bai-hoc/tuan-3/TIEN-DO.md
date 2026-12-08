@@ -107,7 +107,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W3-OT | Ôn tập tuần 3 (15 câu) | `on-tap-tuan-3.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ⬜ |
+| W3-OT | Ôn tập tuần 3 (15 câu) | `on-tap-tuan-3.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ✅ |
 
 ## Ghi chú bàn giao
 
