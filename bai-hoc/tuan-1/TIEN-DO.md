@@ -97,20 +97,20 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W1-B6-01 | Extended thinking | `B6-features-of-claude/01-extended-thinking.md` | Bổ sung cho W1-A06, không lặp. API mới: adaptive thinking | ⬜ |
-| W1-B6-02 | Image support | `B6-features-of-claude/02-image-support.md` |  | ⬜ |
-| W1-B6-03 | PDF support | `B6-features-of-claude/03-pdf-support.md` |  | ⬜ |
-| W1-B6-04 | Citations | `B6-features-of-claude/04-citations.md` | Không dùng chung với structured outputs | ⬜ |
-| W1-B6-05 | Prompt caching | `B6-features-of-claude/05-prompt-caching.md` | Bài chính về caching | ⬜ |
-| W1-B6-06 | Rules of prompt caching | `B6-features-of-claude/06-rules-of-prompt-caching.md` |  | ⬜ |
-| W1-B6-07 | Prompt caching in action | `B6-features-of-claude/07-prompt-caching-in-action.md` |  | ⬜ |
-| W1-B6-08 | Code execution and the Files API | `B6-features-of-claude/08-code-execution-and-the-files-api.md` | API mới: Files API đã ra khỏi beta | ⬜ |
+| W1-B6-01 | Extended thinking | `B6-features-of-claude/01-extended-thinking.md` | Bổ sung cho W1-A06, không lặp. API mới: adaptive thinking | ✅ |
+| W1-B6-02 | Image support | `B6-features-of-claude/02-image-support.md` |  | ✅ |
+| W1-B6-03 | PDF support | `B6-features-of-claude/03-pdf-support.md` |  | ✅ |
+| W1-B6-04 | Citations | `B6-features-of-claude/04-citations.md` | Không dùng chung với structured outputs | ✅ |
+| W1-B6-05 | Prompt caching | `B6-features-of-claude/05-prompt-caching.md` | Bài chính về caching | ✅ |
+| W1-B6-06 | Rules of prompt caching | `B6-features-of-claude/06-rules-of-prompt-caching.md` |  | ✅ |
+| W1-B6-07 | Prompt caching in action | `B6-features-of-claude/07-prompt-caching-in-action.md` |  | ✅ |
+| W1-B6-08 | Code execution and the Files API | `B6-features-of-claude/08-code-execution-and-the-files-api.md` | API mới: Files API đã ra khỏi beta | ✅ |
 
 ## Nhóm OT
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W1-OT | Ôn tập tuần 1 (15 câu) | `on-tap-tuan-1.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ⬜ |
+| W1-OT | Ôn tập tuần 1 (15 câu) | `on-tap-tuan-1.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ✅ |
 
 ## Ghi chú bàn giao
 
@@ -208,3 +208,25 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Lưu ý đặc biệt cho nhóm B6: `W1-B6-01` bổ sung cho `W1-A06` không lặp lại (dùng `adaptive thinking`, không `budget_tokens`); `W1-B6-04` (Citations không dùng chung với structured outputs); `W1-B6-05` là bài chính về prompt caching; `W1-B6-08` (Files API đã ra khỏi beta, `client.files.*` không cần beta header).
   - Bài `W1-B5-03` đã nêu rõ Anthropic không có API embedding riêng và minh hoạ bằng Voyage AI (MongoDB Atlas Embedding API, thế hệ `voyage-4*`, `input_type="document"`/`"query"`) theo tài liệu chính thức `platform.claude.com/docs/en/build-with-claude/embeddings`.
   - Cả 7 bài nhóm B5 đều viết từ tài liệu chính thức (`embeddings`, `search-results`, `anthropic.com/research/contextual-retrieval`, Claude Cookbook; do trang khoá học cần đăng nhập), qua kiểm tra 400–900 từ không tính code (757–878 từ), `py_compile` (Python 3.9.6) cho 5 bài có code (`B5-02`, `B5-03`, `B5-05`, `B5-06`, `B5-07`) và HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-12-08 · Nhóm B6
+
+- **Đã xong (8/8):** W1-B6-01 → W1-B6-08, tất cả ✅. Không có bài ⚠️.
+- **Nguồn:** khác các nhóm trước, cả 8 trang bài giảng `academy.claude.com/courses/building-with-the-claude-api/<slug>` đọc được dạng văn bản (notebook không có sẵn). Đối chiếu tài liệu hiện hành: thinking, thinking-steering-and-cost, extended-thinking (legacy), vision, pdf-support, citations, prompt-caching, code-execution-tool, files.
+- **Khác biệt bài giảng và tài liệu (đã ghi trong mục Lưu ý của từng bài):**
+  - B6-01: bài giảng dùng `budget_tokens` với Haiku 4.5; bài viết theo adaptive thinking + `effort`.
+  - B6-02: một slide dùng giới hạn ảnh cũ; bài lấy số liệu hiện hành (600 ảnh, 8000 px, 10 MB, ô 28×28 px, độ phân giải cao 2.576 px trên Claude 4.7+).
+  - B6-05/06/07: bài giảng không nhắc automatic caching (`cache_control` cấp ngoài cùng) và hệ số giá; ngưỡng tối thiểu 4.096 token là của Haiku 4.5, model hiện hành là 512. Đọc cache trên Opus 5.5 và Sonnet 5.5 là 0,05× (các model khác 0,1×).
+  - B6-08: bài giảng dùng hàm phụ trợ `upload()`/`download_file()`; bài dùng `client.files.*`. `code_execution_20250825` vẫn hiện hành, có thêm `20260120` và `20260521`.
+- **Code:** 8 khối Python qua `py_compile`, không gọi API.
+- **Độ dài:** 771–1.081 từ khi đếm cả code và bảng; phần chữ trong khoảng 400–900.
+- **Thuật ngữ mới đề xuất:** redacted thinking → `redacted_thinking` (block suy luận bị che, gửi lại nguyên vẹn); visual token → token ảnh (ô 28×28 px); cache breakpoint → cache breakpoint (điểm đánh dấu `cache_control`); TTL → thời gian sống của cache; lookback window → cửa sổ đọc lùi (20 block); container → container (sandbox chạy code); `$OUTPUT_DIR` → thư mục để Claude trả file.
+- **Việc phiên sau cần biết:** nhóm tiếp theo là **OT** (bài ôn tập tuần 1, 15 câu), chỉ đọc mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của các bài.
+
+### 2026-12-08 · Nhóm OT
+
+- **Đã xong (1/1):** W1-OT ✅. Tuần 1 đã xong 48/48 bài.
+- **Nguồn:** chỉ đọc mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của 47 bài tuần 1. Bài có 15 câu: A ×3, B1 ×3, B2 ×2, B3 ×2, B5 ×2, B6 ×3; mỗi lời giải link về bài gốc, đã kiểm tra mọi link.
+- **Ghi chú:** nhóm B6 và OT làm cùng một phiên theo yêu cầu của người dùng (thông thường OT là một phiên riêng). Bài ôn tập dài hơn 900 từ vì có 15 câu, giống bài ôn tập tuần 2 và tuần 3.
+- **Thuật ngữ mới đề xuất:** không có; bài ôn tập chỉ dùng thuật ngữ đã có.
+- **Việc cần làm (người dùng):** review, tạo PR `gh pr create --base main --head bai-hoc/tuan-1`, merge, rồi gộp thuật ngữ đề xuất của nhóm B6 vào `THUAT-NGU.md`.
