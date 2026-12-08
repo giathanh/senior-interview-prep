@@ -42,7 +42,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W3-B7-06 | Implementing a client | `B7-mcp/06-implementing-a-client.md` |  | ⬜ |
+| W3-B7-06 | Implementing a client | `B7-mcp/06-implementing-a-client.md` |  | ✅ |
 | W3-B7-07 | Defining resources | `B7-mcp/07-defining-resources.md` |  | ⬜ |
 | W3-B7-08 | Accessing resources | `B7-mcp/08-accessing-resources.md` |  | ⬜ |
 | W3-B7-09 | Defining prompts | `B7-mcp/09-defining-prompts.md` |  | ⬜ |
