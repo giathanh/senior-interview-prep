@@ -57,7 +57,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W3-F02 | Sampling walkthrough | `F-mcp-advanced/02-sampling-walkthrough.md` | Tập trung vào code, không lặp lý thuyết của F01 | ✅ |
 | W3-F03 | Log and progress notifications | `F-mcp-advanced/03-log-and-progress-notifications.md` |  | ✅ |
 | W3-F04 | Notifications walkthrough | `F-mcp-advanced/04-notifications-walkthrough.md` | Tập trung vào code | ✅ |
-| W3-F05 | Roots | `F-mcp-advanced/05-roots.md` |  | ⬜ |
+| W3-F05 | Roots | `F-mcp-advanced/05-roots.md` |  | ✅ |
 | W3-F06 | Roots walkthrough | `F-mcp-advanced/06-roots-walkthrough.md` | Tập trung vào code | ⬜ |
 
 ## Nhóm F-2
