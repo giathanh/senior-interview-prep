@@ -28,7 +28,7 @@ Lời khuyên quan trọng nhất của bài giảng: **phát triển và kiểm
 
 ### Giao thức `2026-07-28`: stateless từ thiết kế
 
-Đặc tả mới đưa luôn tinh thần này vào giao thức:
+Đặc tả mới làm sẵn điều này:
 
 - Không session, không bắt tay. Mỗi POST tự đủ thông tin, **instance nào cũng xử lý được**, không cần sticky session.
 - Trạng thái kéo dài qua nhiều lần gọi phải dùng **mã định danh rõ ràng** client gửi kèm, ví dụ server trả `cart_id` và các tool sau nhận `cart_id` làm tham số.
