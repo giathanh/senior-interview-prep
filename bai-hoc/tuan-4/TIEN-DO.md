@@ -87,7 +87,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
 | W4-N01 | Đề ôn tổng hợp 30 câu theo tỷ trọng phần thi | `N-on-thi/01-de-on-tong-hop-30-cau-theo-ty-trong-phan-thi.md` | Chỉ đọc mục 'Tự kiểm tra' và 'Lưu ý' của các bài, không đọc toàn bộ | ✅ |
-| W4-N02 | Chiến lược làm bài thi và tự đánh giá | `N-on-thi/02-chien-luoc-lam-bai-thi-va-tu-danh-gia.md` |  | ⬜ |
+| W4-N02 | Chiến lược làm bài thi và tự đánh giá | `N-on-thi/02-chien-luoc-lam-bai-thi-va-tu-danh-gia.md` |  | ✅ |
 
 ## Ghi chú bàn giao
 
