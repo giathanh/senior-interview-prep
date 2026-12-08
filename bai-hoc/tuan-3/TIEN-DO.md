@@ -46,7 +46,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W3-B7-07 | Defining resources | `B7-mcp/07-defining-resources.md` |  | ✅ |
 | W3-B7-08 | Accessing resources | `B7-mcp/08-accessing-resources.md` |  | ✅ |
 | W3-B7-09 | Defining prompts | `B7-mcp/09-defining-prompts.md` |  | ✅ |
-| W3-B7-10 | Prompts in the client | `B7-mcp/10-prompts-in-the-client.md` |  | ⬜ |
+| W3-B7-10 | Prompts in the client | `B7-mcp/10-prompts-in-the-client.md` |  | ✅ |
 | W3-E01 | Bảng đối chiếu Introduction to MCP với module B7 | `E-intro-mcp/01-bang-doi-chieu-introduction-to-mcp-voi-module-b7.md` | ↪ W3-B7 (cả module). Một file duy nhất: bảng bài nào của khoá E ứng với bài nào của B7, cộng phần khác biệt | ⬜ |
 
 ## Nhóm F-1
