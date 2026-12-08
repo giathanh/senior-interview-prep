@@ -77,7 +77,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W3-B9-01 | Agents and workflows | `B9-agents-workflows/01-agents-and-workflows.md` |  | ✅ |
 | W3-B9-02 | Parallelization workflows | `B9-agents-workflows/02-parallelization-workflows.md` |  | ✅ |
 | W3-B9-03 | Chaining workflows | `B9-agents-workflows/03-chaining-workflows.md` |  | ✅ |
-| W3-B9-04 | Routing workflows | `B9-agents-workflows/04-routing-workflows.md` |  | ⬜ |
+| W3-B9-04 | Routing workflows | `B9-agents-workflows/04-routing-workflows.md` |  | ✅ |
 | W3-B9-05 | Agents and tools | `B9-agents-workflows/05-agents-and-tools.md` |  | ⬜ |
 | W3-B9-06 | Environment inspection | `B9-agents-workflows/06-environment-inspection.md` |  | ⬜ |
 | W3-B9-07 | Workflows vs agents | `B9-agents-workflows/07-workflows-vs-agents.md` |  | ⬜ |
