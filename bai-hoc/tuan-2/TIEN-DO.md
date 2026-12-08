@@ -65,7 +65,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W2-D02 | System prompt và vai trò | `D-prompt-engineering-docs/02-system-prompt-va-vai-tro.md` |  | ✅ |
 | W2-D03 | Chia nhỏ tác vụ (prompt chaining) | `D-prompt-engineering-docs/03-chia-nho-tac-vu-prompt-chaining.md` |  | ✅ |
 | W2-D04 | Làm việc với context dài | `D-prompt-engineering-docs/04-lam-viec-voi-context-dai.md` |  | ✅ |
-| W2-D05 | Giảm bịa thông tin và tăng tính nhất quán | `D-prompt-engineering-docs/05-giam-bia-thong-tin-va-tang-tinh-nhat-quan.md` |  | ⬜ |
+| W2-D05 | Giảm bịa thông tin và tăng tính nhất quán | `D-prompt-engineering-docs/05-giam-bia-thong-tin-va-tang-tinh-nhat-quan.md` |  | ✅ |
 | W2-D06 | Viết prompt cho model mới (thinking, effort, chỉ dẫn tích cực) | `D-prompt-engineering-docs/06-viet-prompt-cho-model-moi.md` |  | ⬜ |
 
 ## Nhóm OT
