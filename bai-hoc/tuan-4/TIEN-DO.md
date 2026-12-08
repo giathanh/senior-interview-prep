@@ -75,7 +75,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W4-L01 | When to use what model | `L-intro-evals/01-when-to-use-what-model.md` |  | ⬜ |
+| W4-L01 | When to use what model | `L-intro-evals/01-when-to-use-what-model.md` |  | ✅ |
 | W4-L02 | Build a minimum viable eval | `L-intro-evals/02-build-a-minimum-viable-eval.md` | Liên kết W1-B2 (prompt evaluation) | ⬜ |
 | W4-L03 | Iterate the prompt before you upgrade the model | `L-intro-evals/03-iterate-the-prompt-before-you-upgrade-the-model.md` |  | ⬜ |
 | W4-L04 | Evals in production: CI, batch, and drift | `L-intro-evals/04-evals-in-production-ci-batch-and-drift.md` |  | ⬜ |
