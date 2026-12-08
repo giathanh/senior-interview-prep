@@ -117,3 +117,14 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - J12 đã là bài chính về hook (sự kiện, matcher, exit code, `CLAUDE_PROJECT_DIR`, ví dụ chặn file nhạy cảm). W4-K05 chỉ nên bổ sung phần nâng cao: hook đầu ra JSON, `Stop` hook ép chạy test, hook kiểu `prompt`/`http`, `onFailure: "block"`.
   - J08 đã nói vị trí, `/init`, `@import`, giới hạn ~200 dòng, `.claude/rules/`. W4-K02 nên tập trung vào cách viết để Claude làm theo, tránh lặp.
   - J11 có link trước tới `../M-bao-mat/01-prompt-injection-va-cach-phong.md` (W4-M01).
+
+### 2026-12-08 · Nhóm K-1
+
+- **Đã xong (5/5):** W4-K01 → W4-K05, tất cả ✅. Không có bài ⚠️.
+- **Nguồn:** khoá Claude Code in Action có 9 bài, đều đọc được dạng văn bản. Slug thật khác tên bài ở vài chỗ: K02 là `a-claude-md-that-follows`, K06 là `routines-and-headless`. Các slug còn lại: `github-actions-and-code-review`, `trust-it-verifying-unsupervised-runs`, `plugins`. Đối chiếu tài liệu: goal, checkpointing, worktrees, memory, skills, permission-modes, permissions, hooks.
+- **Code:** script `check.py` (K03) qua `py_compile`. Không gọi API.
+- **Thuật ngữ mới đề xuất:** goal → `/goal` (điều kiện hoàn thành, model khác kiểm tra sau mỗi lượt); worktree → worktree (bản checkout riêng cho phiên song song); verification skill → skill kiểm chứng; progressive disclosure → nạp dần thông tin (đã dùng ở tuần 3, nên gộp chung); permission rules → luật quyền (allow, ask, deny).
+- **Việc phiên sau cần biết:**
+  - K01 đã nói `/loop` ở mức giới thiệu. K06 (scheduled tasks và headless) có thể đi sâu `/loop`, chạy theo lịch, `claude -p`.
+  - K04 đã có ví dụ `claude -p ... --permission-mode dontAsk --allowedTools`. K06 và K08 nên link về K04 thay vì giải thích lại `dontAsk`.
+  - K03 nói skill kiểm chứng và gợi ý ghép với Stop hook; K05 có ví dụ Stop hook trả JSON. K08 (verifying unsupervised runs) nên link hai bài này.
