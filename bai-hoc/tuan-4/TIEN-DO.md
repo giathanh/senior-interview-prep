@@ -128,3 +128,14 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - K01 đã nói `/loop` ở mức giới thiệu. K06 (scheduled tasks và headless) có thể đi sâu `/loop`, chạy theo lịch, `claude -p`.
   - K04 đã có ví dụ `claude -p ... --permission-mode dontAsk --allowedTools`. K06 và K08 nên link về K04 thay vì giải thích lại `dontAsk`.
   - K03 nói skill kiểm chứng và gợi ý ghép với Stop hook; K05 có ví dụ Stop hook trả JSON. K08 (verifying unsupervised runs) nên link hai bài này.
+
+### 2026-12-08 · Nhóm K-2
+
+- **Đã xong (4/4):** W4-K06 → W4-K09, tất cả ✅. Không có bài ⚠️.
+- **Nguồn:** cả 4 trang bài đọc được dạng văn bản. Đối chiếu tài liệu: headless, routines (cloud scheduled tasks), agent-sdk/python, github-actions, code-review, hooks, plugins/overview, plugins/install. Lưu ý URL tài liệu plugin đã chuyển sang `code.claude.com/docs/en/plugins/...`.
+- **Code:** ví dụ Agent SDK (K06) và script bọc `claude -p` kiểm exit code + JSON (K08) qua `py_compile`; không gọi API. Hai workflow YAML (K07) parse hợp lệ; JSON `plugin.json` (K09) hợp lệ.
+- **Thuật ngữ mới đề xuất:** cloud scheduled task → tác vụ theo lịch trên cloud (trước gọi là routine); bare mode → `--bare` (chạy không nạp hook, skill, plugin, MCP, CLAUDE.md); plugin → plugin (gói skill, subagent, hook, MCP); marketplace → marketplace (nơi liệt kê plugin); supply chain → chuỗi cung ứng.
+- **Việc phiên sau cần biết:**
+  - K09 có link trước tới `../M-bao-mat/02-guardrails-quan-ly-api-key-va-quyen.md` (W4-M02), nhắc plugin là rủi ro chuỗi cung ứng. M02 có thể nhắc lại ý này.
+  - K07 có ví dụ API key lưu trong `secrets` của GitHub; M02 (quản lý API key) có thể link về K07.
+  - K06 ghi rõ `claude -p` không có `--bare` sẽ chạy hook và MCP của repo chưa tin mà không hỏi; M01 (prompt injection) có thể dùng làm ví dụ.
