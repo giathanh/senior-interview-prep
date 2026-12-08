@@ -43,7 +43,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
 | W4-J08 | The CLAUDE.md file | `J-claude-code-101/08-the-claude-md-file.md` |  | ✅ |
-| W4-J09 | Subagents | `J-claude-code-101/09-subagents.md` | ↪ W3-H (cả khoá subagents) | ⬜ |
+| W4-J09 | Subagents | `J-claude-code-101/09-subagents.md` | ↪ W3-H (cả khoá subagents) | ✅ |
 | W4-J10 | Skills | `J-claude-code-101/10-skills.md` | ↪ W3-I (cả khoá skills) | ⬜ |
 | W4-J11 | MCP | `J-claude-code-101/11-mcp.md` | Bài chính về thêm MCP server vào Claude Code | ⬜ |
 | W4-J12 | Hooks | `J-claude-code-101/12-hooks.md` | Bài chính về hooks | ⬜ |
