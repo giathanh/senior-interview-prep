@@ -110,7 +110,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W1-OT | Ôn tập tuần 1 (15 câu) | `on-tap-tuan-1.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ⬜ |
+| W1-OT | Ôn tập tuần 1 (15 câu) | `on-tap-tuan-1.md` | Chỉ đọc mục 'Bạn sẽ học được gì', 'Lưu ý' và 'Tự kiểm tra' của các bài trong tuần | ✅ |
 
 ## Ghi chú bàn giao
 
