@@ -62,6 +62,8 @@ Gộp từ mục "Ghi chú bàn giao" trong `TIEN-DO.md` của 4 tuần, đã b�
 | Managed Agents | Managed Agents | Hạ tầng agent dựng sẵn do Anthropic quản lý; session và sandbox chạy phía server |
 | interleaved thinking | interleaved thinking (suy luận xen kẽ) | Model suy luận giữa các lượt gọi tool |
 | thinking signature | signature của thinking | Chuỗi mã hoá đi kèm block `thinking`, phải gửi lại nguyên vẹn ở lượt sau |
+| redacted thinking | `redacted_thinking` | Block suy luận bị hệ thống an toàn che, nội dung mã hoá trong `data`; phải gửi lại nguyên vẹn |
+| visual token | token ảnh | Ô 28×28 px; một ảnh tốn khoảng ⌈rộng/28⌉ × ⌈cao/28⌉ token |
 | prefill | prefill (điền sẵn lượt assistant) | Kỹ thuật cũ để ép định dạng; trả lỗi 400 trên model mới |
 | constrained decoding / grammar-constrained sampling | constrained decoding (giải mã ràng buộc) | Biên dịch JSON Schema thành văn phạm để chỉ sinh token khớp schema |
 | Server-Sent Events (SSE) | SSE | Phản hồi HTTP `text/event-stream` giữ mở để server đẩy từng sự kiện; dùng cho streaming và MCP |
@@ -70,6 +72,9 @@ Gộp từ mục "Ghi chú bàn giao" trong `TIEN-DO.md` của 4 tuần, đã b�
 | compaction | compaction (nén context) | Thay các lượt cũ bằng bản tóm tắt khi context gần đầy (phía server trên API, `/compact` trong Claude Code) |
 | context editing | context editing | Xoá phía server `tool_result` hoặc `thinking` cũ mà không sửa lịch sử ở client |
 | automatic caching | automatic caching | Đặt một `cache_control` ở cấp ngoài cùng; API tự dời điểm cache theo hội thoại |
+| cache breakpoint | cache breakpoint (điểm cache) | Block gắn `cache_control`; cache gồm mọi thứ từ đầu request đến hết block này, tối đa 4 điểm mỗi request |
+| TTL (time to live) | TTL (thời gian sống của cache) | Mặc định 5 phút, làm mới miễn phí mỗi lần đọc trúng; tuỳ chọn 1 giờ với giá ghi cao hơn |
+| lookback window | cửa sổ đọc lùi | Khi tiền tố tại breakpoint không khớp, API lùi tối đa 20 block để tìm mục cache đã ghi trước đó |
 | mid-conversation system message | system message giữa hội thoại | Tin nhắn `role: "system"` trong `messages` để thêm chỉ dẫn của operator mà không phá cache; chỉ một số model hỗ trợ, mặc định vẫn dùng tham số `system` |
 | operator | operator (bên vận hành) | Bên viết system prompt, có thẩm quyền cao hơn người dùng cuối |
 | Zero Data Retention (ZDR) | ZDR | Chế độ không lưu dữ liệu sau khi xử lý request |
@@ -88,6 +93,8 @@ Gộp từ mục "Ghi chú bàn giao" trong `TIEN-DO.md` của 4 tuần, đã b�
 | toolset / client toolset | toolset | Một mục trong `tools` cung cấp nhiều tool con, ví dụ `computer_toolset_20260801` |
 | programmatic tool calling | programmatic tool calling (gọi tool qua script) | Claude viết script chạy trong `code_execution` để gọi tool, giữ kết quả trung gian ngoài context |
 | dynamic filtering | dynamic filtering (lọc động) | Web search và web fetch bản mới tự lọc kết quả bằng code trước khi đưa vào context |
+| container | container (sandbox chạy code) | Môi trường cách ly, không có mạng, nơi code execution chạy; dùng lại được qua `container.id`, hết hạn sau 30 ngày |
+| `$OUTPUT_DIR` | `$OUTPUT_DIR` | Thư mục trong container; file đặt ở đây được trả về dạng `file_id` để tải bằng Files API |
 
 ### Prompt engineering
 
