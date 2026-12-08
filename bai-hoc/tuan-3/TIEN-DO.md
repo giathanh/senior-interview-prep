@@ -34,7 +34,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 |---|---|---|---|---|
 | W3-B7-01 | Introducing MCP | `B7-mcp/01-introducing-mcp.md` | Bài chính về MCP cơ bản | ✅ |
 | W3-B7-02 | MCP clients | `B7-mcp/02-mcp-clients.md` |  | ✅ |
-| W3-B7-03 | Project setup | `B7-mcp/03-project-setup.md` |  | ⬜ |
+| W3-B7-03 | Project setup | `B7-mcp/03-project-setup.md` |  | ✅ |
 | W3-B7-04 | Defining tools with MCP | `B7-mcp/04-defining-tools-with-mcp.md` |  | ⬜ |
 | W3-B7-05 | The server inspector | `B7-mcp/05-the-server-inspector.md` |  | ⬜ |
 
