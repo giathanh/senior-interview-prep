@@ -151,3 +151,16 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Nhóm N chỉ đọc mục "Tự kiểm tra" và "Lưu ý" của các bài. Các bài tuần 4 đều có mục "Câu bẫy" trong Lưu ý, dùng được trực tiếp làm câu hỏi ôn.
   - Tỷ trọng phần thi nằm trong `README.md` ở gốc repo (Applications & Integration 33,1%, Model Selection 16,8%, Agents 14,7%, Prompt & Context 11,0%, Tools & MCP 10,6%, Security 8,1%, Claude Code 3,1%, Eval 2,6%).
   - Tuần 2 và tuần 3 chưa merge vào `main`; muốn đọc bài các tuần đó thì vào worktree `../senior-interview-prep-tuan-2`, `../senior-interview-prep-tuan-3`.
+
+### 2026-12-08 · Nhóm N
+
+- **Đã xong (2/2):** W4-N01, W4-N02, cả hai ✅. Tuần 4 đã xong 33/33 bài.
+- **Nguồn:** N01 chỉ lấy từ mục "Lưu ý" và "Tự kiểm tra" của các bài tuần 1–4. Mỗi lời giải có link về bài gốc; các link tới tuần 2 và tuần 3 chỉ mở được sau khi hai nhánh đó merge vào `main`. N02 dựa trên `README.md` (nguồn cộng đồng không chính thức) và các mẫu bẫy trong N01.
+- **Độ dài:** N01 là đề 30 câu nên dài hơn giới hạn 900 từ (khoảng 2.900 từ, phần lớn là câu hỏi và đáp án). N02 khoảng 1.170 từ khi đếm cả bảng.
+- **Lỗ hổng nội dung:** tuần 1 còn 8 bài nhóm W1-B6 (extended thinking, ảnh, PDF, citations, prompt caching ×3, code execution và Files API) và bài W1-OT chưa viết (⬜ trong `tuan-1/TIEN-DO.md`, nhánh `bai-hoc/tuan-1` trên remote không có thêm commit). N01 và N02 ghi rõ lỗ hổng này và khuyên đọc tài liệu chính thức cho các chủ đề đó.
+- **Thuật ngữ mới đề xuất:** elimination → loại trừ đáp án; flag/mark for review → đánh dấu để xem lại.
+- **Việc cần làm cuối tuần (người dùng tự làm):**
+  1. Rà lại các bài tuần 4.
+  2. Tạo PR: `gh pr create --base main --head bai-hoc/tuan-4`, review rồi merge.
+  3. Gộp các thuật ngữ đề xuất trong ghi chú bàn giao của các nhóm J, K, L-M, N vào `THUAT-NGU.md`.
+  4. Merge tuần 2 và tuần 3 để các link chéo tuần hoạt động; viết nốt nhóm W1-B6 và W1-OT của tuần 1.
