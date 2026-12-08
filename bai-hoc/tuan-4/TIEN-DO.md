@@ -69,7 +69,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W4-K06 | Scheduled tasks and headless | `K-claude-code-in-action/06-scheduled-tasks-and-headless.md` |  | ✅ |
 | W4-K07 | GitHub Actions and Code Review | `K-claude-code-in-action/07-github-actions-and-code-review.md` |  | ✅ |
 | W4-K08 | Trust it: Verifying unsupervised runs | `K-claude-code-in-action/08-trust-it-verifying-unsupervised-runs.md` |  | ✅ |
-| W4-K09 | Plugins | `K-claude-code-in-action/09-plugins.md` |  | ⬜ |
+| W4-K09 | Plugins | `K-claude-code-in-action/09-plugins.md` |  | ✅ |
 
 ## Nhóm L-M
 
