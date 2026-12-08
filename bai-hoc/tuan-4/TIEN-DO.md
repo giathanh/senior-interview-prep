@@ -94,3 +94,14 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
 
 <!-- Thêm mục mới bên dưới dòng này -->
+
+### 2026-12-08 · Nhóm J-1
+
+- **Đã xong (7/7):** W4-J01 → W4-J07, tất cả ✅. Không có bài ⚠️.
+- **Nguồn:** trang bài của Claude Code 101 đọc được không cần đăng nhập (tab Summary). Kiểm tra chi tiết với code.claude.com/docs: permission-modes, setup, best-practices, costs, checkpointing, code-review-local. Bài tập tương tác phân loại phát hiện trong bài Code review không đọc được (chỉ hiện "Loading"), J07 chỉ trình bày nguyên tắc.
+- **Khác biệt bài giảng và tài liệu (đã ghi trong Lưu ý):** từ v2.1.283, auto là chế độ quyền khởi đầu mặc định; tài liệu có thêm `dontAsk`, `bypassPermissions`, `/verify`, `/code-review --fix`.
+- **Thuật ngữ mới đề xuất:** compaction → nén context (tóm tắt lịch sử khi context gần đầy); checkpoint → checkpoint (điểm khôi phục, dùng với `/rewind`); plan mode → plan mode (chế độ lập kế hoạch, không sửa file); classifier → classifier (model phân loại xét hành động trong auto mode).
+- **Việc phiên sau cần biết:**
+  - Worktree tuần 4 được tạo phiên này từ `main` (commit 2209db7). Tuần 2, 3 chưa merge vào `main`, nên các link sang `../../tuan-3/H-subagents/...` (J05, J06) chưa mở được trên nhánh này; sẽ đúng sau khi merge đủ các tuần.
+  - Đã đặt link trước tới các bài chưa viết: W4-J08 (`08-the-claude-md-file.md`), W4-K04, W4-K07. Giữ đúng tên file theo bảng.
+  - Lesson 8–12 có URL dạng `https://academy.claude.com/courses/claude-code-101/<slug>`: `the-claude-md-file`, `subagents`, `skills`, `mcp`, `hooks`.
