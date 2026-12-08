@@ -148,3 +148,23 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - **Lưu ý cho nhóm F-1:** giao thức `2026-07-28` đã deprecated sampling, roots và logging qua giao thức (xem ghi chú phiên B7-1). SDK bản 2 vẫn có `sampling_callback`, `list_roots_callback`, `logging_callback` trên `Client`; với kết nối `2026-07-28`, log chỉ được gửi khi request mang `io.modelcontextprotocol/logLevel` trong `_meta` (tham số `log_level` của `Client`). Cần đọc trang bài gốc (đọc được không cần đăng nhập) của khoá F, rồi đối chiếu `https://modelcontextprotocol.io/docs/learn/architecture` trước khi viết.
   - Khoá E (*Introduction to MCP*) gần như trùng nguyên văn module B7 (cùng dự án, cùng SDK bản 1); chỉ khác: không có bài *Project setup* riêng, thêm bài *MCP review* và bài kiểm tra cuối.
   - Cả 5 bài B7 qua kiểm tra 400–900 từ không tính code (822–862 từ), W3-E01 có phần bổ sung 234 từ; `py_compile` (Python 3.9.6) cho 5 bài có code (B7-06 → B7-10); HTTP 200 cho toàn bộ link nguồn, link tương đối trong W3-E01 đều trỏ đúng file.
+
+### 2026-12-08 · Nhóm F-1
+
+- **Bài đã xong:** W3-F01, W3-F02, W3-F03, W3-F04, W3-F05, W3-F06 (6/6 ✅).
+- **Bài ⚠️:** Không có. Ba bài walkthrough (F02, F04, F06) là video 15 phút, trang chỉ có khung "Loading", nên viết từ tài liệu SDK chính thức và đã ghi rõ trong mục Nguồn theo đúng quy tắc.
+- **Thuật ngữ mới đề xuất:**
+  - `notification`: thông điệp JSON-RPC một chiều, không có `id`, bên nhận không phản hồi.
+  - `progress token`: mã client gắn vào request để nối các `notifications/progress` với đúng request đó.
+  - `roots`: danh sách thư mục `file://` client cho server biết là vùng làm việc; chỉ mang tính thông tin, không phải cơ chế kiểm soát truy cập.
+  - `path traversal`: dùng `../` hoặc symlink để thoát khỏi thư mục được phép.
+  - `human in the loop`: con người xác nhận hoặc từ chối trước khi hệ thống hành động (ví dụ duyệt yêu cầu sampling).
+  - `deprecated`: đánh dấu lỗi thời, vẫn chạy nhưng không nên dùng cho thiết kế mới.
+  - `multi-round-trip request` / `InputRequiredResult`: cơ chế của giao thức `2026-07-28` thay cho request server → client độc lập; server trả yêu cầu đầu vào trong kết quả, client xử lý rồi gửi lại request gốc kèm câu trả lời.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **F-2** (`W3-F07` → `W3-F11`: JSON message types, STDIO, StreamableHTTP, StreamableHTTP in depth, State).
+  - URL bài khoá F: `https://academy.claude.com/courses/model-context-protocol-advanced-topics/<slug>`, slug: `json-message-types`, `the-stdio-transport`, `the-streamablehttp-transport`, `streamablehttp-in-depth`, `state-and-the-streamablehttp-transport`. Bài lý thuyết đọc được không cần đăng nhập; bài có code có thể là video (kiểm tra bằng curl: nếu chỉ thấy "Loading" thì viết từ tài liệu).
+  - Bài gốc khoá F tự ghi chú rằng khoá dạy theo đặc tả trước `2026-07-28` và dùng SDK Python bản 1. **Đặc tả `2026-07-28` ảnh hưởng mạnh tới nhóm F-2:** bỏ bắt tay `initialize` và session ID (mô hình không giữ trạng thái, có `server/discover`, mỗi request mang `_meta` với `io.modelcontextprotocol/protocolVersion`, `clientInfo`, `clientCapabilities`); request server → client độc lập bị thay bằng `InputRequiredResult`; transport HTTP+SSE cũ bị deprecated; `ping`, `logging/setLevel`, `notifications/roots/list_changed` bị gỡ; mọi kết quả có `resultType` (`complete` / `input_required`); thông báo đăng ký qua `subscriptions/listen`. Đọc `https://modelcontextprotocol.io/specification/2026-07-28/changelog` và trang transport của đặc tả trước khi viết; đặc biệt W3-F11 (state, stateless, scale ngang) cần đối chiếu kỹ.
+  - SDK Python bản 2 đã kiểm tra thêm: `from mcp.server.mcpserver import Context, Resolve, Sample, ListRoots`; `ctx.report_progress(progress, total=None, message=None)`; client `call_tool(..., progress_callback=...)` (theo từng lần gọi, không có trên `Client`); `Client(..., sampling_callback=, list_roots_callback=, logging_callback=, log_level="info", mode="legacy")`; `ctx.session.create_message` / `ctx.session.list_roots` / `ctx.info` đều deprecated. Chạy server HTTP: `uv run mcp run server.py --transport streamable-http`; client nối bằng `Client("http://localhost:8000/mcp")`.
+  - **Bài học kỹ thuật:** không tải file tên `types.py` (hay tên module chuẩn khác) vào cùng thư mục với script kiểm tra; chạy checker bằng `python3 -I`.
+  - Cả 6 bài qua kiểm tra 400–900 từ không tính code (733–892 từ), `py_compile` (Python 3.9.6) cho 3 bài có code (F02, F04, F06), HTTP 200 cho toàn bộ link nguồn.
