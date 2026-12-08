@@ -187,3 +187,26 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Ghi nhận thêm về SDK Python bản 2 cho HTTP: `mcp.run(transport="streamable-http")` (mặc định `127.0.0.1:8000/mcp`, có `json_response`, `stateless_http`); `mcp.streamable_http_app(transport_security=TransportSecuritySettings(allowed_hosts=[...]))` cho ASGI nhiều worker (`from mcp.server.transport_security import TransportSecuritySettings`); thiếu `allowed_hosts` khi lên tên miền thật thì mọi request bị `421`. `stateless_http` chỉ ảnh hưởng client giao thức cũ. Chạy nhiều worker phải dùng chung `RequestStateSecurity(keys=[...])` và cùng tên server, nếu không tool dùng `Resolve(...)` lỗi `-32602`.
   - **Sự cố quy trình:** trong lúc rút gọn W3-F11, mình lỡ `git commit --amend` lên commit đã push. Đã khắc phục bằng `git reset --soft origin/bai-hoc/tuan-3` rồi commit mới; không force-push, lịch sử trên remote không đổi. Hai commit `(rut gon)` và `(rut gon them)` của F11 là để đưa bài về dưới 900 từ.
   - Cả 5 bài qua kiểm tra 400–900 từ không tính code (866–893 từ), `py_compile` (Python 3.9.6) cho 3 bài có code Python (F08, F09, F11), HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trỏ đúng file.
+
+### 2026-12-08 · Nhóm B9-G
+
+- **Bài đã xong:** W3-B9-01 → W3-B9-07, W3-G01 (8/8 ✅).
+- **Bài ⚠️:** Không có. Cả 7 trang bài gốc khoá B và bài viết G đọc được đầy đủ.
+- **Thuật ngữ mới đề xuất:**
+  - `agentic system`: tên chung cho cả workflow lẫn agent (theo *Building effective agents*).
+  - `augmented LLM`: LLM được tăng cường bằng retrieval, tool và bộ nhớ; khối nền của mọi hệ thống agentic.
+  - `evaluator-optimizer`: một lần gọi tạo kết quả, một lần gọi khác chấm và góp ý, lặp đến khi đạt.
+  - `parallelization` / `sectioning` / `voting`: song song hoá; chia việc độc lập chạy song song / chạy cùng việc nhiều lần rồi gộp ý kiến.
+  - `prompt chaining` / `gate`: nối chuỗi các lần gọi; cổng là bước kiểm tra bằng code giữa các bước.
+  - `routing`: phân loại đầu vào rồi chuyển tới nhánh chuyên biệt.
+  - `orchestrator-workers`: LLM điều phối tự chia việc con lúc chạy, giao cho LLM thợ, rồi tổng hợp.
+  - `ACI (agent-computer interface)`: giao diện giữa agent và tool; thiết kế kỹ như thiết kế giao diện người dùng.
+  - `environment inspection`: agent quan sát hệ quả sau mỗi hành động (ảnh chụp màn hình, đọc file, kết quả tool).
+  - `poka-yoke`: thiết kế tham số tool sao cho khó dùng sai.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **H** (`W3-H01` → `W3-H04`: khoá *Introduction to subagents*, `https://academy.claude.com/courses/introduction-to-subagents`). Kiểm tra slug từng bài trên trang khoá.
+  - **Bài học kỹ thuật:** Opus 5.5 luôn bật thinking, nên `msg.content[0]` có thể là khối thinking. Mọi code lấy text phải lọc `"".join(b.text for b in msg.content if b.type == "text")` (hàm `text_of` trong các bài B9). Đã sửa B9-02 vì lỗi này.
+  - Structured outputs không bảo đảm chữ hoa/thường của giá trị `enum` kiểu chuỗi; so sánh không phân biệt hoa thường (B9-04 dùng `.lower()`).
+  - Bài G viết 12/2024 nêu tên mô hình cũ; bài học thay bằng `claude-haiku-5-5` / `claude-opus-5-5` và ghi chú trong Lưu ý.
+  - B9-01 link tới `../../tuan-2/B4-tool-use/08-implementing-multiple-turns.md`: file có trên nhánh `bai-hoc/tuan-2`, sẽ mở được khi các nhánh tuần được gộp vào `main`.
+  - Cả 8 bài qua kiểm tra 400–900 từ không tính code (861–887 từ), `py_compile` cho 7 bài có code Python, HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trong tuần 3 trỏ đúng file.
