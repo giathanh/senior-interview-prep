@@ -105,3 +105,15 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - Worktree tuần 4 được tạo phiên này từ `main` (commit 2209db7). Tuần 2, 3 chưa merge vào `main`, nên các link sang `../../tuan-3/H-subagents/...` (J05, J06) chưa mở được trên nhánh này; sẽ đúng sau khi merge đủ các tuần.
   - Đã đặt link trước tới các bài chưa viết: W4-J08 (`08-the-claude-md-file.md`), W4-K04, W4-K07. Giữ đúng tên file theo bảng.
   - Lesson 8–12 có URL dạng `https://academy.claude.com/courses/claude-code-101/<slug>`: `the-claude-md-file`, `subagents`, `skills`, `mcp`, `hooks`.
+
+### 2026-12-08 · Nhóm J-2
+
+- **Đã xong (9/9):** W4-J08 → W4-J12, W4-B8-01 → W4-B8-04, tất cả ✅. Không có bài ⚠️.
+- **Nguồn:** cả 9 trang bài đọc được dạng văn bản. Module 8 của *Building with the Claude API* gồm đúng 4 bài (bài 57–60). Slug thật của bài B8-04 là `enhancements-with-mcp-servers`, của B8-01 là `anthropic-apps`. Đối chiếu tài liệu: memory, sub-agents, skills, mcp, hooks (code.claude.com) và computer-use-tool (platform.claude.com).
+- **Khác biệt bài giảng và tài liệu (đã ghi trong bài):** custom command đã gộp vào skill, Claude có thể tự gọi (J10); subagent mới thường được nhận mà không cần khởi động lại (J09); computer use trên model mới dùng `computer_toolset_20260801` (B8-01).
+- **Code:** script hook Python trong J12 qua `py_compile` và chạy thử với stdin giả (exit 2 với `.env`, exit 0 với file thường); các khối JSON hợp lệ. Code computer use trong B8-01 qua `py_compile`, không gọi API.
+- **Thuật ngữ mới đề xuất:** deterministic → tất định (hook luôn chạy khi sự kiện xảy ra); matcher → matcher (bộ lọc tên tool của hook); toolset → toolset (một mục trong `tools` cung cấp nhiều tool con); custom command → custom command (lệnh tuỳ chỉnh, nay gộp vào skill); workspace trust → hộp thoại tin cậy thư mục; TDD → TDD (viết test trước rồi mới viết code).
+- **Việc phiên sau cần biết:**
+  - J12 đã là bài chính về hook (sự kiện, matcher, exit code, `CLAUDE_PROJECT_DIR`, ví dụ chặn file nhạy cảm). W4-K05 chỉ nên bổ sung phần nâng cao: hook đầu ra JSON, `Stop` hook ép chạy test, hook kiểu `prompt`/`http`, `onFailure: "block"`.
+  - J08 đã nói vị trí, `/init`, `@import`, giới hạn ~200 dòng, `.claude/rules/`. W4-K02 nên tập trung vào cách viết để Claude làm theo, tránh lặp.
+  - J11 và B8-01 có link trước tới `../M-bao-mat/01-prompt-injection-va-cach-phong.md` (W4-M01).
