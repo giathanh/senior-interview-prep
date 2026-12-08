@@ -48,7 +48,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W4-J11 | MCP | `J-claude-code-101/11-mcp.md` | Bài chính về thêm MCP server vào Claude Code | ✅ |
 | W4-J12 | Hooks | `J-claude-code-101/12-hooks.md` | Bài chính về hooks | ✅ |
 | W4-B8-01 | Anthropic apps: Claude Code and computer use | `B8-claude-code-computer-use/01-anthropic-apps-claude-code-and-computer-use.md` |  | ✅ |
-| W4-B8-02 | Claude Code setup | `B8-claude-code-computer-use/02-claude-code-setup.md` | ↪ W4-J03 | ⬜ |
+| W4-B8-02 | Claude Code setup | `B8-claude-code-computer-use/02-claude-code-setup.md` | ↪ W4-J03 | ✅ |
 | W4-B8-03 | Claude Code in action | `B8-claude-code-computer-use/03-claude-code-in-action.md` | ↪ W4-J04, W4-J05 | ⬜ |
 | W4-B8-04 | Adding MCP servers to Claude Code | `B8-claude-code-computer-use/04-adding-mcp-servers-to-claude-code.md` | ↪ W4-J11 | ⬜ |
 
