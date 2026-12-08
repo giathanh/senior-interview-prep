@@ -114,3 +114,22 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, bài ⚠️ và lý do, thuật ngữ mới đề xuất, việc phiên sau cần biết.
 
 <!-- Thêm mục mới bên dưới dòng này -->
+
+### 2026-12-08 · Nhóm B7-1
+
+- **Bài đã xong:** W3-B7-01, W3-B7-02, W3-B7-03, W3-B7-04, W3-B7-05 (5/5 ✅).
+- **Bài ⚠️:** Không có.
+- **Thuật ngữ mới đề xuất:**
+  - `JSON-RPC`: định dạng thông điệp yêu cầu/phản hồi mà MCP dùng ở lớp dữ liệu (`tools/list`, `tools/call`…).
+  - `MCP Inspector`: công cụ chính thức có giao diện web/CLI để gọi thử tool, resource, prompt của một MCP server.
+  - `STDIO`: transport chạy server như tiến trình con, trao đổi qua stdin/stdout (stdout dành riêng cho JSON-RPC, log phải ra stderr).
+  - `ToolError`: lỗi trong tool mà model đọc được thông điệp (SDK Python bản 2), khác `MCPError` (lỗi giao thức).
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B7-2** (`W3-B7-06` → `W3-B7-10` và `W3-E01`).
+  - Trang bài của khoá B **đọc được không cần đăng nhập**, URL dạng `https://academy.claude.com/courses/building-with-the-claude-api/<slug>` (ví dụ `implementing-a-client`, `defining-resources`, `accessing-resources`, `defining-prompts`, `prompts-in-the-client`).
+  - **SDK Python của MCP đã lên bản 2.** Bài giảng cài `"mcp[cli]<2"` và dùng `FastMCP`. Các bài đã viết theo bản 2 và ghi khác biệt vào mục Lưu ý. Tóm tắt API bản 2 (đã đối chiếu mã nguồn nhánh `main`):
+    - Server: `from mcp.server import MCPServer`; `mcp = MCPServer("DocumentMCP")`; `@mcp.tool()`, `@mcp.resource("docs://...")`, `@mcp.prompt()`; tham số mô tả bằng `Annotated[str, Field(description=...)]`; lỗi cho model đọc dùng `from mcp.server.mcpserver.exceptions import ToolError`; `mcp.run(transport="stdio")`.
+    - Client: `from mcp import Client, StdioServerParameters`; `async with Client(StdioServerParameters(command="uv", args=["run", "mcp_server.py"])) as c:`; các hàm `list_tools()`, `call_tool(name, arguments)`, `list_resources()`, `list_resource_templates()`, `read_resource(uri)`, `list_prompts()`, `get_prompt(name, arguments)`. Thuộc tính kết quả dạng snake_case: `.tools`, `tool.input_schema`, `.content`, `.structured_content`, `.is_error`, `.contents`, `.messages`. `ClientSession` vẫn còn nhưng là API cấp thấp (`client.session`).
+    - Tài liệu SDK: `https://py.sdk.modelcontextprotocol.io/` (các trang `client/`, `servers/tools/`, `servers/handling-errors/`).
+  - **Giao thức MCP bản mới nhất là `2026-07-28`:** không giữ trạng thái (không còn bắt tay `initialize`, có `server/discover`), và **đánh dấu deprecated sampling, roots và logging qua giao thức**. Điều này ảnh hưởng trực tiếp nhóm **F-1** (Sampling, Notifications, Roots) và nhóm **F-2** (StreamableHTTP, state): cần đọc trang `https://modelcontextprotocol.io/docs/learn/architecture` và ghi rõ trong Lưu ý của từng bài.
+  - Bài B7-01 đến B7-05 viết từ trang bài gốc kết hợp tài liệu chính thức, qua kiểm tra 400–900 từ không tính code (862–889 từ), `py_compile` (Python 3.9.6) cho 3 bài có code Python (B7-02, B7-03, B7-04) và HTTP 200 cho toàn bộ link nguồn.
