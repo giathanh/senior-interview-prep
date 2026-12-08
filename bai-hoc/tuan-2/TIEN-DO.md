@@ -118,3 +118,19 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
 - **Việc phiên sau cần biết:**
   - Tiếp tục **Nhóm D** (`W2-D01` → `W2-D06`, thư mục `D-prompt-engineering-docs/`, nguồn từ tài liệu chính thức `platform.claude.com/docs/en/...` — lưu ý `docs.anthropic.com` chuyển hướng sang `platform.claude.com` có sẵn bản `.md`). Không làm sang Nhóm OT trong cùng phiên.
   - Lưu ý nội dung cho Nhóm D: `W2-D01` tránh lặp lại nội dung `W1-B3`; `W2-D06` cần bám sát API 11/2026 cho model mới (`thinking: {type: "adaptive"}`, không dùng `budget_tokens` hay `temperature`/`top_p`/`top_k`, điều khiển độ sâu suy luận bằng `output_config.effort`, không dùng prefill mà dùng structured outputs).
+
+### 2026-12-08 · Nhóm D
+
+- **Đã xong (6/6):** `W2-D01`, `W2-D02`, `W2-D03`, `W2-D04`, `W2-D05`, `W2-D06`.
+- **Bài ⚠️:** Không có. Nhóm D không có bài giảng trên Claude Academy. Cả 6 bài viết từ tài liệu chính thức `platform.claude.com` (bản `.md`) và ghi rõ trong mục Nguồn.
+- **Lưu ý về nguồn:** Tài liệu prompt engineering đã được gộp. Các trang cũ `system-prompts`, `chain-prompts`, `long-context-tips` chuyển hướng về các mục trong `claude-prompting-best-practices`, và `define-success` chuyển hướng về `develop-tests`. Bài dùng link anchor tới các mục đó.
+- **Link chưa chạy trên nhánh này:** `W2-D01` link tới `../../tuan-1/B2-prompt-evaluation/01-prompt-evaluation.md` và `../../tuan-1/B3-prompt-engineering/01-prompt-engineering.md`. Hai file này có trên `main` nhưng nhánh `bai-hoc/tuan-2` tách ra trước khi tuần 1 được merge, nên link chỉ chạy sau khi merge tuần 2 vào `main`.
+- **Thuật ngữ mới đề xuất:**
+  - `mid-conversation system message` → `mid-conversation system message (system message giữa hội thoại)`: Tin nhắn `role: "system"` thêm vào `messages` để bổ sung chỉ dẫn mang thẩm quyền operator mà không phá prompt cache.
+  - `prompt chaining` → `prompt chaining (nối chuỗi prompt)`: Chia tác vụ thành nhiều lời gọi API nối tiếp, đầu ra bước trước là đầu vào bước sau.
+  - `self-correction chain` → `chuỗi tự sửa lỗi (self-correction)`: Viết nháp → review theo tiêu chí → sửa, mỗi bước một request.
+  - `best-of-N` → `best-of-N`: Chạy một prompt nhiều lần và so sánh, kết quả mâu thuẫn là dấu hiệu bịa thông tin.
+  - `operator` → `operator (bên vận hành ứng dụng)`: Bên viết system prompt, có thẩm quyền cao hơn người dùng cuối.
+- **Việc phiên sau cần biết:**
+  - Tiếp tục **Nhóm OT** (`W2-OT`, file `on-tap-tuan-2.md`, 15 câu). Chỉ đọc các mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của 26 bài trong tuần.
+  - Các điểm API nên có trong đề ôn: `thinking: {"type": "disabled"}` và `budget_tokens` trả lỗi 400 trên `claude-opus-5-5`; `effort` mặc định `medium` trên Opus 5.5 (`high` trên đa số model khác); system message giữa hội thoại không được là phần tử đầu tiên của `messages`; tài liệu dài đặt trước, câu hỏi đặt sau; citations không dùng chung với structured outputs.
