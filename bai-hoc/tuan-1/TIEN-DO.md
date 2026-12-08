@@ -222,3 +222,11 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
 - **Độ dài:** 771–1.081 từ khi đếm cả code và bảng; phần chữ trong khoảng 400–900.
 - **Thuật ngữ mới đề xuất:** redacted thinking → `redacted_thinking` (block suy luận bị che, gửi lại nguyên vẹn); visual token → token ảnh (ô 28×28 px); cache breakpoint → cache breakpoint (điểm đánh dấu `cache_control`); TTL → thời gian sống của cache; lookback window → cửa sổ đọc lùi (20 block); container → container (sandbox chạy code); `$OUTPUT_DIR` → thư mục để Claude trả file.
 - **Việc phiên sau cần biết:** nhóm tiếp theo là **OT** (bài ôn tập tuần 1, 15 câu), chỉ đọc mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của các bài.
+
+### 2026-12-08 · Nhóm OT
+
+- **Đã xong (1/1):** W1-OT ✅. Tuần 1 đã xong 48/48 bài.
+- **Nguồn:** chỉ đọc mục "Bạn sẽ học được gì", "Lưu ý", "Tự kiểm tra" của 47 bài tuần 1. Bài có 15 câu: A ×3, B1 ×3, B2 ×2, B3 ×2, B5 ×2, B6 ×3; mỗi lời giải link về bài gốc, đã kiểm tra mọi link.
+- **Ghi chú:** nhóm B6 và OT làm cùng một phiên theo yêu cầu của người dùng (thông thường OT là một phiên riêng). Bài ôn tập dài hơn 900 từ vì có 15 câu, giống bài ôn tập tuần 2 và tuần 3.
+- **Thuật ngữ mới đề xuất:** không có; bài ôn tập chỉ dùng thuật ngữ đã có.
+- **Việc cần làm (người dùng):** review, tạo PR `gh pr create --base main --head bai-hoc/tuan-1`, merge, rồi gộp thuật ngữ đề xuất của nhóm B6 vào `THUAT-NGU.md`.
