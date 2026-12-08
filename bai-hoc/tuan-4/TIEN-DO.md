@@ -60,7 +60,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W4-K02 | Writing a CLAUDE.md that Claude actually follows | `K-claude-code-in-action/02-writing-a-claude-md-that-claude-actually-follows.md` | Không lặp W4-J08, tập trung cách viết để Claude làm theo | ✅ |
 | W4-K03 | Verification skills | `K-claude-code-in-action/03-verification-skills.md` |  | ✅ |
 | W4-K04 | Permission modes | `K-claude-code-in-action/04-permission-modes.md` |  | ✅ |
-| W4-K05 | Hooks | `K-claude-code-in-action/05-hooks.md` | ↪ W4-J12, bổ sung ví dụ nâng cao | ⬜ |
+| W4-K05 | Hooks | `K-claude-code-in-action/05-hooks.md` | ↪ W4-J12, bổ sung ví dụ nâng cao | ✅ |
 
 ## Nhóm K-2
 
