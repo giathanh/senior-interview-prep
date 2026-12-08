@@ -168,3 +168,22 @@ Mỗi phiên thêm một mục khi kết thúc: ngày, nhóm, bài đã xong, b�
   - SDK Python bản 2 đã kiểm tra thêm: `from mcp.server.mcpserver import Context, Resolve, Sample, ListRoots`; `ctx.report_progress(progress, total=None, message=None)`; client `call_tool(..., progress_callback=...)` (theo từng lần gọi, không có trên `Client`); `Client(..., sampling_callback=, list_roots_callback=, logging_callback=, log_level="info", mode="legacy")`; `ctx.session.create_message` / `ctx.session.list_roots` / `ctx.info` đều deprecated. Chạy server HTTP: `uv run mcp run server.py --transport streamable-http`; client nối bằng `Client("http://localhost:8000/mcp")`.
   - **Bài học kỹ thuật:** không tải file tên `types.py` (hay tên module chuẩn khác) vào cùng thư mục với script kiểm tra; chạy checker bằng `python3 -I`.
   - Cả 6 bài qua kiểm tra 400–900 từ không tính code (733–892 từ), `py_compile` (Python 3.9.6) cho 3 bài có code (F02, F04, F06), HTTP 200 cho toàn bộ link nguồn.
+
+### 2026-12-08 · Nhóm F-2
+
+- **Bài đã xong:** W3-F07, W3-F08, W3-F09, W3-F10, W3-F11 (5/5 ✅).
+- **Bài ⚠️:** Không có. Cả 5 trang bài gốc đọc được đầy đủ (không phải video).
+- **Thuật ngữ mới đề xuất:**
+  - `JSON-RPC request / response / notification`: request có `id` và cần trả lời; response mang cùng `id` với `result` hoặc `error`; notification không có `id`, không được trả lời.
+  - `SSE (server-sent events)`: phản hồi HTTP `text/event-stream` giữ mở để server đẩy từng sự kiện về client.
+  - `session ID` (`Mcp-Session-Id`): mã phiên của giao thức cũ; đã bỏ ở `2026-07-28`.
+  - `stateless`: server không giữ trạng thái giữa các request; mỗi request tự đủ thông tin.
+  - `horizontal scaling` (scale ngang): chạy nhiều instance giống nhau sau load balancer.
+  - `load balancer` / `sticky session`: bộ chia request; sticky session là ép request của cùng phiên về cùng instance.
+  - `requestState`: chuỗi mờ (opaque) server niêm phong và client gửi lại nguyên văn trong cơ chế nhiều vòng.
+- **Việc phiên sau cần biết:**
+  - Nhóm tiếp theo là **B9-G** (`W3-B9-01` → `W3-B9-07` và `W3-G01`: Agents and workflows của khoá B, bài viết *Building effective agents*). Slug khoá B dạng `https://academy.claude.com/courses/building-with-the-claude-api/<slug>` (ví dụ `agents-and-workflows`, `parallelization-workflows`…; kiểm tra trên trang khoá). Bài viết G: `https://www.anthropic.com/research/building-effective-agents`.
+  - Nhóm B9-G không còn phụ thuộc MCP; quay về Claude API thường (model `claude-opus-5-5`, không `temperature`, `tool_choice` chỉ `auto`).
+  - Ghi nhận thêm về SDK Python bản 2 cho HTTP: `mcp.run(transport="streamable-http")` (mặc định `127.0.0.1:8000/mcp`, có `json_response`, `stateless_http`); `mcp.streamable_http_app(transport_security=TransportSecuritySettings(allowed_hosts=[...]))` cho ASGI nhiều worker (`from mcp.server.transport_security import TransportSecuritySettings`); thiếu `allowed_hosts` khi lên tên miền thật thì mọi request bị `421`. `stateless_http` chỉ ảnh hưởng client giao thức cũ. Chạy nhiều worker phải dùng chung `RequestStateSecurity(keys=[...])` và cùng tên server, nếu không tool dùng `Resolve(...)` lỗi `-32602`.
+  - **Sự cố quy trình:** trong lúc rút gọn W3-F11, mình lỡ `git commit --amend` lên commit đã push. Đã khắc phục bằng `git reset --soft origin/bai-hoc/tuan-3` rồi commit mới; không force-push, lịch sử trên remote không đổi. Hai commit `(rut gon)` và `(rut gon them)` của F11 là để đưa bài về dưới 900 từ.
+  - Cả 5 bài qua kiểm tra 400–900 từ không tính code (866–893 từ), `py_compile` (Python 3.9.6) cho 3 bài có code Python (F08, F09, F11), HTTP 200 cho toàn bộ link nguồn, mọi link tương đối trỏ đúng file.
