@@ -102,7 +102,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 | W1-B6-03 | PDF support | `B6-features-of-claude/03-pdf-support.md` |  | ✅ |
 | W1-B6-04 | Citations | `B6-features-of-claude/04-citations.md` | Không dùng chung với structured outputs | ✅ |
 | W1-B6-05 | Prompt caching | `B6-features-of-claude/05-prompt-caching.md` | Bài chính về caching | ✅ |
-| W1-B6-06 | Rules of prompt caching | `B6-features-of-claude/06-rules-of-prompt-caching.md` |  | ⬜ |
+| W1-B6-06 | Rules of prompt caching | `B6-features-of-claude/06-rules-of-prompt-caching.md` |  | ✅ |
 | W1-B6-07 | Prompt caching in action | `B6-features-of-claude/07-prompt-caching-in-action.md` |  | ⬜ |
 | W1-B6-08 | Code execution and the Files API | `B6-features-of-claude/08-code-execution-and-the-files-api.md` | API mới: Files API đã ra khỏi beta | ⬜ |
 
