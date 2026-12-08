@@ -64,7 +64,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W3-F07 | JSON message types | `F-mcp-advanced/07-json-message-types.md` |  | ⬜ |
+| W3-F07 | JSON message types | `F-mcp-advanced/07-json-message-types.md` |  | ✅ |
 | W3-F08 | The STDIO transport | `F-mcp-advanced/08-the-stdio-transport.md` |  | ⬜ |
 | W3-F09 | The StreamableHTTP transport | `F-mcp-advanced/09-the-streamablehttp-transport.md` |  | ⬜ |
 | W3-F10 | StreamableHTTP in depth | `F-mcp-advanced/10-streamablehttp-in-depth.md` |  | ⬜ |
