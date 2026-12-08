@@ -87,7 +87,7 @@ Mỗi phiên làm đúng một nhóm, theo thứ tự dưới đây.
 
 | Mã | Bài gốc | File | Ghi chú | Trạng thái |
 |---|---|---|---|---|
-| W3-H01 | What are subagents? | `H-subagents/01-what-are-subagents.md` |  | ⬜ |
+| W3-H01 | What are subagents? | `H-subagents/01-what-are-subagents.md` |  | ✅ |
 | W3-H02 | Creating a subagent | `H-subagents/02-creating-a-subagent.md` |  | ⬜ |
 | W3-H03 | Designing effective subagents | `H-subagents/03-designing-effective-subagents.md` |  | ⬜ |
 | W3-H04 | Using subagents effectively | `H-subagents/04-using-subagents-effectively.md` |  | ⬜ |
