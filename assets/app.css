@@ -400,16 +400,19 @@ pre{font-size:9pt}
 }
 /* Hover liên tục: lớp ::before chứa dải lặp rộng gấp 2, hiện dần khi hover và chạy vòng mãi.
    Rời chuột thì dừng tại khung hiện tại và mờ dần, nên không bị giật về đầu.
-   Mặc định áp cho mọi nút (trừ nút Sao chép trên khối mã tối) với dải pastel; các nút có màu riêng ghi đè --loop bên dưới. */
-:root.glass :is(button:not(.copy),.tracks a:not([aria-current]),.find){--loop:var(--chip-loop,var(--rail-loop));--loop-gloss:var(--tint-gloss);--loop-speed:3.5s;position:relative;isolation:isolate}
+   Mặc định áp cho mọi nút với dải pastel; các nút có màu riêng ghi đè --loop bên dưới.
+   Quy tắc mặc định bọc trong :where() để độ ưu tiên thấp, nhờ đó các quy tắc riêng (nút chính, nút tròn...) luôn thắng. */
+:root.glass :where(button,.tracks a:not([aria-current]),.find){--loop:var(--chip-loop,var(--rail-loop));--loop-gloss:var(--tint-gloss);--loop-speed:3.5s;position:relative;isolation:isolate}
 :root.glass .rail a:not([aria-current]){--loop:var(--rail-loop);--loop-gloss:linear-gradient(#0000,#0000);--loop-speed:4.5s;position:relative;isolation:isolate}
 :root.glass button.primary{--loop:var(--flow-loop);--loop-gloss:var(--flow-gloss)}
 :root.glass :is(.actions button[value=review],#again){--loop:var(--review-loop);--loop-speed:3s}
 :root.glass :is(.actions button[value=done],#pass){--loop:var(--done-loop);--loop-speed:3s}
 :root.glass .utilities button{--loop-speed:2.5s}
+/* Nút Sao chép nằm trên thanh tối của khối mã (tối ở cả hai chế độ), nên dùng dải màu đậm hơn để thấy rõ trên nền tối. */
+:root.glass .example .copy{--loop:linear-gradient(90deg,rgb(243 142 98/.42),rgb(230 140 190/.36) 25%,rgb(150 140 255/.42) 50%,rgb(110 190 230/.36) 75%,rgb(243 142 98/.42));--loop-gloss:linear-gradient(rgb(255 255 255/.14),rgb(255 255 255/0) 55%);--loop-speed:3s}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-:root.glass :is(button:not(.copy),.rail a:not([aria-current]),.tracks a:not([aria-current]),.find)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--loop-gloss) 0 0/100% 100% no-repeat,var(--loop) 0% 50%/200% 100%;opacity:0;transition:opacity .45s;animation:flow-loop var(--loop-speed) linear infinite paused}
-:root.glass :is(button:not(.copy),.rail a:not([aria-current]),.tracks a:not([aria-current]),.find):not(:disabled):hover::before{opacity:1;animation-play-state:running}
+:root.glass :is(button,.rail a:not([aria-current]),.tracks a:not([aria-current]),.find)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--loop-gloss) 0 0/100% 100% no-repeat,var(--loop) 0% 50%/200% 100%;opacity:0;transition:opacity .45s;animation:flow-loop var(--loop-speed) linear infinite paused}
+:root.glass :is(button,.rail a:not([aria-current]),.tracks a:not([aria-current]),.find):not(:disabled):hover::before{opacity:1;animation-play-state:running}
 /* Ô chọn (Mọi trạng thái, chọn chủ đề/tuần): vẽ dải ngay trên nền của select. --pick-a là độ đậm 0 → 1,
    được đăng ký bằng @property nên trình duyệt chuyển mượt được, thay cho opacity của lớp ::before. */
 :root.glass select:not(:disabled){background:linear-gradient(90deg,color-mix(in srgb,var(--lc1) calc(var(--pick-a)*100%),transparent),color-mix(in srgb,var(--lc2) calc(var(--pick-a)*100%),transparent) 25%,color-mix(in srgb,var(--lc3) calc(var(--pick-a)*100%),transparent) 50%,color-mix(in srgb,var(--lc4) calc(var(--pick-a)*100%),transparent) 75%,color-mix(in srgb,var(--lc1) calc(var(--pick-a)*100%),transparent)) 0% 50%/200% 100%,var(--pick-base);transition:--pick-a .45s;animation:flow-pick 3.5s linear infinite paused}
