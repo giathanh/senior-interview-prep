@@ -65,6 +65,7 @@ h2{font:600 26px/1.35 var(--serif);color:var(--ink)}
 article,.lesson{border-top:1px solid var(--line);overflow-wrap:anywhere;scroll-margin-top:100px}
 article summary,.lesson summary{padding:20px 6px 20px 2px;display:flex;align-items:baseline;gap:17px;list-style:none;font-weight:540;font-size:16px;line-height:1.55}
 summary::-webkit-details-marker{display:none}
+article.priority summary small::before{content:"★ ";color:var(--amber)}
 article summary small{flex:none;min-width:37px;font-size:13px;letter-spacing:.3px}
 article summary:after,.lesson summary:after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg) translateY(-3px);margin-left:auto;align-self:center;margin-right:5px}
 article details[open] summary:after,.lesson details[open] summary:after{transform:rotate(225deg)}

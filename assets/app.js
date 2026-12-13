@@ -3,6 +3,18 @@ const rows=all('#list article'), sections=all('#list section'), topics=$('#topic
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
 const dialog=$('dialog')
 const key='senior-php-v1-'
+const priorityIds=new Set([
+  1,2,4,5,7,8,11,
+  13,14,15,16,17,
+  19,20,21,22,23,24,25,26,27,28,29,
+  43,44,45,46,47,48,49,50,51,52,53,54,
+  55,56,57,58,59,60,61,62,63,
+  81,82,83,
+  88,89,90,91,92,93,94,95,96,98,
+  104,107,109,
+  125,126,127,129,
+  130,132,133,134,135,136
+])
 let visible=[], deck=[], index=0
 function mark(row,state){
   row.dataset.state=state
@@ -21,6 +33,10 @@ for(const r of rows){
   box.remove()
   r.num=r.querySelector('small').textContent
   r.question=r.querySelector('summary').lastChild.textContent
+  if(priorityIds.has(Number(r.num))){
+    r.classList.add('priority')
+    r.querySelector('small').title='Câu trọng tâm'
+  }
   r.words=norm([r.closest('section').querySelector('h2').textContent,r.question,
     ...Array.from(r.querySelectorAll('p,code,.lang b'),el=>el.textContent)].join(' '))
   const actions=document.createElement('div')
@@ -35,18 +51,22 @@ for(const r of rows){
   try{state=localStorage.getItem(key+r.id)}catch{$('#storage').hidden=false}
   mark(r,state==='1'?'done':state==='review'?'review':'new')
 }
+const priorityRows=rows.filter(r=>r.classList.contains('priority'))
 function expandLabel(){
   $('#expand').textContent=visible.length && visible.every(r=>r.querySelector('details').open)?'Thu gọn':'Mở mọi lời giải'
 }
 function render(){
   const words=norm(search.value.trim()).split(/\s+/)
-  const done=rows.filter(r=>r.dataset.state==='done').length
-  $('#count').textContent=done+' / '+rows.length+' đã nắm'
-  $('#percent').textContent=Math.round(done/rows.length*100)+'%'
+  const priority=topics.value==='priority'
+  const pool=priority?priorityRows:rows
+  const done=pool.filter(r=>r.dataset.state==='done').length
+  $('#count').textContent=done+' / '+pool.length+' đã nắm'
+  $('#percent').textContent=Math.round(done/pool.length*100)+'%'
+  $('progress').max=pool.length
   $('progress').value=done
   visible=[]
   for(const r of rows){
-    r.hidden=(topics.value!=='all'&&r.parentElement.dataset.topic!==topics.value)||
+    r.hidden=(priority?!r.classList.contains('priority'):topics.value!=='all'&&r.parentElement.dataset.topic!==topics.value)||
       (filter.value!=='all'&&filter.value!==r.dataset.state)||!words.every(w=>r.words.includes(w))
     if(!r.hidden)visible.push(r)
   }
@@ -54,8 +74,10 @@ function render(){
     s.hidden=!s.querySelector('article:not([hidden])')
     const score=s.querySelectorAll('[data-state=done]').length+'/'+s.querySelectorAll('article').length
     $('#phpNav a[href="#'+s.dataset.topic+'"] small').textContent=score
-    s.querySelector('strong').textContent=score+' đã nắm'
+    const group=Array.from(s.querySelectorAll(priority?'article.priority':'article'))
+    s.querySelector('strong').textContent=group.filter(r=>r.dataset.state==='done').length+'/'+group.length+' đã nắm'
   }
+  $('#phpNav a[href="#priority"] small').textContent=priorityRows.filter(r=>r.dataset.state==='done').length+'/'+priorityRows.length
   for(const a of all('#phpNav a')){
     if(a.hash==='#'+topics.value)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
@@ -63,9 +85,9 @@ function render(){
   $('output').textContent=visible.length+' câu hỏi · '+visible.filter(r=>r.dataset.state==='done').length+' đã nắm'
   $('#empty').hidden=!!visible.length
   $('#start').disabled=$('#expand').disabled=!visible.length
-  $('#nextTopic').hidden=topics.value==='all'
-  $('#prev').disabled=topics.selectedIndex===1
-  $('#next').disabled=topics.selectedIndex===sections.length
+  $('#nextTopic').hidden=priority||topics.value==='all'
+  $('#prev').disabled=topics.value===sections[0].dataset.topic
+  $('#next').disabled=topics.value===sections.at(-1).dataset.topic
   expandLabel()
 }
 function refresh(){
@@ -1268,20 +1290,19 @@ function route(){
     }
     return
   }
-  $('progress').max=rows.length
-  topics.value=focusQ?focusQ.closest('section').dataset.topic:id==='all'||sections.some(s=>s.dataset.topic===id)?id:'s1'
+  topics.value=focusQ?focusQ.closest('section').dataset.topic:id==='priority'||id==='all'||sections.some(s=>s.dataset.topic===id)?id:'s1'
   links[0].href='#'+topics.value
   const section=sections.find(s=>s.dataset.topic===topics.value)
   $('#list').classList.toggle('multi',!section)
   $('#chapter').textContent=section?'Chủ đề '+topics.value.slice(1).padStart(2,'0')+' / 13':'PHP & Web'
-  $('#heading').textContent=section?section.querySelector('h2').textContent:'Tất cả chủ đề'
+  $('#heading').textContent=section?section.querySelector('h2').textContent:id==='priority'?'70 câu trọng tâm':'Tất cả chủ đề'
   const subtitle=$('#subtitle')
   if(section){
     const head=section.querySelector('header>div').cloneNode(true)
     head.querySelector('h2').remove()
     head.firstChild.textContent=head.firstChild.textContent.replace(/^\s*·\s*/,'')
     subtitle.replaceChildren(...head.childNodes)
-  }else subtitle.textContent='138 câu hỏi phỏng vấn từ nền tảng đến vận hành hệ thống.'
+  }else subtitle.textContent=id==='priority'?'Ưu tiên cho vị trí Senior PHP/Laravel Backend. Chọn Chưa học để tiếp tục ôn.':'138 câu hỏi phỏng vấn từ nền tảng đến vận hành hệ thống.'
   for(const r of rows)r.querySelector('details').open=r===focusQ
   reset()
   if(focusQ)focusQ.scrollIntoView({block:'start'})
