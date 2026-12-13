@@ -419,6 +419,26 @@ pre{font-size:9pt}
 /* Dải rộng 2 lần phần tử: dịch 200% là đúng một chu kỳ, nên khung cuối trùng khung đầu. */
 @keyframes flow-loop{to{background-position:0 0,200% 50%}}
 @keyframes flow-pick{to{background-position:200% 50%,0 0}}
+/* Ngôi sao "70 câu trọng tâm": sao tô bằng dải màu chạy liên tục (không cần hover), có lớp bóng kính phía trên
+   và quầng sáng. Ở sidebar, sao nằm trong một bong bóng kính tròn. Ký tự ★ gốc giữ nguyên cho trình đọc màn hình,
+   bản vẽ lại dùng content "★"/"" để không bị đọc hai lần. */
+:root.glass:not(.dark){--star-band:linear-gradient(90deg,#f59e0b,#f0527f 25%,#8b5cf6 50%,#0ea5e9 75%,#f59e0b);--star-glow:rgb(240 82 127/.45)}
+:root.glass.dark{--star-band:linear-gradient(90deg,#ffc861,#ff8fb8 25%,#b9a4ff 50%,#7dd3fc 75%,#ffc861);--star-glow:rgb(255 143 184/.5)}
+:root.glass #phpNav a[href="#priority"] span::after,:root.glass article.priority summary small::before{
+  background:linear-gradient(rgb(255 255 255/.32),rgb(255 255 255/0) 50%) 0 0/100% 100% no-repeat,var(--star-band) 0% 50%/200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px var(--star-glow)) drop-shadow(0 1px 1px rgb(0 0 0/.12))}
+:root.glass article.priority summary small::before{content:"★"/"";display:inline-block;margin-right:4px;font-size:1.85em;line-height:.8;vertical-align:-.06em}
+:root.glass #phpNav a[href="#priority"] span{position:relative;isolation:isolate;display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px -3px;color:transparent}
+:root.glass #phpNav a[href="#priority"] span::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;border:1px solid rgb(255 255 255/.75);
+  background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.95),rgb(255 255 255/.35) 45%,rgb(255 230 240/.25) 70%,rgb(220 210 255/.35));
+  -webkit-backdrop-filter:blur(6px) saturate(180%);backdrop-filter:blur(6px) saturate(180%);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgb(150 110 210/.28),0 3px 8px -3px var(--star-glow)}
+:root.glass.dark #phpNav a[href="#priority"] span::before{border-color:rgb(255 255 255/.22);background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.35),rgb(255 255 255/.08) 50%,rgb(185 164 255/.14));box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -2px 4px rgb(0 0 0/.3),0 3px 10px -3px var(--star-glow)}
+:root.glass #phpNav a[href="#priority"] span::after{content:"★"/"";position:absolute;inset:0;display:grid;place-items:center;font-size:23px;line-height:1;padding-bottom:2px}
+@media(prefers-reduced-motion:no-preference){
+:root.glass #phpNav a[href="#priority"] span::after,:root.glass article.priority summary small::before{animation:star-flow 3s linear infinite}
+}
+@keyframes star-flow{to{background-position:0 0,200% 50%}}
 /* Hover cho tab lộ trình và mục sidebar: hiện một tấm nền kính, chữ chuyển màu nhấn.
    Mục sidebar đứng yên, thẳng hàng với mục đang chọn. Mục đang chọn giữ nguyên kiểu nổi bật riêng. */
 @media(hover:hover){
