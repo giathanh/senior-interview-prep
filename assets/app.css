@@ -430,13 +430,18 @@ pre{font-size:9pt}
 :root.glass #phpNav a[href="#priority"] span::after,:root.glass article.priority summary small::before{
   background:linear-gradient(rgb(255 255 255/.32),rgb(255 255 255/0) 50%) 0 0/100% 100% no-repeat,var(--star-band) 0% 50%/200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px var(--star-glow)) drop-shadow(0 1px 1px rgb(0 0 0/.12))}
-:root.glass article.priority summary small::before{content:"★"/"";display:inline-block;margin-right:4px;font-size:1.85em;line-height:.8;vertical-align:-.06em}
 :root.glass #phpNav a[href="#priority"] span{position:relative;isolation:isolate;display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px -3px;color:transparent}
-:root.glass #phpNav a[href="#priority"] span::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;border:1px solid rgb(255 255 255/.75);
+/* Trong danh sách câu hỏi: sao (::before) và bong bóng kính (::after) cùng đặt tuyệt đối ở một chỗ, căn giữa theo số thứ tự.
+   Mọi câu đều chừa một cột 36px bên trái (câu không trọng tâm để trống), nên số thứ tự và tiêu đề luôn thẳng cột. */
+:root.glass #list article summary small{position:relative;isolation:isolate;padding-left:36px}
+:root.glass article.priority summary small::before,:root.glass article.priority summary small::after{position:absolute;left:0;top:50%;width:28px;height:28px;margin-top:-14px;box-sizing:border-box}
+:root.glass article.priority summary small::before{content:"★"/"";display:grid;place-items:center;font-size:23px;line-height:1;padding-bottom:2px}
+:root.glass #phpNav a[href="#priority"] span::before,:root.glass article.priority summary small::after{content:"";z-index:-1;border-radius:50%;border:1px solid rgb(255 255 255/.75);
   background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.95),rgb(255 255 255/.35) 45%,rgb(255 230 240/.25) 70%,rgb(220 210 255/.35));
   -webkit-backdrop-filter:blur(6px) saturate(180%);backdrop-filter:blur(6px) saturate(180%);
   box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgb(150 110 210/.28),0 3px 8px -3px var(--star-glow)}
-:root.glass.dark #phpNav a[href="#priority"] span::before{border-color:rgb(255 255 255/.22);background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.35),rgb(255 255 255/.08) 50%,rgb(185 164 255/.14));box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -2px 4px rgb(0 0 0/.3),0 3px 10px -3px var(--star-glow)}
+:root.glass #phpNav a[href="#priority"] span::before{position:absolute;inset:0}
+:root.glass.dark #phpNav a[href="#priority"] span::before,:root.glass.dark article.priority summary small::after{border-color:rgb(255 255 255/.22);background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.35),rgb(255 255 255/.08) 50%,rgb(185 164 255/.14));box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -2px 4px rgb(0 0 0/.3),0 3px 10px -3px var(--star-glow)}
 :root.glass #phpNav a[href="#priority"] span::after{content:"★"/"";position:absolute;inset:0;display:grid;place-items:center;font-size:23px;line-height:1;padding-bottom:2px}
 @media(prefers-reduced-motion:no-preference){
 :root.glass #phpNav a[href="#priority"] span::after,:root.glass article.priority summary small::before{animation:star-flow 3s linear infinite}
