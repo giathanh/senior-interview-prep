@@ -228,6 +228,8 @@ pre{font-size:9pt}
   --flow-rim:rgb(255 255 255/.95);
   --flow-glow:rgb(190 110 160/.6);
   --flow-glow-end:rgb(100 150 220/.55);
+  /* Dải lặp cho hover: màu cuối trùng màu đầu để chạy vòng liên tục không có vết nối. */
+  --flow-loop:linear-gradient(90deg,rgb(255 217 200/.9),rgb(249 207 227/.9) 20%,rgb(217 211 255/.9) 40%,rgb(201 230 255/.9) 60%,rgb(210 242 226/.9) 80%,rgb(255 217 200/.9));
 }
 :root.dark{
   --glass-tint:color-mix(in oklab,var(--paper) 55%,transparent);
@@ -244,6 +246,7 @@ pre{font-size:9pt}
   --flow-rim:rgb(255 255 255/.6);
   --flow-glow:rgb(244 150 170/.45);
   --flow-glow-end:rgb(120 180 255/.45);
+  --flow-loop:linear-gradient(90deg,rgb(255 184 153/.92),rgb(244 166 200/.92) 20%,rgb(185 173 255/.92) 40%,rgb(156 207 255/.92) 60%,rgb(159 224 194/.92) 80%,rgb(255 184 153/.92));
 }
 @media screen{
 /* Chế độ sáng: pastel, thoáng, bóng đổ mềm có ánh tím. Chữ phụ đậm hơn để giữ tương phản trên nền màu. */
@@ -351,47 +354,82 @@ pre{font-size:9pt}
 :root.glass:not(.dark) .check,:root.glass:not(.dark) .tips{border-left-color:#eba083;border-radius:0 12px 12px 0}
 :root.glass:not(.dark) dialog{box-shadow:inset 0 1px 0 #fff,0 40px 90px -36px rgb(70 60 110/.4)}
 :root.glass:not(.dark) dialog::backdrop{background:rgb(236 230 248/.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-/* Cần ôn lại (hổ phách) và Đã nắm (bạc hà → xanh trời). Trong danh sách, nút chưa chọn chỉ ánh màu nhẹ. */
+/* Cần ôn lại (hổ phách) và Đã nắm (bạc hà → xanh trời) dùng một dải màu rộng gấp 3 nút, chia ba đoạn:
+   0% = ánh màu nhẹ (chưa chọn), 50% = nền màu (đã chọn), 100% = màu tươi hơn (hover).
+   Mọi chuyển trạng thái đều là dải màu trượt ngang. Sidebar dùng dải bắt đầu trong suốt để màu trượt vào khi hover. */
 :root.glass:not(.dark){
-  --review-ink:var(--amber);--review-glow:rgb(230 165 60/.5);
-  --review-fill:linear-gradient(135deg,#fff0cc,#ffdfa6);
-  --review-soft:linear-gradient(135deg,rgb(255 240 204/.45),rgb(255 223 166/.35));
-  --done-ink:#236b53;--done-glow:rgb(90 170 150/.45);
-  --done-fill:linear-gradient(135deg,#d2f2e2,#d3e8fb);
-  --done-soft:linear-gradient(135deg,rgb(210 242 226/.38),rgb(211 232 251/.3));
+  --tint-gloss:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/0) 55%);
+  --sel-rim:#fff;--sel-edge:rgb(255 255 255/.8);
+  --review-ink:var(--amber);--review-edge:var(--glass-line);--review-ring:rgb(138 83 0/.24);--review-glow:rgb(230 165 60/.5);
+  --review-band:linear-gradient(100deg,rgb(255 240 204/.45),rgb(255 223 166/.35) 30%,#fff0cc 40%,#ffdfa6 60%,#ffd9a8 74%,#ffd6c4 87%,#ffe4a8);
+  --done-ink:#236b53;--done-edge:var(--glass-line);--done-ring:rgb(35 107 83/.22);--done-glow:rgb(90 170 150/.45);
+  --done-band:linear-gradient(100deg,rgb(210 242 226/.38),rgb(211 232 251/.3) 30%,#d2f2e2 40%,#d3e8fb 60%,#c6ecf4 73%,#ddd8ff 86%,#cdf1de);
+  --rail-band:linear-gradient(100deg,rgb(255 255 255/0),rgb(255 255 255/0) 30%,rgb(255 226 212/.95) 67%,rgb(252 224 238/.95) 84%,rgb(228 222 255/.95));
+  --review-loop:linear-gradient(90deg,#fff0cc,#ffdfa6 25%,#ffd6c4 50%,#ffe4a8 75%,#fff0cc);
+  --done-loop:linear-gradient(90deg,#d2f2e2,#d3e8fb 25%,#ddd8ff 50%,#c6ecf4 75%,#d2f2e2);
+  --rail-loop:linear-gradient(90deg,rgb(255 226 212/.95),rgb(252 224 238/.95) 25%,rgb(228 222 255/.95) 50%,rgb(214 236 255/.95) 75%,rgb(255 226 212/.95));
+  /* Màu rời của dải pastel cho ô chọn (select không có ::before nên phải tự dựng dải từ từng màu). */
+  --lc1:rgb(255 226 212/.95);--lc2:rgb(252 224 238/.95);--lc3:rgb(228 222 255/.95);--lc4:rgb(214 236 255/.95);
+  --pick-base:var(--glass-sheen);
 }
-:root.glass:not(.dark) .actions button[value=review]{color:var(--review-ink);background:var(--review-soft)}
-:root.glass:not(.dark) .actions button[value=done]{color:var(--done-ink);background:var(--done-soft)}
-:root.glass:not(.dark) .actions button[value=review][aria-pressed=true],:root.glass:not(.dark) #again{color:var(--review-ink);background:var(--review-fill);border-color:rgb(255 255 255/.8);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(138 83 0/.1),0 0 0 1.5px rgb(138 83 0/.24),0 10px 24px -12px var(--review-glow)}
-:root.glass:not(.dark) .actions button[value=done][aria-pressed=true],:root.glass:not(.dark) #pass{color:var(--done-ink);background:var(--done-fill);border-color:rgb(255 255 255/.8);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(35 107 83/.1),0 0 0 1.5px rgb(35 107 83/.22),0 10px 24px -12px var(--done-glow)}
-@media(hover:hover){
-:root.glass:not(.dark) .actions button[value=review]:not([aria-pressed=true]):hover{background:var(--review-fill)}
-:root.glass:not(.dark) .actions button[value=done]:not([aria-pressed=true]):hover{background:var(--done-fill)}
-:root.glass:not(.dark) :is(#again,#pass,.actions button[aria-pressed=true]):hover{filter:saturate(1.25) brightness(1.02)}
-}
-/* Chế độ tối: cùng logic màu với chế độ sáng. Chưa chọn = ánh màu nhẹ, đã chọn = nền màu, vòng viền và quầng sáng. */
 :root.glass.dark{
-  --review-soft:rgb(245 196 107/.09);--review-fill:linear-gradient(135deg,rgb(245 180 80/.3),rgb(230 150 60/.2));
-  --review-edge:rgb(245 196 107/.24);--review-ring:rgb(245 196 107/.5);--review-glow:rgb(245 170 70/.45);
-  --done-soft:rgb(154 213 180/.08);--done-fill:linear-gradient(135deg,rgb(120 210 170/.28),rgb(110 180 220/.18));
-  --done-edge:rgb(154 213 180/.22);--done-ring:rgb(154 213 180/.48);--done-glow:rgb(110 200 160/.4);
+  --tint-gloss:linear-gradient(rgb(255 255 255/.08),rgb(255 255 255/0) 55%);
+  --sel-rim:rgb(255 255 255/.14);--sel-edge:transparent;
+  --review-ink:var(--amber);--review-edge:rgb(245 196 107/.24);--review-ring:rgb(245 196 107/.5);--review-glow:rgb(245 170 70/.45);
+  --review-band:linear-gradient(100deg,rgb(245 196 107/.09),rgb(245 196 107/.09) 30%,rgb(245 180 80/.3) 40%,rgb(230 150 60/.2) 60%,rgb(255 165 100/.34) 74%,rgb(240 125 120/.28) 87%,rgb(250 200 90/.32));
+  --done-ink:var(--good);--done-edge:rgb(154 213 180/.22);--done-ring:rgb(154 213 180/.48);--done-glow:rgb(110 200 160/.4);
+  --done-band:linear-gradient(100deg,rgb(154 213 180/.08),rgb(154 213 180/.08) 30%,rgb(120 210 170/.28) 40%,rgb(110 180 220/.18) 60%,rgb(100 195 225/.3) 74%,rgb(150 140 255/.28) 87%,rgb(120 220 170/.3));
+  --rail-band:linear-gradient(100deg,rgb(255 255 255/0),rgb(255 255 255/0) 30%,rgb(243 142 98/.17) 67%,rgb(230 140 190/.15) 84%,rgb(150 140 255/.17));
+  --review-loop:linear-gradient(90deg,rgb(245 180 80/.3),rgb(255 165 100/.34) 25%,rgb(240 125 120/.28) 50%,rgb(250 200 90/.32) 75%,rgb(245 180 80/.3));
+  --done-loop:linear-gradient(90deg,rgb(120 210 170/.28),rgb(100 195 225/.3) 25%,rgb(150 140 255/.28) 50%,rgb(110 180 220/.22) 75%,rgb(120 210 170/.28));
+  --rail-loop:linear-gradient(90deg,rgb(243 142 98/.17),rgb(230 140 190/.15) 25%,rgb(150 140 255/.17) 50%,rgb(110 190 230/.15) 75%,rgb(243 142 98/.17));
+  /* Header nhỏ và đứng trên nền tối, cần ánh màu đậm hơn sidebar mới thấy rõ. */
+  --chip-loop:linear-gradient(90deg,rgb(243 142 98/.32),rgb(230 140 190/.28) 25%,rgb(150 140 255/.32) 50%,rgb(110 190 230/.28) 75%,rgb(243 142 98/.32));
+  --lc1:rgb(243 142 98/.32);--lc2:rgb(230 140 190/.28);--lc3:rgb(150 140 255/.32);--lc4:rgb(110 190 230/.28);
+  --pick-base:linear-gradient(var(--glass-tint),var(--glass-tint));
 }
-:root.glass.dark .actions button[value=review]{color:var(--amber);background:var(--review-soft);border-color:var(--review-edge)}
-:root.glass.dark .actions button[value=done]{color:var(--good);background:var(--done-soft);border-color:var(--done-edge)}
-:root.glass.dark .actions button[value=review][aria-pressed=true],:root.glass.dark #again{color:var(--amber);background:var(--review-fill);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 0 0 1.5px var(--review-ring),0 10px 24px -12px var(--review-glow)}
-:root.glass.dark .actions button[value=done][aria-pressed=true],:root.glass.dark #pass{color:var(--good);background:var(--done-fill);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 0 0 1.5px var(--done-ring),0 10px 24px -12px var(--done-glow)}
+:root.glass :is(.actions button[value=review],#again){--band:var(--review-band);--ring:var(--review-ring);--glow:var(--review-glow);color:var(--review-ink);border-color:var(--review-edge)}
+:root.glass :is(.actions button[value=done],#pass){--band:var(--done-band);--ring:var(--done-ring);--glow:var(--done-glow);color:var(--done-ink);border-color:var(--done-edge)}
+:root.glass :is(.actions button[value],#again,#pass){background:var(--tint-gloss) 0 0/100% 100% no-repeat,var(--band) 0% 50%/300% 100%}
+:root.glass :is(.actions button[aria-pressed=true],#again,#pass){background-position:0 0,50% 50%;border-color:var(--sel-edge);box-shadow:inset 0 1px 0 var(--sel-rim),0 0 0 1.5px var(--ring),0 10px 24px -12px var(--glow)}
+:root.glass .rail a:not([aria-current]){background:var(--rail-band) 0% 50%/300% 100%}
 @media(hover:hover){
-:root.glass.dark .actions button[value=review]:not([aria-pressed=true]):hover{background:var(--review-fill)}
-:root.glass.dark .actions button[value=done]:not([aria-pressed=true]):hover{background:var(--done-fill)}
-:root.glass.dark :is(#again,#pass,.actions button[aria-pressed=true]):hover{filter:brightness(1.15)}
+:root.glass :is(.actions button[value]:not([aria-pressed=true]),#again,#pass):hover{background-position:0 0,50% 50%}
+:root.glass :is(.actions button[aria-pressed=true],#again,#pass):hover{background-position:0 0,100% 50%;box-shadow:inset 0 1px 0 var(--sel-rim),0 0 0 1.5px var(--ring),0 14px 28px -12px var(--glow)}
 }
+@media(prefers-reduced-motion:no-preference){
+:root.glass :is(.actions button[value],#again,#pass){transition:background-position .8s cubic-bezier(.22,.61,.36,1),color .2s,box-shadow .5s,transform .45s var(--spring)}
+:root.glass :is(.actions button[value],#again,#pass):active{transition-duration:.1s}
+:root.glass .rail a{transition:background-position .7s cubic-bezier(.22,.61,.36,1),color .2s,box-shadow .3s,transform .45s var(--spring)}
+}
+/* Hover liên tục: lớp ::before chứa dải lặp rộng gấp 2, hiện dần khi hover và chạy vòng mãi.
+   Rời chuột thì dừng tại khung hiện tại và mờ dần, nên không bị giật về đầu.
+   Mặc định áp cho mọi nút (trừ nút Sao chép trên khối mã tối) với dải pastel; các nút có màu riêng ghi đè --loop bên dưới. */
+:root.glass :is(button:not(.copy),.tracks a:not([aria-current]),.find){--loop:var(--chip-loop,var(--rail-loop));--loop-gloss:var(--tint-gloss);--loop-speed:3.5s;position:relative;isolation:isolate}
+:root.glass .rail a:not([aria-current]){--loop:var(--rail-loop);--loop-gloss:linear-gradient(#0000,#0000);--loop-speed:4.5s;position:relative;isolation:isolate}
+:root.glass button.primary{--loop:var(--flow-loop);--loop-gloss:var(--flow-gloss)}
+:root.glass :is(.actions button[value=review],#again){--loop:var(--review-loop);--loop-speed:3s}
+:root.glass :is(.actions button[value=done],#pass){--loop:var(--done-loop);--loop-speed:3s}
+:root.glass .utilities button{--loop-speed:2.5s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+:root.glass :is(button:not(.copy),.rail a:not([aria-current]),.tracks a:not([aria-current]),.find)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--loop-gloss) 0 0/100% 100% no-repeat,var(--loop) 0% 50%/200% 100%;opacity:0;transition:opacity .45s;animation:flow-loop var(--loop-speed) linear infinite paused}
+:root.glass :is(button:not(.copy),.rail a:not([aria-current]),.tracks a:not([aria-current]),.find):not(:disabled):hover::before{opacity:1;animation-play-state:running}
+/* Ô chọn (Mọi trạng thái, chọn chủ đề/tuần): vẽ dải ngay trên nền của select. --pick-a là độ đậm 0 → 1,
+   được đăng ký bằng @property nên trình duyệt chuyển mượt được, thay cho opacity của lớp ::before. */
+:root.glass select:not(:disabled){background:linear-gradient(90deg,color-mix(in srgb,var(--lc1) calc(var(--pick-a)*100%),transparent),color-mix(in srgb,var(--lc2) calc(var(--pick-a)*100%),transparent) 25%,color-mix(in srgb,var(--lc3) calc(var(--pick-a)*100%),transparent) 50%,color-mix(in srgb,var(--lc4) calc(var(--pick-a)*100%),transparent) 75%,color-mix(in srgb,var(--lc1) calc(var(--pick-a)*100%),transparent)) 0% 50%/200% 100%,var(--pick-base);transition:--pick-a .45s;animation:flow-pick 3.5s linear infinite paused}
+:root.glass select:not(:disabled):hover{--pick-a:1;animation-play-state:running}
+}
+@property --pick-a{syntax:'<number>';inherits:false;initial-value:0}
+/* Dải rộng 2 lần phần tử: dịch 200% là đúng một chu kỳ, nên khung cuối trùng khung đầu. */
+@keyframes flow-loop{to{background-position:0 0,200% 50%}}
+@keyframes flow-pick{to{background-position:200% 50%,0 0}}
 /* Hover cho tab lộ trình và mục sidebar: hiện một tấm nền kính, chữ chuyển màu nhấn,
    mục sidebar trượt nhẹ sang phải. Mục đang chọn giữ nguyên kiểu nổi bật riêng. */
 @media(hover:hover){
 :root.glass .tracks a:not([aria-current]):hover{color:var(--link);background:rgb(255 255 255/.09);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 0 0 1px rgb(255 255 255/.08)}
-:root.glass .rail a:not([aria-current]):hover{color:var(--link);background:rgb(255 255 255/.07);box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 0 1px rgb(255 255 255/.06)}
+:root.glass .rail a:not([aria-current]):hover{color:var(--link);background:var(--rail-band) 100% 50%/300% 100%;box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 0 1px rgb(255 255 255/.06)}
 :root.glass:not(.dark) .tracks a:not([aria-current]):hover{color:#8f2f14;background:rgb(255 255 255/.92);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(70 60 110/.08),0 6px 14px -6px rgb(70 60 110/.28)}
-:root.glass:not(.dark) .rail a:not([aria-current]):hover{color:#8f2f14;background:rgb(255 255 255/.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgb(70 60 110/.07),0 6px 14px -8px rgb(70 60 110/.3)}
+:root.glass:not(.dark) .rail a:not([aria-current]):hover{color:#8f2f14;background:var(--rail-band) 100% 50%/300% 100%;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgb(70 60 110/.07),0 6px 14px -8px rgb(70 60 110/.3)}
 :root.glass .rail a:not([aria-current]):hover :is(span,small){color:inherit}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
