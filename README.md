@@ -1,24 +1,28 @@
 # Lộ trình ôn phỏng vấn Senior
 
-Tài liệu tự ôn gồm hai lộ trình chạy song song:
+Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể chạy `open index.html` trong thư mục dự án. Nội dung, giao diện và ví dụ nằm trong một file, không cần cài thư viện hay chạy server.
 
-1. **System design**: 6 tuần, để chuẩn bị phỏng vấn cấp senior.
-2. **Claude Certified Developer: Foundations**: 4 tuần cùng một bước chuẩn bị.
+1. [PHP & Web](index.html#s1) gồm 138 câu trong 13 chủ đề. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
+2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
+3. [Claude Developer](index.html#claude-dev) giữ lại lộ trình chuẩn bị và 4 tuần học.
+
+Tiến độ lưu trong trình duyệt theo địa chỉ truy cập. Nếu đã học bằng file PHP cũ và chưa thấy dấu tích, mở [file cũ](on-phong-van-senior-php.html), bấm **Xuất tiến độ PHP**, sau đó vào **? → Nhập tiến độ PHP** ở trang chính. Dữ liệu nhập chỉ điền vào câu chưa học.
 
 ## Nội dung
 
 | File | Nội dung |
 |---|---|
-| [`index.html`](index.html) | Checklist tương tác: đánh dấu tiến độ và đọc tóm tắt từng bài học. Mở trực tiếp bằng trình duyệt, tiến độ lưu trong trình duyệt đó. |
+| [`index.html`](index.html) | Bản chính dùng để học và cập nhật nội dung. |
+| [Biên bản rà soát](docs/ra-soat-phong-van.md) | Các điểm đã chỉnh, phạm vi kiểm thử và gợi ý cho vòng đánh giá tiếp theo. |
 | [`docs/claude-dev-tuan-1.md`](docs/claude-dev-tuan-1.md) | Tóm tắt chi tiết tuần 1 lộ trình Claude Developer, kèm code mẫu chatbot có streaming |
 | [`docs/claude-dev-tuan-2.md`](docs/claude-dev-tuan-2.md) | Tóm tắt chi tiết tuần 2: tool use, structured outputs, prompt engineering, kèm code mẫu app có 2 tool |
 | [`docs/claude-dev-tuan-3.md`](docs/claude-dev-tuan-3.md) | Tóm tắt chi tiết tuần 3: các mẫu agent, MCP cơ bản và nâng cao, subagents, skills, kèm code MCP server và agent |
 | [`bai-hoc/`](bai-hoc/PLAN.md) | Kế hoạch soạn 149 bài học tiếng Việt theo từng bài gốc trên Claude Academy, chia theo 4 tuần (đang thực hiện) |
 | [`docs/claude-dev-tuan-4.md`](docs/claude-dev-tuan-4.md) | Tóm tắt chi tiết tuần 4: Claude Code, bảo mật, evals, chiến lược thi, kèm code eval chọn model |
 
-Bản checklist trên Claude (lưu tiến độ theo tài khoản): https://claude.ai/artifact/K2QyQRQqtzm57zTreb6be8
+Bản checklist cũ trên Claude (lưu tiến độ theo tài khoản): https://claude.ai/artifact/K2QyQRQqtzm57zTreb6be8
 
-## Lộ trình 1: System design (6 tuần)
+## System Design trong 6 tuần
 
 Giả định học 1–1,5 giờ vào ngày thường và 3–4 giờ vào cuối tuần. Với mỗi đề, tự vẽ và trình bày trong 45 phút trước, sau đó mới đọc lời giải.
 
@@ -29,7 +33,7 @@ Giả định học 1–1,5 giờ vào ngày thường và 3–4 giờ vào cu�
 | 3 | Xử lý bất đồng bộ và phân tán | Message queue và Kafka, idempotency, rate limiting, distributed lock, saga và 2PC. Đọc DDIA chương 7, 9, 11 | Rate Limiter, Notification System |
 | 4 | Các đề kinh điển | Fan-out, WebSocket, geo index, chia nhỏ file, streaming video | News Feed, WhatsApp, Uber, Dropbox, YouTube |
 | 5 | Các phần đi sâu cho cấp senior | SLO, retry, circuit breaker, backpressure, observability, multi-region, bảo mật, chi phí | Ad Click Aggregator, Job Scheduler, Payment System |
-| 6 | Phỏng vấn thử | 4–5 buổi có bấm giờ, ôn điểm yếu, chuẩn bị 2–3 câu chuyện về hệ thống từng thiết kế | Đề ngẫu nhiên |
+| 6 | Phỏng vấn thử | 4 buổi có bấm giờ, ôn điểm yếu, chuẩn bị 2–3 câu chuyện về hệ thống từng thiết kế | Đề ngẫu nhiên |
 
 **Những điều giúp bạn đạt cấp senior:**
 - Tự dẫn dắt buổi phỏng vấn.
@@ -46,9 +50,9 @@ Giả định học 1–1,5 giờ vào ngày thường và 3–4 giờ vào cu�
 - Sách *Designing Data-Intensive Applications*
 - Engineering blog của Uber, Netflix, Discord, Stripe
 
-## Lộ trình 2: Claude Certified Developer: Foundations (4 tuần)
+## Claude Developer trong 4 tuần
 
-> **Làm việc này trước:** hiện chỉ thành viên Claude Partner Network mới đăng ký thi được. Hãy hỏi công ty bạn trước khi bắt đầu.
+**Trước khi đăng ký**, kiểm tra điều kiện dự thi và đề cương với đơn vị tổ chức.
 
 **Tỷ trọng điểm** (theo trang cộng đồng không chính thức, chưa xác nhận với Anthropic):
 
@@ -80,4 +84,4 @@ Theo cùng nguồn này, bài thi có 53 câu trong 120 phút, cần đạt 720/
 
 ---
 
-*Tổng hợp ngày 27/11/2026. Các bản tóm tắt khoá học dựa trên dàn bài công khai trên Claude Academy và tài liệu API, không phải bản chép lại video bài giảng.*
+*Phần ghi chú Claude Academy được tổng hợp ngày 27/11/2026. Các bản tóm tắt khoá học dựa trên dàn bài công khai trên Claude Academy và tài liệu API, không phải bản chép lại video bài giảng.*
