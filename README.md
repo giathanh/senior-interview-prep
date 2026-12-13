@@ -1,6 +1,6 @@
 # Lộ trình ôn phỏng vấn Senior
 
-Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể chạy `open index.html` trong thư mục dự án. Nội dung, giao diện và ví dụ nằm trong một file, không cần cài thư viện hay chạy server.
+Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể chạy `open index.html` trong thư mục dự án. Không cần cài thư viện hay chạy server, nhưng cần giữ `index.html` cùng thư mục [`assets/`](assets/) vì giao diện và mã chạy nằm ở đó.
 
 1. [PHP & Web](index.html#s1) gồm 138 câu trong 13 chủ đề. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
 2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
@@ -12,7 +12,10 @@ Tiến độ lưu trong trình duyệt theo địa chỉ truy cập. Nếu đã 
 
 | File | Nội dung |
 |---|---|
-| [`index.html`](index.html) | Bản chính dùng để học và cập nhật nội dung. |
+| [`index.html`](index.html) | Bản chính dùng để học và cập nhật nội dung (câu hỏi, lời giải, ví dụ). |
+| [`assets/app.css`](assets/app.css) | Toàn bộ giao diện: theme sáng/tối, hiệu ứng kính và dải màu khi hover. |
+| [`assets/app.js`](assets/app.js) | Mã chạy trang: lọc, tìm kiếm, luyện từng câu, lưu và chuyển tiến độ. |
+| [`assets/prism.js`](assets/prism.js), [`assets/highlight.js`](assets/highlight.js) | PrismJS 1.30.0 (MIT, đóng gói sẵn để dùng offline) và đoạn tô màu mã, đánh số dòng trong ví dụ. |
 | [Biên bản rà soát](docs/ra-soat-phong-van.md) | Các điểm đã chỉnh, phạm vi kiểm thử và gợi ý cho vòng đánh giá tiếp theo. |
 | [`docs/claude-dev-tuan-1.md`](docs/claude-dev-tuan-1.md) | Tóm tắt chi tiết tuần 1 lộ trình Claude Developer, kèm code mẫu chatbot có streaming |
 | [`docs/claude-dev-tuan-2.md`](docs/claude-dev-tuan-2.md) | Tóm tắt chi tiết tuần 2: tool use, structured outputs, prompt engineering, kèm code mẫu app có 2 tool |
