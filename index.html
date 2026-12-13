@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="glass">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,8 +8,8 @@
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--bg:#faf9f5;--paper:#fffefa;--ink:#262823;--sub:#666860;--line:#dddcd2;--faint:#f1f0e9;--accent:#ce502b;--link:#a73b1e;--wash:#f9e8df;--good:#236b53;--mint:#e4f1e9;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace}
-:root.dark{color-scheme:dark;--bg:#1b1c1b;--paper:#232522;--ink:#f1eee6;--sub:#b5b6aa;--line:#41433c;--faint:#2a2c28;--link:#ffa281;--accent:#f38e62;--wash:#422d25;--good:#9ad5b4;--mint:#213e32}
+:root{--bg:#faf9f5;--paper:#fffefa;--ink:#262823;--sub:#666860;--line:#dddcd2;--faint:#f1f0e9;--accent:#ce502b;--link:#a73b1e;--wash:#f9e8df;--good:#236b53;--mint:#e4f1e9;--amber:#8a5300;--amber-wash:#fdeccb;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace}
+:root.dark{color-scheme:dark;--bg:#1b1c1b;--paper:#232522;--ink:#f1eee6;--sub:#b5b6aa;--line:#41433c;--faint:#2a2c28;--link:#ffa281;--accent:#f38e62;--wash:#422d25;--good:#9ad5b4;--mint:#213e32;--amber:#f5c46b;--amber-wash:#3d3018}
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,-apple-system,sans-serif}
 a{color:var(--link);text-underline-offset:4px}
 h1,h2,h3,p{margin:0}p+p,li+li{margin-top:10px}
@@ -77,7 +77,7 @@ article summary small{flex:none;min-width:37px;font-size:13px;letter-spacing:.3p
 article summary:after,.lesson summary:after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg) translateY(-3px);margin-left:auto;align-self:center;margin-right:5px}
 article details[open] summary:after,.lesson details[open] summary:after{transform:rotate(225deg)}
 article details[open] summary,.lesson details[open] summary{font-weight:670;color:var(--link)}
-article[data-state=review] small{color:var(--link)}
+article[data-state=review] small{color:var(--amber)}
 article[data-state=done] small{color:var(--good)}
 article .solution,.actions{margin:0 14px 22px 56px}
 .solution,.lesson details,.lesson>div,.lesson-copy{min-width:0}
@@ -91,7 +91,7 @@ pre{margin:0;padding:17px;overflow:auto;font:14px/1.65 var(--mono)}
 code{font:inherit}code:not(pre code){font: .92em var(--mono);padding:2px 4px;background:var(--faint)}
 .check,.tips,.lesson-copy p:nth-child(2){border-left:3px solid var(--accent);padding:10px 15px;background:var(--faint)}
 .check b{display:block;color:var(--link);font-size:14px}
-.actions button:first-child[aria-pressed=true],#again{background:var(--wash);color:var(--link)}
+.actions button:first-child[aria-pressed=true],#again{background:var(--amber-wash);color:var(--amber)}
 .actions button:last-child[aria-pressed=true],#pass{color:var(--good);background:var(--mint)}
 .actions [aria-pressed=true]{border-color:currentColor}
 #nextTopic,.note-actions,#weekSteps{margin:22px 0}
@@ -207,7 +207,200 @@ pre{font-size:9pt}
   .token.string,.token.char,.token.attr-value,.token.url,.token.scalar { color:#e6db74 }
   .token.punctuation { color:#f8f8f2 }
 }
+
+/* Liquid Glass: chỉ lớp điều hướng nổi (thanh trên, sidebar, nút, hộp thoại) dùng kính.
+   Câu hỏi, lời giải và khối mã giữ nền đặc để chữ luôn dễ đọc. Tắt bằng nút giọt nước. */
+:root{
+  --glass-tint:color-mix(in oklab,var(--paper) 60%,transparent);
+  --glass-thick:color-mix(in oklab,var(--paper) 82%,transparent);
+  --glass-line:rgb(38 40 35/.09);
+  --glass-rim:rgb(255 255 255/.85);
+  --glass-rim-low:rgb(255 255 255/.35);
+  --glass-lift:0 1px 2px rgb(38 40 35/.05),0 8px 24px -10px rgb(38 40 35/.22);
+  --glass-float:0 1px 2px rgb(38 40 35/.06),0 18px 40px -16px rgb(38 40 35/.28);
+  --glass-blur:blur(22px) saturate(185%);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+:root.dark{
+  --glass-tint:color-mix(in oklab,var(--paper) 55%,transparent);
+  --glass-thick:color-mix(in oklab,var(--paper) 84%,transparent);
+  --glass-line:rgb(255 255 255/.09);
+  --glass-rim:rgb(255 255 255/.18);
+  --glass-rim-low:rgb(255 255 255/.05);
+  --glass-lift:0 1px 2px rgb(0 0 0/.3),0 10px 26px -10px rgb(0 0 0/.6);
+  --glass-float:0 1px 2px rgb(0 0 0/.35),0 22px 48px -18px rgb(0 0 0/.75);
+}
+/* Chế độ sáng: pastel, thoáng, bóng đổ mềm có ánh tím. Chữ phụ đậm hơn để giữ tương phản trên nền màu. */
+:root.glass:not(.dark){
+  --sub:#5a5c54;
+  --line:rgb(60 56 80/.11);
+  --faint:rgb(255 255 255/.55);
+  --glass-line:rgb(255 255 255/.7);
+  --glass-sheen:linear-gradient(rgb(255 255 255/.74),rgb(255 255 255/.42));
+  --glass-lift:0 1px 2px rgb(70 60 110/.05),0 10px 26px -12px rgb(70 60 110/.2);
+  --glass-float:0 1px 3px rgb(70 60 110/.05),0 24px 48px -20px rgb(70 60 110/.24);
+}
+@media screen{
+/* Nền có vài vệt màu dịu để lớp kính có thứ để làm mờ và khúc xạ. */
+:root.glass body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 34% at 10% 6%,color-mix(in oklab,var(--accent) 13%,transparent),transparent 72%),
+  radial-gradient(34% 40% at 94% 18%,color-mix(in oklab,var(--good) 13%,transparent),transparent 72%),
+  radial-gradient(46% 38% at 72% 96%,color-mix(in oklab,#5b8def 11%,transparent),transparent 72%),
+  radial-gradient(30% 32% at 4% 88%,color-mix(in oklab,var(--accent) 9%,transparent),transparent 72%)}
+
+/* Vật liệu kính dùng chung cho nút, ô chọn và ô tìm kiếm. */
+:root.glass :where(button,select,.find){border-radius:999px;border-color:var(--glass-line);background:var(--glass-tint);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-rim),inset 0 -1px 0 var(--glass-rim-low),var(--glass-lift)}
+:root.glass :where(main .line button,.back){background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.glass .primary{background:color-mix(in oklab,var(--ink) 90%,transparent);color:var(--paper);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(0 0 0/.25),0 8px 22px -10px color-mix(in oklab,var(--ink) 70%,transparent)}
+:root.glass .actions button:first-child[aria-pressed=true],:root.glass #again{background:color-mix(in oklab,var(--amber-wash) 82%,transparent)}
+:root.glass .actions button:last-child[aria-pressed=true],:root.glass #pass{background:color-mix(in oklab,var(--mint) 82%,transparent)}
+:root.glass .example{border-radius:14px;box-shadow:0 10px 28px -16px rgb(0 0 0/.45)}
+:root.glass .example .copy{border-radius:999px;background:rgb(255 255 255/.07);border-color:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.16);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Thanh trên cùng thành một viên kính nổi, nội dung cuộn bên dưới vẫn nhìn xuyên qua. */
+:root.glass .top{background:none;border:0;padding-top:10px}
+:root.glass .top>.frame{min-height:62px;padding:0 10px 0 22px;border:1px solid var(--glass-line);border-radius:24px;background:var(--glass-tint);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-rim),inset 0 -1px 0 var(--glass-rim-low),var(--glass-float)}
+:root.glass .tracks{align-self:center;gap:2px;padding:4px;border-radius:999px;background:color-mix(in oklab,var(--ink) 6%,transparent);box-shadow:inset 0 1px 2px rgb(0 0 0/.07)}
+:root.glass .tracks a{min-height:40px;padding:0 16px;border-radius:999px;justify-items:center}
+:root.glass .tracks a[aria-current]{color:var(--link);background:var(--glass-thick);box-shadow:inset 0 1px 0 var(--glass-rim),0 1px 2px rgb(0 0 0/.08),0 6px 14px -6px rgb(0 0 0/.25)}
+:root.glass .tracks a[aria-current]:after{display:none}
+:root.glass .utilities{gap:6px}
+:root.glass .utilities button{height:44px;border:1px solid var(--glass-line)}
+
+/* Sidebar là một tấm kính; mục đang chọn là thấu kính sáng hơn. */
+:root.glass .rail a{border-radius:14px}
+:root.glass .rail a[aria-current]{background:color-mix(in oklab,var(--wash) 78%,transparent);box-shadow:inset 0 1px 0 var(--glass-rim),0 6px 16px -10px rgb(0 0 0/.3)}
+:root.glass progress{height:8px;border-radius:999px;background:color-mix(in oklab,var(--ink) 9%,transparent);box-shadow:inset 0 1px 2px rgb(0 0 0/.12)}
+:root.glass progress::-webkit-progress-bar{background:color-mix(in oklab,var(--ink) 9%,transparent)}
+:root.glass progress::-webkit-progress-value{border-radius:999px;background:linear-gradient(color-mix(in oklab,var(--accent) 65%,white),var(--accent))}
+:root.glass progress::-moz-progress-bar{border-radius:999px;background:linear-gradient(color-mix(in oklab,var(--accent) 65%,white),var(--accent))}
+
+/* Hộp thoại là tấm kính dày, phần đầu và thanh chấm điểm làm mờ chữ cuộn bên dưới. */
+:root.glass dialog{border:1px solid var(--glass-line);border-radius:28px;background:color-mix(in oklab,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);box-shadow:inset 0 1px 0 var(--glass-rim),0 40px 90px -30px rgb(0 0 0/.5)}
+:root.glass dialog::backdrop{background:rgb(24 26 23/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root.glass dialog .line,:root.glass #rate{--edge:26px;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);border:0;background:color-mix(in oklab,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+/* Mép cuộn mờ dần thay cho đường kẻ cứng. */
+:root.glass dialog .line{padding-block:12px 20px;margin-bottom:6px;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+:root.glass #rate{padding-block:22px 14px;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
+
+@media(hover:hover){
+:root.glass button:not(:disabled,.primary,.copy):hover{background:var(--glass-thick)}
+:root.glass .rail a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}
+:root.glass .tracks a:not([aria-current]):hover{background:color-mix(in oklab,var(--paper) 45%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+:root.glass :is(button,.tracks a,.rail a){transition:background-color .2s,color .2s,box-shadow .2s,transform .45s var(--spring)}
+:root.glass button:not(:disabled):hover{transform:none}
+:root.glass button:not(:disabled):active{transform:scale(.95);transition-duration:.1s}
+}
+@media(min-width:971px){
+:root.glass .rail{top:84px;margin-top:10px;height:calc(100dvh - 96px);padding:26px 16px;border:1px solid var(--glass-line);border-radius:26px;background:var(--glass-tint);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-rim),inset 0 -1px 0 var(--glass-rim-low),var(--glass-float)}
+:root.glass .railTitle{margin-top:26px}
+}
+@media(max-width:970px){
+:root.glass .rail{margin-top:14px;padding:12px 14px;border:1px solid var(--glass-line);border-radius:22px;background:var(--glass-tint);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-rim),var(--glass-lift)}
+}
+@media(max-width:740px){
+:root.glass .top>.frame{padding:6px 8px 0 16px;border-radius:22px}
+:root.glass .tracks{margin:4px 0 8px;gap:2px}
+:root.glass .tracks a{flex:1 1 auto;min-height:40px;padding:0 8px;white-space:nowrap;font-size:clamp(12px,3.3vw,14px)}
+:root.glass :is(dialog .line,#rate){--edge:15px}
+}
+/* Pastel cho chế độ sáng: đào, oải hương, xanh trời, bạc hà. Đặt sau các quy tắc kính để ghi đè nền. */
+:root.glass:not(.dark) body::before{background:
+  radial-gradient(42% 38% at 8% 4%,rgb(255 214 196/.75),transparent 70%),
+  radial-gradient(40% 44% at 96% 14%,rgb(222 214 255/.75),transparent 70%),
+  radial-gradient(48% 40% at 74% 98%,rgb(206 232 255/.7),transparent 70%),
+  radial-gradient(34% 36% at 2% 92%,rgb(208 242 226/.7),transparent 70%),
+  radial-gradient(30% 30% at 50% 45%,rgb(255 236 245/.45),transparent 70%)}
+:root.glass:not(.dark) :where(button:not(main .line button,.back,.copy),select,.find),:root.glass:not(.dark) :is(.top>.frame,.rail){background:var(--glass-sheen)}
+:root.glass:not(.dark) .tracks{background:rgb(255 255 255/.38);box-shadow:inset 0 1px 2px rgb(70 60 110/.08)}
+:root.glass:not(.dark) .tracks a[aria-current]{background:#fff;box-shadow:0 1px 2px rgb(70 60 110/.08),0 6px 16px -6px rgb(70 60 110/.22)}
+:root.glass:not(.dark) .rail a[aria-current]{background:linear-gradient(135deg,rgb(255 224 210/.9),rgb(252 222 236/.85));box-shadow:inset 0 1px 0 #fff,0 6px 16px -10px rgb(190 110 140/.45)}
+:root.glass:not(.dark) progress{background:rgb(70 60 110/.09)}
+:root.glass:not(.dark) progress::-webkit-progress-bar{background:rgb(70 60 110/.09)}
+:root.glass:not(.dark) progress::-webkit-progress-value{background:linear-gradient(90deg,#f4a07f,#e88bb0)}
+:root.glass:not(.dark) progress::-moz-progress-bar{background:linear-gradient(90deg,#f4a07f,#e88bb0)}
+:root.glass:not(.dark) .primary{color:var(--ink);background:linear-gradient(135deg,#ffd9c8,#f9cfe3 52%,#d9d3ff);border-color:rgb(255 255 255/.7);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(120 90 160/.12),0 12px 28px -14px rgb(190 110 160/.6)}
+:root.glass:not(.dark) .primary:not(:disabled):hover{opacity:1;filter:saturate(1.2) brightness(1.02)}
+:root.glass:not(.dark) .check,:root.glass:not(.dark) .tips{border-left-color:#eba083;border-radius:0 12px 12px 0}
+:root.glass:not(.dark) dialog{box-shadow:inset 0 1px 0 #fff,0 40px 90px -36px rgb(70 60 110/.4)}
+:root.glass:not(.dark) dialog::backdrop{background:rgb(236 230 248/.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Cần ôn lại (hổ phách) và Đã nắm (bạc hà → xanh trời). Trong danh sách, nút chưa chọn chỉ ánh màu nhẹ. */
+:root.glass:not(.dark){
+  --review-ink:var(--amber);--review-glow:rgb(230 165 60/.5);
+  --review-fill:linear-gradient(135deg,#fff0cc,#ffdfa6);
+  --review-soft:linear-gradient(135deg,rgb(255 240 204/.45),rgb(255 223 166/.35));
+  --done-ink:#236b53;--done-glow:rgb(90 170 150/.45);
+  --done-fill:linear-gradient(135deg,#d2f2e2,#d3e8fb);
+  --done-soft:linear-gradient(135deg,rgb(210 242 226/.38),rgb(211 232 251/.3));
+}
+:root.glass:not(.dark) .actions button[value=review]{color:var(--review-ink);background:var(--review-soft)}
+:root.glass:not(.dark) .actions button[value=done]{color:var(--done-ink);background:var(--done-soft)}
+:root.glass:not(.dark) .actions button[value=review][aria-pressed=true],:root.glass:not(.dark) #again{color:var(--review-ink);background:var(--review-fill);border-color:rgb(255 255 255/.8);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(138 83 0/.1),0 0 0 1.5px rgb(138 83 0/.24),0 10px 24px -12px var(--review-glow)}
+:root.glass:not(.dark) .actions button[value=done][aria-pressed=true],:root.glass:not(.dark) #pass{color:var(--done-ink);background:var(--done-fill);border-color:rgb(255 255 255/.8);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(35 107 83/.1),0 0 0 1.5px rgb(35 107 83/.22),0 10px 24px -12px var(--done-glow)}
+@media(hover:hover){
+:root.glass:not(.dark) .actions button[value=review]:not([aria-pressed=true]):hover{background:var(--review-fill)}
+:root.glass:not(.dark) .actions button[value=done]:not([aria-pressed=true]):hover{background:var(--done-fill)}
+:root.glass:not(.dark) :is(#again,#pass,.actions button[aria-pressed=true]):hover{filter:saturate(1.25) brightness(1.02)}
+}
+/* Chế độ tối: cùng logic màu với chế độ sáng. Chưa chọn = ánh màu nhẹ, đã chọn = nền màu, vòng viền và quầng sáng. */
+:root.glass.dark{
+  --review-soft:rgb(245 196 107/.09);--review-fill:linear-gradient(135deg,rgb(245 180 80/.3),rgb(230 150 60/.2));
+  --review-edge:rgb(245 196 107/.24);--review-ring:rgb(245 196 107/.5);--review-glow:rgb(245 170 70/.45);
+  --done-soft:rgb(154 213 180/.08);--done-fill:linear-gradient(135deg,rgb(120 210 170/.28),rgb(110 180 220/.18));
+  --done-edge:rgb(154 213 180/.22);--done-ring:rgb(154 213 180/.48);--done-glow:rgb(110 200 160/.4);
+}
+:root.glass.dark .actions button[value=review]{color:var(--amber);background:var(--review-soft);border-color:var(--review-edge)}
+:root.glass.dark .actions button[value=done]{color:var(--good);background:var(--done-soft);border-color:var(--done-edge)}
+:root.glass.dark .actions button[value=review][aria-pressed=true],:root.glass.dark #again{color:var(--amber);background:var(--review-fill);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 0 0 1.5px var(--review-ring),0 10px 24px -12px var(--review-glow)}
+:root.glass.dark .actions button[value=done][aria-pressed=true],:root.glass.dark #pass{color:var(--good);background:var(--done-fill);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 0 0 1.5px var(--done-ring),0 10px 24px -12px var(--done-glow)}
+@media(hover:hover){
+:root.glass.dark .actions button[value=review]:not([aria-pressed=true]):hover{background:var(--review-fill)}
+:root.glass.dark .actions button[value=done]:not([aria-pressed=true]):hover{background:var(--done-fill)}
+:root.glass.dark :is(#again,#pass,.actions button[aria-pressed=true]):hover{filter:brightness(1.15)}
+}
+/* Hover cho tab lộ trình và mục sidebar: hiện một tấm nền kính, chữ chuyển màu nhấn,
+   mục sidebar trượt nhẹ sang phải. Mục đang chọn giữ nguyên kiểu nổi bật riêng. */
+@media(hover:hover){
+:root.glass .tracks a:not([aria-current]):hover{color:var(--link);background:rgb(255 255 255/.09);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 0 0 1px rgb(255 255 255/.08)}
+:root.glass .rail a:not([aria-current]):hover{color:var(--link);background:rgb(255 255 255/.07);box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 0 1px rgb(255 255 255/.06)}
+:root.glass:not(.dark) .tracks a:not([aria-current]):hover{color:#8f2f14;background:rgb(255 255 255/.92);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(70 60 110/.08),0 6px 14px -6px rgb(70 60 110/.28)}
+:root.glass:not(.dark) .rail a:not([aria-current]):hover{color:#8f2f14;background:rgb(255 255 255/.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgb(70 60 110/.07),0 6px 14px -8px rgb(70 60 110/.3)}
+:root.glass .rail a:not([aria-current]):hover :is(span,small){color:inherit}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+:root.glass .rail a:not([aria-current]):hover{transform:translateX(3px)}
+}
+@media(prefers-reduced-motion:no-preference){
+:root.glass :is(.tracks a,.rail a):active{transform:scale(.97);transition-duration:.1s}
+}
+/* Nút đóng hộp thoại (Kết thúc ×, Đóng ×): CSS gốc bỏ viền các nút trong .line, nên cần viên kính riêng nổi trên thanh tiêu đề. */
+:root.glass dialog .line button{min-height:40px;padding:8px 16px;border:1px solid rgb(255 255 255/.14);background:rgb(255 255 255/.08);box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 6px 16px -8px rgb(0 0 0/.6)}
+:root.glass:not(.dark) dialog .line button{border-color:rgb(255 255 255/.85);background:linear-gradient(135deg,rgb(236 231 253/.95),rgb(250 238 246/.9));box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(90 70 140/.08),0 0 0 1px rgb(90 70 140/.08),0 8px 20px -10px rgb(90 70 140/.45)}
+@media(hover:hover){
+:root.glass dialog .line button:hover{background:rgb(255 255 255/.14)}
+:root.glass:not(.dark) dialog .line button:hover{background:linear-gradient(135deg,#e6dffd,#f8e3f0);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgb(90 70 140/.12),0 10px 24px -10px rgb(90 70 140/.55)}
+}
+/* Vị trí hiện tại: tab lộ trình đang mở và chủ đề/tuần đang xem dùng chung một kiểu nổi bật
+   (nền màu ấm, chữ đậm, vòng viền và quầng sáng), khác hẳn các mục chưa chọn trong suốt. */
+:root.glass .tracks a[aria-current]{color:#ffb899;font-weight:700;background:linear-gradient(135deg,color-mix(in oklab,var(--accent) 26%,var(--paper)),color-mix(in oklab,var(--accent) 16%,var(--paper)));box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 0 0 1.5px color-mix(in oklab,var(--accent) 55%,transparent),0 8px 22px -8px color-mix(in oklab,var(--accent) 65%,transparent)}
+:root.glass .rail a[aria-current]{font-weight:700;box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 0 0 1.5px color-mix(in oklab,var(--accent) 50%,transparent),0 8px 20px -10px color-mix(in oklab,var(--accent) 60%,transparent)}
+:root.glass:not(.dark) .tracks a[aria-current],:root.glass:not(.dark) .rail a[aria-current]{color:#8f2f14;background:linear-gradient(135deg,#ffd6c2,#fbc9dc);box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px rgb(206 80 43/.35),0 8px 20px -8px rgb(220 110 110/.6)}
+/* Người dùng cần ít trong suốt hoặc tương phản cao: giữ hình dạng, bỏ độ trong. */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+:root.glass{--glass-tint:var(--paper);--glass-thick:var(--paper)}
+:root.glass body::before{display:none}
+:root.glass :is(dialog,dialog .line,#rate){background:var(--paper)}
+:root.glass:not(.dark) :is(button:not(.primary),select,.find,.top>.frame,.rail){background:var(--paper)}
+:root.glass:not(.dark){--faint:#f1f0e9}
+}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+:root.glass{--glass-tint:color-mix(in oklab,var(--paper) 94%,transparent);--glass-thick:var(--paper)}
+}
 </style>
+<script>try{if(JSON.parse(localStorage.getItem('senior-glass'))===false)document.documentElement.classList.remove('glass')}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#content">Đến nội dung</a>
@@ -216,6 +409,7 @@ pre{font-size:9pt}
 <nav class="tracks" aria-label="Lộ trình"><a id="phpTab" href="#s1">PHP &amp; Web</a><a id="sdTab" href="#system-design">System Design</a><a id="cdTab" href="#claude-dev">Claude Developer</a></nav>
 <div class="utilities">
 <button id="guide" aria-label="Hướng dẫn và tiến độ" title="Hướng dẫn và tiến độ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 2.5M12 16.5v.2"/></svg></button>
+<button id="glass" aria-label="Hiệu ứng kính" aria-pressed="true" title="Tắt hiệu ứng kính"><svg viewBox="0 0 24 24"><path d="M12 3.5s-6 6.4-6 10.8a6 6 0 0 0 12 0c0-4.4-6-10.8-6-10.8Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.9 2.9"/></svg></button>
 <button id="theme" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối"><svg viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg></button>
 </div>
 </div></header>
@@ -3523,6 +3717,19 @@ $('#theme').onclick=()=>{
   night=!night
   theme(night)
   try{localStorage.setItem('senior-night',JSON.stringify(night))}catch{}
+}
+function glass(on){
+  document.documentElement.classList.toggle('glass',on)
+  $('#glass').setAttribute('aria-pressed',String(on))
+  $('#glass').title=on?'Tắt hiệu ứng kính':'Bật hiệu ứng kính'
+}
+let clear=true
+try{clear=JSON.parse(localStorage.getItem('senior-glass'))??clear}catch{}
+glass(clear)
+$('#glass').onclick=()=>{
+  clear=!clear
+  glass(clear)
+  try{localStorage.setItem('senior-glass',JSON.stringify(clear))}catch{}
 }
 $('#guide').onclick=()=>$('#help').showModal()
 $('#hideHelp').onclick=()=>$('#help').close()
