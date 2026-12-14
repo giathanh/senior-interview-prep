@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sổ tay Senior · PHP &amp; Web, System Design, Claude Developer, CI/CD và Mobile</title>
-<meta name="description" content="Ôn phỏng vấn PHP, Laravel, CakePHP, Vue.js, thiết kế hệ thống, Claude Developer, CI/CD và Flutter cho mobile qua câu hỏi, ví dụ mã, bài tập và lộ trình tự học.">
+<meta name="description" content="Ôn phỏng vấn PHP, Laravel, CakePHP, Vue.js, Node.js, TypeScript, thiết kế hệ thống, Claude Developer, CI/CD và Flutter cho mobile qua câu hỏi, ví dụ mã, bài tập và lộ trình tự học.">
 <link rel="stylesheet" href="assets/app.css?v=c6d052a9d442">
 <script>try{if(JSON.parse(localStorage.getItem('senior-glass'))===false)document.documentElement.classList.remove('glass')}catch{}</script>
 </head>
@@ -22,10 +22,10 @@
 <div class="frame workspace">
 <aside class="rail">
 <div class="progress"><div><strong id="count"></strong><span id="percent"></span></div>
-<progress aria-label="Tiến độ lộ trình" max="138" value="0"></progress>
+<progress aria-label="Tiến độ lộ trình" max="150" value="0"></progress>
 <div id="storage" hidden>Chỉ lưu tạm trong phiên này.</div></div>
 <div class="railTitle" id="menuTitle">Chủ đề</div>
-<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>138</small></a>
+<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>150</small></a>
 <a href="#s1"><span>01</span>PHP hiện đại<small></small></a>
 <a href="#s2"><span>02</span>OOP và kiến trúc mã<small></small></a>
 <a href="#s3"><span>03</span>Laravel<small></small></a>
@@ -39,10 +39,11 @@
 <a href="#s11"><span>11</span>AWS và hạ tầng<small></small></a>
 <a href="#s12"><span>12</span>Live coding và bài tập<small></small></a>
 <a href="#s13"><span>13</span>Kinh nghiệm và dẫn dắt<small></small></a>
+<a href="#s14"><span>14</span>Node.js và TypeScript<small></small></a>
 </nav>
 
 <nav id="weeksNav" aria-label="Tuần học" hidden></nav>
-<select id="topics" aria-label="Chọn chủ đề"><option value="all">Tất cả chủ đề</option><option value="s1">01 · PHP hiện đại</option><option value="s2">02 · OOP và kiến trúc mã</option><option value="s3">03 · Laravel</option><option value="s4">04 · CakePHP</option><option value="s5">05 · SQL và tính nhất quán</option><option value="s6">06 · HTTP, API và bảo mật</option><option value="s7">07 · JavaScript và Vue.js</option><option value="s8">08 · Kiểm thử và chất lượng mã</option><option value="s9">09 · System Design, Redis và queue</option><option value="s10">10 · CI/CD, Docker và DevOps</option><option value="s11">11 · AWS và hạ tầng</option><option value="s12">12 · Live coding và bài tập</option><option value="s13">13 · Kinh nghiệm và dẫn dắt</option></select>
+<select id="topics" aria-label="Chọn chủ đề"><option value="all">Tất cả chủ đề</option><option value="s1">01 · PHP hiện đại</option><option value="s2">02 · OOP và kiến trúc mã</option><option value="s3">03 · Laravel</option><option value="s4">04 · CakePHP</option><option value="s5">05 · SQL và tính nhất quán</option><option value="s6">06 · HTTP, API và bảo mật</option><option value="s7">07 · JavaScript và Vue.js</option><option value="s8">08 · Kiểm thử và chất lượng mã</option><option value="s9">09 · System Design, Redis và queue</option><option value="s10">10 · CI/CD, Docker và DevOps</option><option value="s11">11 · AWS và hạ tầng</option><option value="s12">12 · Live coding và bài tập</option><option value="s13">13 · Kinh nghiệm và dẫn dắt</option><option value="s14">14 · Node.js và TypeScript</option></select>
 <select id="weekPick" aria-label="Chọn tuần học" hidden></select>
 </aside>
 <main id="content" tabindex="-1">
@@ -2105,13 +2106,221 @@ GROUP BY service;</code></pre></div>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hỏi về trực vận hành và tiêu chí thành công giúp đánh giá mức phù hợp của vị trí. <span>Tham khảo · <a href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">Tech Interview Handbook ↗</a></span></p>
 </div></details></article>
 </section>
+<section data-topic="s14"><header><div><h2>Node.js và TypeScript</h2>Node.js 22 · TypeScript · <a href="https://nodejs.org/api/">Node.js ↗</a> · <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook ↗</a></div><strong></strong></header>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 139" id="q139"><details><summary><span class="tier">P2</span><small>139</small>API Node.js chậm dù truy vấn nhanh. Làm sao biết event loop bị chặn?</summary><div class="solution">
+<p class="short">Đo độ trễ event loop cùng p99 của API trên từng tiến trình. Nếu cả hai tăng cùng lúc, lấy CPU profile trong khoảng đó để tìm đoạn mã chạy đồng bộ quá lâu.</p>
+<p>Ví dụ, JSON.stringify một báo cáo lớn có thể giữ luồng chính khiến cả endpoint kiểm tra sức khỏe phải chờ. Tôi chạy lại cùng tải với báo cáo nhỏ hơn, theo dõi cả thời gian GC và thời gian chờ kết nối DB để kiểm chứng giả thuyết.</p>
+<div class="example"><div class="lang"><b>JavaScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 139">Sao chép</button></div>
+<pre tabindex="0"><code>import { monitorEventLoopDelay } from 'node:perf_hooks'
+
+const lag = monitorEventLoopDelay({ resolution: 10 })
+lag.enable()
+setInterval(() =&gt; {
+  console.log({ p99Ms: lag.percentile(99) / 1e6 })
+  lag.reset()
+}, 10_000).unref()</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Histogram trả về nano giây. So sánh với mức nền khi ít tải ở cùng độ phân giải lấy mẫu.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Đọc số liệu event loop là kỹ năng chẩn đoán riêng khi vận hành Node.js. <span>Tham khảo · <a href="https://nodejs.org/api/perf_hooks.html" target="_blank" rel="noopener noreferrer">Performance hooks ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 140" id="q140"><details><summary><span class="tier">P2</span><small>140</small>Khi nào nên đưa tác vụ sang worker_threads?</summary><div class="solution">
+<p class="short">Tôi dùng một nhóm worker cho phép tính JavaScript nặng CPU. Với truy vấn mạng bất đồng bộ, tôi giới hạn số yêu cầu đang chạy theo khả năng của dịch vụ đích.</p>
+<p>Khi tính thống kê trên mảng lớn, chi phí sao chép dữ liệu có thể vượt thời gian tính toán. Tôi chuyển quyền sở hữu ArrayBuffer nếu bên gửi đã dùng xong. Hàng đợi cần giới hạn và có cách báo quá tải khi mọi worker đều bận.</p>
+<div class="example"><div class="lang"><b>JavaScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 140">Sao chép</button></div>
+<pre tabindex="0"><code>import { Worker } from 'node:worker_threads'
+
+// Khởi tạo một lần khi tạo nhóm worker
+const worker = new Worker(new URL('./stats.mjs', import.meta.url))
+const samples = new Float64Array(100_000)
+samples.fill(42)
+worker.postMessage(samples, [samples.buffer])
+console.log(samples.byteLength) // 0</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Worker thoát giữa chừng thì ai kết thúc Promise đang chờ? Đối chiếu mã tác vụ, xử lý error và exit để mỗi tác vụ chỉ hoàn tất một lần.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Quản lý vòng đời worker và chuyển bộ nhớ là yêu cầu của dịch vụ Node.js xử lý CPU nặng. <span>Tham khảo · <a href="https://nodejs.org/api/worker_threads.html" target="_blank" rel="noopener noreferrer">Worker threads ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 141" id="q141"><details><summary><span class="tier">P2</span><small>141</small>Xuất file vài GB làm bộ nhớ tăng liên tục. Backpressure giúp gì?</summary><div class="solution">
+<p class="short">Khi đích ghi chậm, nguồn cần giảm tốc. Tôi nối các stream bằng pipeline để truyền tín hiệu điều tiết và xử lý lỗi trên toàn chuỗi.</p>
+<p>Nếu tự ghi, khi write trả về false, chunk đó đã được nhận. Tôi đợi drain trước khi gửi chunk tiếp theo và xử lý cả lỗi lẫn đóng sớm. Việc đọc toàn bộ dữ liệu vào mảng trước khi tạo stream vẫn tốn bộ nhớ theo kích thước file.</p>
+<div class="example"><div class="lang"><b>JavaScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 141">Sao chép</button></div>
+<pre tabindex="0"><code>import { createReadStream, createWriteStream } from 'node:fs'
+import { createGzip } from 'node:zlib'
+import { pipeline } from 'node:stream/promises'
+
+await pipeline(
+  createReadStream('orders.csv'),
+  createGzip(),
+  createWriteStream('orders.csv.gz', { flags: 'wx' })
+)</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Giả lập ổ đĩa chậm và lỗi hết dung lượng. Với file công khai, ghi vào file tạm riêng và chỉ đổi tên sau khi pipeline thành công.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Cần hiểu Node.js streams khi xây dựng luồng xuất dữ liệu lớn. <span>Tham khảo · <a href="https://nodejs.org/api/stream.html" target="_blank" rel="noopener noreferrer">Streams ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 142" id="q142"><details><summary><span class="tier">P2</span><small>142</small>Promise.race đã trả lỗi timeout. Vì sao kết nối HTTP vẫn bận?</summary><div class="solution">
+<p class="short">Promise.race chỉ quyết định kết quả mà bên gọi nhận được. Muốn dừng I/O, truyền tín hiệu hủy cho chính thao tác đang chạy.</p>
+<p>Tôi kết hợp tín hiệu hủy từ phía gọi với giới hạn thời gian của dịch vụ. Với fetch, giữ tín hiệu đến khi đọc xong body. Nếu bên kia đã nhận lệnh ghi, timeout vẫn có thể xảy ra sau khi họ xử lý thành công.</p>
+<div class="example"><div class="lang"><b>TypeScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 142">Sao chép</button></div>
+<pre tabindex="0"><code>async function loadStock(url: URL, caller: AbortSignal) {
+  const signal = AbortSignal.any([caller, AbortSignal.timeout(800)])
+  const response = await fetch(url, { signal })
+  if (!response.ok) {
+    await response.body?.cancel()
+    throw new Error('HTTP ' + response.status)
+  }
+  return response.json()
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử server trả header ngay rồi trì hoãn body hai giây. Nếu đổi sang POST tạo đơn, hãy giải thích cách tránh tạo trùng khi thử lại.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Cách kết hợp AbortSignal phụ thuộc runtime của dịch vụ Node.js. <span>Tham khảo · <a href="https://nodejs.org/api/globals.html" target="_blank" rel="noopener noreferrer">AbortSignal ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 143" id="q143"><details><summary><span class="tier">P2</span><small>143</small>Làm sao giữ đúng request ID qua nhiều bước await khi có hàng trăm request?</summary><div class="solution">
+<p class="short">Tạo một context riêng bằng AsyncLocalStorage.run cho mỗi request và đọc context tại chỗ ghi log. Biến toàn cục chứa ID hiện tại có thể bị request kế tiếp ghi đè.</p>
+<p>Tôi đặt run ở đầu middleware, trước khi gọi handler. Khi chuyển sang hàng đợi hoặc một tiến trình khác, tôi gửi ID trong metadata của thông điệp và tạo context mới tại consumer.</p>
+<div class="example"><div class="lang"><b>TypeScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 143">Sao chép</button></div>
+<pre tabindex="0"><code>import { AsyncLocalStorage } from 'node:async_hooks'
+import { randomUUID } from 'node:crypto'
+
+const requests = new AsyncLocalStorage&lt;{ id: string }&gt;()
+function handle(next: () =&gt; Promise&lt;void&gt;) {
+  return requests.run({ id: randomUUID() }, next)
+}
+function log(message: string) {
+  console.log({ requestId: requests.getStore()?.id, message })
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Chạy hai handler song song, cho handler thứ hai kết thúc trước. Mỗi handler phải log cùng ID ở đầu và cuối, hai handler phải có ID khác nhau.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> AsyncLocalStorage phục vụ truy vết trong ứng dụng Node.js chạy đồng thời. <span>Tham khảo · <a href="https://nodejs.org/api/async_context.html" target="_blank" rel="noopener noreferrer">Async context ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 144" id="q144"><details><summary><span class="tier">P2</span><small>144</small>Khi nhận SIGTERM, API Node.js đang xử lý đơn hàng nên tắt thế nào?</summary><div class="solution">
+<p class="short">Báo hết sẵn sàng, ngừng nhận kết nối mới, đợi request đang chạy hoàn tất rồi đóng pool DB. Đặt hạn chót ngắn hơn thời gian nền tảng cho phép.</p>
+<p>Ví dụ dưới đây dùng HTTP/1.1 trên Node.js 22. Tôi gọi close trước khi ép đóng kết nối để tránh nhận thêm kết nối trong lúc dọn dẹp. Nếu có WebSocket hoặc consumer, cần theo dõi và đóng riêng các tài nguyên đó.</p>
+<div class="example"><div class="lang"><b>TypeScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 144">Sao chép</button></div>
+<pre tabindex="0"><code>import type { Server } from 'node:http'
+
+function installShutdown(server: Server, closeDb: () =&gt; Promise&lt;void&gt;) {
+  process.once('SIGTERM', () =&gt; {
+    const deadline = setTimeout(() =&gt; server.closeAllConnections(), 20_000)
+    deadline.unref()
+    server.close(() =&gt; {
+      clearTimeout(deadline)
+      closeDb().catch(error =&gt; {
+        console.error(error)
+        process.exitCode = 1
+      })
+    })
+  })
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Gửi SIGTERM giữa lúc ghi đơn. Đóng socket cưỡng bức vẫn có thể để lại tác vụ DB đang chạy. Theo dõi các tác vụ đó và kiểm tra kết quả trước khi thử lại.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Trình tự đóng HTTP server phụ thuộc API quản lý kết nối của Node.js. <span>Tham khảo · <a href="https://nodejs.org/api/http.html" target="_blank" rel="noopener noreferrer">HTTP server ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 145" id="q145"><details><summary><span class="tier">P2</span><small>145</small>Thêm trạng thái hoàn tiền, làm sao để TypeScript chỉ ra nơi xử lý còn thiếu?</summary><div class="solution">
+<p class="short">Mô hình hóa mỗi trạng thái bằng một nhánh của discriminated union. Sau khi xét đủ các nhánh, giá trị còn lại phải có kiểu never.</p>
+<p>Tách dữ liệu theo trạng thái giúp loại bỏ trường hợp giao dịch thành công nhưng thiếu mã biên nhận. Khi thêm refunded, trình biên dịch sẽ báo lỗi ở nơi còn truyền nhánh mới vào hàm nhận never.</p>
+<div class="example"><div class="lang"><b>TypeScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 145">Sao chép</button></div>
+<pre tabindex="0"><code>type Payment =
+  | { status: 'pending' }
+  | { status: 'paid', receipt: string }
+  | { status: 'failed', reason: string }
+
+function unexpected(value: never): never {
+  throw new Error('Trạng thái ngoài dự kiến')
+}
+
+function describe(payment: Payment): string {
+  switch (payment.status) {
+    case 'pending': return 'Đang xử lý'
+    case 'paid': return payment.receipt
+    case 'failed': return payment.reason
+    default: return unexpected(payment)
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thêm nhánh refunded có refundId rồi chạy tsc. Với sự kiện đến từ webhook, kiểm tra dữ liệu trước khi gọi describe.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Kiểm tra đủ nhánh bằng never áp dụng khi mô hình hóa nghiệp vụ trong TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html" target="_blank" rel="noopener noreferrer">Narrowing ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 146" id="q146"><details><summary><span class="tier">P2</span><small>146</small>Viết hàm lấy một trường bất kỳ mà vẫn giữ đúng kiểu trả về thế nào?</summary><div class="solution">
+<p class="short">Dùng generic K extends keyof T để ràng buộc tên trường, rồi dùng T[K] để biểu diễn kiểu giá trị tương ứng.</p>
+<p>Nếu tham số chỉ có kiểu keyof T và hàm trả T[keyof T], nơi gọi có thể nhận hợp của mọi kiểu giá trị dù truyền một khóa cụ thể. K giữ quan hệ giữa khóa đã chọn và kết quả.</p>
+<div class="example"><div class="lang"><b>TypeScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 146">Sao chép</button></div>
+<pre tabindex="0"><code>function readField&lt;T, K extends keyof T&gt;(row: T, key: K): T[K] {
+  return row[key]
+}
+
+const order = { id: 42, currency: 'VND' }
+const currency = readField(order, 'currency')
+console.log(currency.toLowerCase())</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử khóa total, rồi thử khóa có kiểu union giữa id và currency. Giải thích vì sao trường hợp thứ hai cần thu hẹp kiểu trước khi gọi toLowerCase.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Ràng buộc generic hữu ích khi viết thư viện dùng chung cho nhiều kiểu dữ liệu TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/docs/handbook/2/generics.html" target="_blank" rel="noopener noreferrer">Generics ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 147" id="q147"><details><summary><span class="tier">P2</span><small>147</small>Dùng satisfies thế nào để phát hiện cấu hình thiếu khóa mà vẫn giữ kiểu cụ thể?</summary><div class="solution">
+<p class="short">Dùng satisfies để kiểm tra cấu hình theo hợp đồng. Kết hợp as const khi cần giữ các giá trị literal và thuộc tính readonly trong kiểu suy ra.</p>
+<p>Ví dụ, cả hai hàng đợi đều phải có số lần thử. Nếu khai báo biến trực tiếp là Record&lt;Queue, number&gt;, kiểu của retries.email sẽ là number. Với cách dưới đây, TypeScript giữ được giá trị 3.</p>
+<div class="example"><div class="lang"><b>TypeScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 147">Sao chép</button></div>
+<pre tabindex="0"><code>type Queue = 'email' | 'invoice'
+const retries = {
+  email: 3,
+  invoice: 1
+} as const satisfies Record&lt;Queue, number&gt;
+
+const emailAttempts: 3 = retries.email</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Đổi invoice thành invoices ngay trong object literal. Sau đó giải thích vì sao đọc cấu hình từ biến môi trường vẫn cần kiểm tra số nguyên dương.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> satisfies hỗ trợ review và thay đổi cấu hình viết bằng TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html" target="_blank" rel="noopener noreferrer">TypeScript 4.9 ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 148" id="q148"><details><summary><span class="tier">P2</span><small>148</small>API PATCH phân biệt bỏ qua, xóa và cập nhật trường bằng TypeScript ra sao?</summary><div class="solution">
+<p class="short">Dùng thuộc tính tùy chọn cho trường được phép bỏ qua và null cho lệnh xóa. Bật strict và exactOptionalPropertyTypes để chặn việc gán undefined ngoài hợp đồng.</p>
+<p>Trong mã nội bộ, object có khóa mang giá trị undefined vẫn trả true khi kiểm tra bằng toán tử in. Khi chuyển thành JSON, khóa đó có thể biến mất. Tôi kiểm tra sự hiện diện của khóa trước khi tạo lệnh cập nhật.</p>
+<div class="example"><div class="lang"><b>TypeScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 148">Sao chép</button></div>
+<pre tabindex="0"><code>type Patch = { nickname?: string | null }
+
+function applyPatch(current: string | null, patch: Patch) {
+  if (!('nickname' in patch)) return current
+  return patch.nickname
+}
+
+console.log(applyPatch('An', {}))                 // An
+console.log(applyPatch('An', { nickname: null })) // null
+console.log(applyPatch('An', { nickname: '' }))   // ''</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử truyền { nickname: undefined } với tùy chọn trên. Kiểm tra thêm chính sách nghiệp vụ cho chuỗi rỗng ở biên API.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Cờ biên dịch này giúp giữ đúng ngữ nghĩa PATCH trong mã TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html" target="_blank" rel="noopener noreferrer">Exact optional property types ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 149" id="q149"><details><summary><span class="tier">P2</span><small>149</small>Vì sao Record&lt;string, Product&gt; vẫn có thể gây lỗi khi tra cứu SKU?</summary><div class="solution">
+<p class="short">Một khóa bất kỳ có thể vắng mặt. Bật noUncheckedIndexedAccess cùng strict để TypeScript buộc nơi đọc xử lý undefined.</p>
+<p>Tôi chọn hành vi khi thiếu SKU theo nghiệp vụ. Với báo giá, trả giá 0 có thể biến một sản phẩm chưa đồng bộ thành hàng miễn phí. Ví dụ dùng bảng chỉ chứa các khóa do ứng dụng tạo và kiểm tra cả quyền sở hữu khóa.</p>
+<div class="example"><div class="lang"><b>TypeScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 149">Sao chép</button></div>
+<pre tabindex="0"><code>type Product = { price: number }
+
+function quote(products: Record&lt;string, Product&gt;, sku: string) {
+  const item = Object.hasOwn(products, sku) ? products[sku] : undefined
+  if (!item) throw new Error('Không tìm thấy SKU')
+  return item.price
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử SKU lạ, toString và sản phẩm có giá 0. Để thấy tác dụng của cờ, thử trả thẳng products[sku].price rồi chạy tsc.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Tùy chọn kiểm tra truy cập bằng chỉ mục ảnh hưởng đến cách viết và nâng cấp dự án TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html" target="_blank" rel="noopener noreferrer">Unchecked indexed access ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 150" id="q150"><details><summary><span class="tier">P2</span><small>150</small>Thiết kế hàm phát sự kiện ra sao để tránh ghép nhầm tên với payload?</summary><div class="solution">
+<p class="short">Ánh xạ mỗi tên sự kiện sang kiểu payload, sau đó tạo union các cặp đối số hợp lệ. Cách này giữ quan hệ giữa hai đối số ngay cả khi tên sự kiện có thể nhận nhiều giá trị.</p>
+<p>Nếu khai báo tên và payload bằng hai union độc lập, trình biên dịch có thể cho phép gửi lý do hủy cùng sự kiện thanh toán. Mapped type tạo một tuple cho từng khóa, rồi indexed access gom các tuple lại.</p>
+<div class="example"><div class="lang"><b>TypeScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 150">Sao chép</button></div>
+<pre tabindex="0"><code>type Events = {
+  paid: { receipt: string }
+  cancelled: { reason: string }
+}
+
+type EventArgs = {
+  [K in keyof Events]: [name: K, payload: Events[K]]
+}[keyof Events]
+
+function emit(...[name, payload]: EventArgs) {
+  if (name === 'paid') console.log(payload.receipt)
+  else console.log(payload.reason)
+}
+
+emit('paid', { receipt: 'R42' })</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử emit với tên paid và payload chỉ có reason. Khi thêm loại sự kiện thứ ba, kiểm tra lại nhánh else và hợp đồng với consumer.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Kỹ thuật này phù hợp với SDK và hệ thống sự kiện viết bằng TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html" target="_blank" rel="noopener noreferrer">Indexed access types ↗</a></span></p>
+</div></details></article>
+</section>
 </div>
 <div id="nextTopic"><button id="prev">← Chủ đề trước</button><button id="next">Chủ đề tiếp →</button></div>
 <footer id="nguon"><details><summary>Nguồn và phạm vi</summary>
 <p>Đây là bộ câu hỏi tự biên soạn theo kỹ năng trong mô tả tuyển dụng và các chủ đề luyện phỏng vấn. Mức ưu tiên là gợi ý học tập, không phải thống kê tần suất hay đề nội bộ. Tin tuyển dụng có thể hết hạn.</p>
 <ul><li><a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer">GTEMAS · Senior PHP/Laravel</a> đề cập Redis, test, CI, giám sát worker và nhiều cách triển khai. <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021">WAO · Senior PHP Engineer</a> nêu GitHub Actions và hạ tầng cloud.</li>
 <li><a href="https://heynatively.com/interview-questions/php">Natively · Các chủ đề phỏng vấn PHP</a> và <a href="https://www.reddit.com/r/PHP/comments/1vhvlmq/recent_phplaravel_interview_questions/">chia sẻ của ứng viên trên r/PHP</a> dùng để tham khảo dạng câu hỏi.</li>
-<li>Ví dụ dựa trên PHP 8.x, Laravel 12.x, CakePHP 5.x, Vue 3 và MySQL 8.4. Đối chiếu phiên bản dự án trước khi áp dụng. Mỗi mục có liên kết đọc thêm.</li>
+<li>Ví dụ dựa trên PHP 8.x, Laravel 12.x, CakePHP 5.x, Vue 3, Node.js 22 và MySQL 8.4. Đối chiếu phiên bản dự án trước khi áp dụng. Mỗi mục có liên kết đọc thêm.</li>
 <li>Tra cứu ví dụ tại <a href="https://laravel.com/docs/12.x/container">Laravel Container</a>, <a href="https://laravel.com/docs/12.x/http-client">HTTP Client</a>, <a href="https://book.cakephp.org/5/en/orm/saving-data.html">CakePHP Saving Data</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL Isolation</a> và <a href="https://vuejs.org/guide/reusability/composables.html">Vue Composables</a>.</li>
 <li>Đối chiếu phần vận hành với <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws">GitHub OIDC</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html">RDS Multi-AZ</a>, <a href="https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/s3-presigned-url.html">S3 Presigned URL</a> và <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html">SQS Visibility Timeout</a>.</li>
 <li>Đọc sâu về <a href="https://book.cakephp.org/5/en/orm/validation.html">CakePHP validation</a>, <a href="https://vuejs.org/guide/best-practices/performance.html">hiệu năng Vue</a>, <a href="https://docs.docker.com/build/building/multi-stage/">Docker multi-stage</a> và <a href="https://laravel.com/docs/12.x/deployment">triển khai Laravel</a>.</li></ul><a href="#top">↑ Về đầu trang</a></details></footer>
@@ -2144,7 +2353,7 @@ GROUP BY service;</code></pre></div>
 <p id="legend-p0"><b>P0 · Bắt buộc nắm vững</b> <span>Ôn trước. Bạn cần giải thích được cách làm, rủi ro và cách kiểm tra kết quả.</span></p>
 <p id="legend-p1"><b>P1 · Nên nắm vững</b> <span>Ôn sau P0. Chuẩn bị một ví dụ thực tế và so sánh các cách xử lý.</span></p>
 <p id="legend-p2"><b>P2 · Tùy vị trí</b> <span>Ưu tiên nếu mô tả công việc yêu cầu công nghệ hoặc kỹ năng này.</span></p>
-<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 138 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
+<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 150 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
 <p>Mức ôn do người biên soạn đề xuất dựa trên phạm vi công việc và hậu quả khi xử lý sai. Mỗi lời giải có lý do và liên kết tham khảo về năng lực hoặc chủ đề. Các nguồn không đo tần suất ra đề.</p>
 </details>
 <details class="note"><summary>Cách dùng ví dụ và kế hoạch ôn 14 ngày</summary>

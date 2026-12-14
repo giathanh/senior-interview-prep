@@ -1397,7 +1397,7 @@ function route(){
   links[0].href='#'+(topics.value==='all'?levels.value:topics.value)
   const section=sections.find(s=>s.dataset.topic===topics.value)
   $('#list').classList.toggle('multi',!section)
-  $('#chapter').textContent=section?'Chủ đề '+topics.value.slice(1).padStart(2,'0')+' / 13':'PHP & Web'
+  $('#chapter').textContent=section?'Chủ đề '+topics.value.slice(1).padStart(2,'0')+' / '+sections.length:'PHP & Web'
   $('#heading').textContent=section?section.querySelector('h2').textContent:topics.selectedOptions[0].textContent
   const subtitle=$('#subtitle')
   if(section){
@@ -1405,7 +1405,7 @@ function route(){
     head.querySelector('h2').remove()
     head.firstChild.textContent=head.firstChild.textContent.replace(/^\s*·\s*/,'')
     subtitle.replaceChildren(...head.childNodes)
-  }else subtitle.textContent='138 câu hỏi phỏng vấn từ nền tảng đến vận hành hệ thống.'
+  }else subtitle.textContent=rows.length+' câu hỏi phỏng vấn từ nền tảng đến vận hành hệ thống.'
   for(const r of rows)r.querySelector('details').open=r===focusQ
   reset()
   if(focusQ)focusQ.scrollIntoView({block:'start'})
