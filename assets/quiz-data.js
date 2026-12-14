@@ -43,12 +43,12 @@ const quizData = {
     "Interface định nghĩa hợp đồng để dễ hoán đổi và mock, abstract class chia sẻ hành vi trạng thái qua kế thừa còn trait chỉ dùng tái sử dụng mã ngang hàng. Với nhiều cổng thanh toán, inject interface và tách phần dùng chung ra lớp độc lập giúp kiểm thử riêng rẽ và sạch sẽ."
   ],
   "q6": [
-    "Một hàm nhận tham số mảng $items (không có dấu &) rồi sửa $items[0] = 'x', đồng thời nhận đối tượng $cart rồi sửa $cart->total = 0. Biến gốc bên ngoài hàm thay đổi thế nào?",
+    "Một hàm nhận $items = [1, 2] và đối tượng $cart theo giá trị. Trong hàm, lập trình viên gán $items[0] = 3 rồi đổi $cart->total thành 0. Dữ liệu bên ngoài thay đổi thế nào?",
     "Mảng gốc không đổi do cơ chế copy-on-write, còn đối tượng gốc bị đổi thuộc tính vì cùng trỏ một instance",
     "Cả mảng gốc và đối tượng gốc đều không đổi vì PHP mặc định sao chép sâu mọi biến khi truyền vào trong hàm",
     "Mảng gốc bị đổi theo hàm, còn đối tượng gốc giữ nguyên vì biến đối tượng được sao chép nông khi truyền vào",
     "Cả mảng gốc và đối tượng gốc đều bị đổi theo vì PHP luôn truyền mọi kiểu dữ liệu phức hợp bằng tham chiếu",
-    "PHP áp dụng ngữ nghĩa giá trị cho mảng và chỉ sao chép bộ nhớ khi phát sinh thao tác ghi, nên sửa mảng trong hàm không chạm tới bản gốc. Ngược lại, các biến đối tượng cùng trỏ về một instance nên thay đổi thuộc tính nhìn thấy ở cả hai phía, còn clone mặc định chỉ sao chép nông."
+    "Gán vào phần tử scalar thông thường chỉ đổi bản sao trong hàm. Nếu phần tử là tham chiếu như trong [&$x], phép gán có thể đổi cả biến bên ngoài. Với object, hai biến cùng trỏ tới một instance nên thay đổi thuộc tính được cả hai bên nhìn thấy."
   ],
   "q7": [
     "Một worker PHP bọc khối try-catch(Exception $e) ở vòng lặp xử lý job, nhưng vẫn bị sập khi dữ liệu lỗi gây ra TypeError. Nguyên nhân kỹ thuật nào dẫn đến việc không bắt được lỗi này?",
@@ -59,12 +59,12 @@ const quizData = {
     "Throwable là giao diện gốc bao gồm cả Error và Exception nhưng hai nhánh này tách biệt nhau. Trong thực tế nên bắt ngoại lệ cụ thể ở nơi có thể phục hồi, bắt Throwable ở biên thực thi để ghi log lỗi bất ngờ một lần và dọn tài nguyên trong finally."
   ],
   "q8": [
-    "Cần nhập tệp CSV 5 triệu dòng vào database trên worker giới hạn RAM 256MB và có thể chạy tiếp từ điểm dừng nếu mất kết nối giữa chừng. Giải pháp nào đáp ứng được?",
-    "Đọc bằng fgetcsv kết hợp generator yield từng dòng, ghi DB theo lô giới hạn và lưu checkpoint sau mỗi commit",
-    "Nạp toàn bộ tệp vào bộ nhớ bằng hàm file() rồi dùng array_chunk cắt thành nhiều lô nhỏ để chèn dần vào database",
-    "Dùng generator yield từng dòng nhưng gọi iterator_to_array để gom dữ liệu trước khi kiểm tra hợp lệ và ghi một lần",
-    "Tăng giới hạn memory_limit lên vô hạn và bọc toàn bộ 5 triệu dòng trong một database transaction duy nhất",
-    "Đọc tuần tự qua fgetcsv và yield từng dòng giúp tránh gom iterator thành mảng, giữ peak memory thấp ổn định. Chia lô kích thước vừa phải và lưu checkpoint ngay sau khi commit giúp tiến trình có thể khôi phục chính xác khi gặp sự cố."
+    "Worker giới hạn RAM 256 MB cần nhập CSV 5 triệu bản ghi. Dữ liệu và checkpoint nằm trong cùng DB. Cách nào cho phép chạy tiếp sau sự cố mà không ghi trùng hoặc bỏ sót bản ghi?",
+    "Đọc bằng fgetcsv và generator, ghi từng lô cùng checkpoint trong một transaction cho mỗi lô",
+    "Đọc bằng fgetcsv, commit dữ liệu từng lô rồi ghi checkpoint riêng, chạy lại từ checkpoint mà không kiểm tra trùng",
+    "Đọc bằng generator, commit checkpoint trước mỗi lần ghi lô tương ứng để tránh đọc lại lô sau khi khởi động lại",
+    "Nạp cả tệp bằng file(), chia bằng array_chunk rồi ghi dữ liệu và checkpoint cùng transaction cho từng lô",
+    "Generator giúp giới hạn bộ nhớ theo kích thước bản ghi và lô. Nếu commit dữ liệu rồi mới lưu checkpoint, worker có thể chết giữa hai bước và nhập lại lô cũ. Khi lưu checkpoint ở kho khác, cần chống ghi trùng theo mã file và số thứ tự bản ghi."
   ],
   "q9": [
     "Một ứng dụng PHP đã commit tệp composer.lock lên Git. Trên pipeline CI để build bản chạy production, lệnh Composer nào cần dùng để đảm bảo phiên bản thư viện đồng nhất với môi trường phát triển?",
@@ -75,12 +75,12 @@ const quizData = {
     "Khi đã commit composer.lock cho ứng dụng, composer install sẽ cài đặt chính xác cây phiên bản đã khóa, còn composer update sẽ giải lại ràng buộc và thay đổi lock file. Khi cần nâng cấp dependency thì mới cập nhật lock kèm kiểm tra extension trên runtime đích, audit và chạy test."
   ],
   "q10": [
-    "Một middleware chuẩn PSR-7 gọi $request->withHeader('X-Request-Id', $id); nhưng không gán kết quả lại trước khi gọi $handler->handle($request). Điều gì xảy ra ở controller phía sau?",
-    "Header X-Request-Id không xuất hiện vì thông điệp PSR-7 bất biến và withHeader trả về một instance mới",
-    "Header X-Request-Id vẫn tồn tại bình thường vì phương thức withHeader tự động sửa trực tiếp đối tượng gốc",
-    "Hệ thống ném ngoại lệ LogicException vì chuẩn PSR-7 cấm middleware thêm header vào đối tượng request",
-    "Header bị ghi đè thành rỗng vì chuẩn PSR-7 chỉ chấp nhận chỉnh sửa header thông qua lớp logger PSR-3",
-    "Trong bộ chuẩn PSR (PSR-4 ánh xạ namespace sang đường dẫn, PSR-3 chuẩn hóa logger, PSR-7 chuẩn hóa HTTP message), các đối tượng PSR-7 được thiết kế bất biến. Mọi thao tác withHeader đều tạo và trả về một instance mới nên bắt buộc phải dùng giá trị trả về đó."
+    "Request PSR-7 đã có X-Request-Id là A. Middleware gọi $request->withHeader('X-Request-Id', 'B') rồi chuyển $request gốc cho handler. Handler đọc được gì?",
+    "Giá trị A vì middleware bỏ qua message mới mà withHeader trả về",
+    "Giá trị B vì withHeader ghi đè trực tiếp header cùng tên trên request gốc",
+    "Cả A và B vì mỗi lần gọi withHeader sẽ nối thêm một giá trị vào request hiện tại",
+    "Không còn header này vì withHeader xóa giá trị cũ trước khi tạo bản sao mới",
+    "withHeader trả về HTTP message mới. Nếu bỏ qua kết quả, handler vẫn nhận request gốc với giá trị cũ hoặc không có header đó nếu ban đầu thiếu. Stream chứa body vẫn có thể thay đổi."
   ],
   "q11": [
     "Hệ thống báo lỗi 502 và PHP-FPM hết sạch worker dù CPU chỉ ở mức 10% và OPcache đã bật. Hướng chẩn đoán và xử lý đúng nhất là gì?",
@@ -149,12 +149,12 @@ const quizData = {
   ],
   // s3
   "q19": [
-    "Trong Laravel, muốn gắn Request ID xuyên suốt vòng đời xử lý và đo tổng thời gian từ lúc nhận request tới khi hoàn tất response thì nên đặt logic ở thành phần nào?",
-    "Đặt trong middleware để gắn Request ID trước khi định tuyến vào controller và đo thời gian khi response đi ngược ra",
+    "Trong Laravel, muốn gắn request ID trước khi định tuyến và đo thời gian xử lý cho tới khi phần phía sau trả về Response thì nên đặt logic ở đâu?",
+    "Đặt trong global middleware, gắn ID trước khi gọi $next và đo thời gian quanh lời gọi đó",
     "Đặt trong phương thức register của service provider vì bước này chạy sau khi router đã gọi xong controller",
     "Đặt trong hàm khởi tạo của model chính vì Laravel nạp model trước khi thực thi tệp public/index.php",
     "Đặt trực tiếp trong tệp cấu hình route vì middleware chỉ chạy một chiều trước khi vào controller chứ không chạy ngược ra",
-    "Sau khi public/index.php khởi động ứng dụng và bootstrap các provider, request đi qua chuỗi middleware tới router, controller rồi response đi ngược lại qua chính middleware đó. Nhờ luồng hai chiều này, middleware là điểm chuẩn để gắn Request ID và đo thời gian toàn chặng."
+    "Đo quanh $next cho biết thời gian xử lý bên trong middleware. Phép đo bỏ qua bootstrap trước đó và thời gian gửi body cho client. Với streamed response, phần tạo nội dung có thể còn chưa chạy khi middleware nhận Response."
   ],
   "q20": [
     "Trong một Service Provider của Laravel, lập trình viên đăng ký macro cho một dịch vụ do provider khác cung cấp ngay trong phương thức register() khiến ứng dụng báo lỗi chưa tìm thấy binding. Cách khắc phục đúng là gì?",
@@ -226,7 +226,7 @@ const quizData = {
     "Vì ShouldBeUnique chỉ hoạt động với driver sync tại local và bị bỏ qua hoàn toàn khi chạy worker Redis ở production",
     "Vì cache lock của ShouldBeUnique tự động xóa ngay trước khi job bắt đầu chạy nên hai worker vẫn chạy song song",
     "Vì giao diện ShouldBeUnique chỉ kiểm tra trùng lặp theo tên class job mà bỏ qua các tham số truyền vào constructor",
-    "ShouldBeUnique dựa vào khóa cache tạm thời nên có thể hết hạn khi job chờ lâu, mất khóa lúc sự cố cache hoặc không chống được timeout từ cổng thanh toán. Cần bổ sung ràng buộc duy nhất ở DB, idempotency key gửi sang cổng và cơ chế đối soát kết quả."
+    "ShouldBeUnique giới hạn dispatch trùng. Worker vẫn có thể chạy lại khi cổng đã thu nhưng phản hồi bị mất. Phải lưu thành công mã lần thu trước khi gọi cổng. Nếu lưu provider_id thất bại, đối soát bằng khóa cũ và kiểm tra thời hạn giữ khóa trước khi retry."
   ],
   "q29": [
     "Một job Laravel trên hàng đợi Redis mất 90 giây để chạy nhưng liên tục bị đẩy lại và chạy lặp song song dù chưa báo lỗi, cần kiểm tra cấu hình nào trước tiên?",
@@ -364,7 +364,7 @@ const quizData = {
     "Tạo thêm một index B-tree thông thường nữa trên cột created_at với thứ tự sắp xếp giảm dần",
     "Dùng gợi ý FORCE INDEX(idx_created_at) trong khi vẫn giữ nguyên hàm DATE(created_at) ở mệnh đề WHERE",
     "Chuyển cột created_at sang kiểu VARCHAR để so sánh chuỗi bằng toán tử LIKE theo tiền tố ngày",
-    "Áp dụng hàm lên cột khiến điều kiện không khớp với cây B-tree được lập chỉ mục trên giá trị gốc, buộc planner phải quét toàn bảng. Biến đổi sang khoảng nửa mở giúp điều kiện sử dụng được index range scan."
+    "DATE(created_at) thường cản range scan trên index của cột gốc. MySQL vẫn có thể quét index nếu index chứa đủ cột cần đọc. Khoảng nửa mở cho phép tìm theo hai biên và bao phủ cả phần giây lẻ. Dùng EXPLAIN để kiểm tra kế hoạch thực tế."
   ],
   "q46": [
     "Khi LEFT JOIN bảng users với bảng orders để đếm số đơn hợp lệ của mọi user, viết WHERE orders.status = 'paid' gây ra hệ quả gì?",
@@ -505,11 +505,11 @@ const quizData = {
   ],
   "q63": [
     "Cổng thanh toán gửi webhook báo giao dịch thành công nhưng đôi lúc gửi lặp hoặc giao chậm khiến trạng thái đơn hàng bị cập nhật sai. Cách xử lý endpoint webhook an toàn nhất là gì?",
-    "Xác thực chữ ký trên raw body cùng mốc thời gian, lưu bền vững event ID duy nhất để chống xử lý trùng và đối soát thứ tự sự kiện",
+    "Xác minh chữ ký trên raw body, lưu sự kiện theo khóa duy nhất trước khi xác nhận rồi đối soát trạng thái",
     "Parse JSON body thành object rồi tuần tự hóa lại để kiểm tra chữ ký, sau đó xử lý xong logic đơn hàng mới trả mã 200 và lưu log",
     "Kiểm tra địa chỉ IP nguồn nằm trong dải của cổng thanh toán và lưu event ID vào bộ nhớ tạm trên từng tiến trình ứng dụng",
     "Dùng hàng đợi bất đồng bộ để nhận mọi request webhook trước, bỏ qua bước kiểm tra timestamp và chỉ cập nhật theo thứ tự nhận được",
-    "Chữ ký webhook được tính trên từng byte nguyên bản của raw body nên việc parse rồi serialize lại dễ làm sai chữ ký, còn kiểm tra timestamp giúp chống phát lại. Lưu bền vững event ID duy nhất và xét trạng thái hợp lệ giúp hệ thống an toàn khi webhook bị gửi trùng hoặc đến sai thứ tự."
+    "Xác minh theo giao thức của cổng, kể cả timestamp nếu có. Với Eloquent, observer có thể hủy tạo bản ghi. Chỉ trả 2xx sau khi chắc chắn sự kiện đã được lưu hoặc đã tồn tại. Worker cần kiểm tra trạng thái nghiệp vụ vì các sự kiện có thể đến sai thứ tự."
   ],
   "q64": [
     "Ứng dụng cho phép người dùng tải lên hồ sơ CCCD riêng tư lên object storage và chỉ chủ hồ sơ hoặc nhân viên duyệt mới được xem. Thiết kế luồng upload và tải xuống nào an toàn?",
@@ -655,7 +655,7 @@ const quizData = {
     "Viết E2E phủ toàn bộ biến thể mã giảm giá và tồn kho vì trình duyệt thật phản ánh chính xác hành vi người dùng cuối",
     "Dùng unit test kèm mock repository cho cả checkout để CI chạy nhanh và hoàn toàn không phụ thuộc DB hay HTTP",
     "Đẩy mọi kiểm thử logic tính thuế, phân quyền và transaction xuống integration test với DB thật để tránh trùng lặp",
-    "Mỗi tầng kiểm thử bắt một lớp lỗi khác nhau: unit nhanh cho logic thuần, integration kiểm chứng SQL và transaction, feature giữ hợp đồng HTTP/policy, còn E2E đắt đỏ nên chỉ dành cho hành trình chính."
+    "Unit test bao phủ các tổ hợp tính giá. Integration test kiểm tra SQL và transaction. Trong Laravel, postJson mô phỏng request qua HTTP kernel trong tiến trình test. Dùng E2E cho luồng mua chính qua trình duyệt và kiểm tra riêng cấu hình proxy khi cần."
   ],
   "q82": [
     "Trong kiểm thử nghiệp vụ tài chính hoặc đặt hàng, khi nào việc lạm dụng mock khiến bộ test mất giá trị phát hiện lỗi thực tế?",
@@ -747,12 +747,12 @@ const quizData = {
     "Khóa có hạn giúp chỉ một request tái tạo dữ liệu trong khi các luồng khác nhận giá trị cũ trong ngưỡng an toàn, tránh quá tải DB. Rải jitter TTL ngăn nhiều key hết hạn cùng lúc, đồng thời cần theo dõi hit rate và tải khi Redis gặp sự cố."
   ],
   "q93": [
-    "Khi thiết kế rate limiter dùng chung cho nhiều máy chủ API mà vẫn cho phép một đợt tăng tải ngắn hợp lệ, kiến trúc nào đáp ứng đúng yêu cầu?",
-    "Khóa theo tài khoản, route và IP khi cần. Dùng token bucket nguyên tử ở kho chung, trả 429 kèm Retry-After và chốt cách xử lý khi kho lỗi",
-    "Lưu bộ đếm fixed-window trong RAM từng máy chủ để giảm độ trễ mạng, trả mã 503 khi vượt ngưỡng và mặc định chặn toàn bộ nếu quá tải",
-    "Dùng thuật toán leaky bucket cắt phẳng mọi đợt burst về tốc độ cố định trên từng node rồi đồng bộ bộ đếm qua cronjob mỗi phút",
-    "Chỉ giới hạn theo địa chỉ IP ở kho chung mà không cần cập nhật nguyên tử bằng Lua script vì sai số nhỏ không ảnh hưởng tới hệ thống",
-    "Token bucket cho phép burst có giới hạn theo dung lượng xô rồi điều tiết theo tốc độ nạp token, còn thao tác nguyên tử trên kho chung tránh race condition đa máy. Trả 429 kèm Retry-After chuẩn hóa phản hồi và hệ thống phải rõ chính sách khi kho chung lỗi."
+    "API chạy trên nhiều máy, cho phép một đợt tăng tải ngắn rồi nạp lại hạn mức đều theo thời gian. Cách nào tránh việc hai máy cùng cấp lượt cuối?",
+    "Dùng token bucket theo tài khoản và route, kiểm tra và trừ token nguyên tử ở kho chung",
+    "Mỗi máy dùng một token bucket với đủ hạn mức của tài khoản rồi đồng bộ số dư giữa các máy mỗi giây",
+    "Dùng một bucket trên Redis, đọc số dư về ứng dụng để kiểm tra rồi gửi lệnh trừ token mà không xét lại số dư",
+    "Dùng bộ đếm chung theo phút, cấp lại toàn bộ hạn mức khi sang phút tiếp theo và từ chối khi hết lượt",
+    "Token bucket cho phép một đợt tăng tải ngắn theo số token tích lũy. Nếu tách bước kiểm tra và trừ token, hai máy có thể cùng cấp lượt cuối. Muốn giữ trần, phải tính số token được nạp, kiểm tra và trừ trong một thao tác nguyên tử ở kho chung."
   ],
   "q94": [
     "Dù hệ thống đã lưu nghiệp vụ và bản ghi outbox trong cùng một transaction DB, vì sao consumer vẫn có thể nhận sự kiện trùng và cách xử lý đúng là gì?",
@@ -760,7 +760,7 @@ const quizData = {
     "Vì outbox pattern chỉ đảm bảo tối đa một lần gửi, nên publisher cần xóa bản ghi outbox ngay trước khi đẩy message sang broker",
     "Do database tự nhân bản dòng trong bảng outbox khi nhiều transaction chạy song song, nên chỉ cần thêm khóa chính tự tăng là hết trùng",
     "Vì message broker không hỗ trợ định danh sự kiện, nên consumer buộc phải bỏ transaction DB và chỉ lọc trùng bằng bộ nhớ tạm",
-    "Outbox đảm bảo ít nhất một lần gửi: nếu publisher chết giữa lúc publish thành công và cập nhật trạng thái, lần chạy lại sẽ phát trùng. Consumer phải đảm bảo idempotency bằng cách lưu event ID duy nhất trong cùng transaction cập nhật nghiệp vụ."
+    "Publisher có thể gửi lại sự kiện sau khi khởi động lại. Consumer lưu dấu nhận duy nhất theo consumer và event ID cùng transaction với cập nhật nghiệp vụ. Nếu observer hủy tạo, wasRecentlyCreated cũng bằng false. Kiểm tra exists trước khi phân loại trùng và chỉ xác nhận sau commit."
   ],
   "q95": [
     "Trong kiến trúc phân tách thanh toán và tồn kho, cách thiết kế nào xử lý chuẩn xác nhất tình huống khách đã trả tiền thành công nhưng kho vừa hết hàng?",
@@ -792,7 +792,7 @@ const quizData = {
     "Dùng GET truy vấn trực tiếp toàn bộ bảng trong một transaction dài, nén file trên RAM máy chủ web rồi trả stream thẳng về trình duyệt",
     "Tạo job nền ghi file vào thư mục public trên web server để người dùng tải trực tiếp qua đường dẫn tĩnh vĩnh viễn không cần kiểm tra quyền",
     "Cho phép mỗi tenant tạo không giới hạn số job xuất báo cáo song song và lưu trữ file vĩnh viễn trên object storage để tra cứu lại sau",
-    "Trả 202 kèm job ID tránh timeout request, còn chốt mốc dữ liệu và stream theo lô lên storage riêng tư giữ báo cáo nhất quán mà không tràn RAM. Kiểm tra quyền khi tải, giới hạn job theo tenant và tự xóa file hết hạn đảm bảo an toàn và chi phí."
+    "Đọc và ghi theo lô giúp hạn chế RAM. Mốc max_id giới hạn phạm vi ID nhưng một bản ghi cũ vẫn có thể thay đổi giữa hai lô. Muốn báo cáo phản ánh đúng một thời điểm, cần snapshot hoặc dữ liệu có phiên bản. Kiểm tra quyền mỗi lần tải và xóa tệp hết hạn."
   ],
   // s10
   "q99": [
@@ -841,7 +841,7 @@ const quizData = {
     "Chạy trực tiếp lệnh ALTER TABLE RENAME COLUMN trong lúc deploy vì thao tác đổi tên chỉ cập nhật metadata nên không khóa bảng",
     "Tạo cột mới và chạy một câu UPDATE toàn bảng trong cùng transaction với migration để đảm bảo dữ liệu đồng bộ trước khi chuyển code",
     "Đổi code đọc từ cột mới trước bằng fallback COALESCE rồi mới thêm cột mới và xóa cột cũ ngay trong một bước triển khai kế tiếp",
-    "Mẫu expand-and-contract cho phép hai phiên bản code cũ và mới cùng đọc ghi an toàn trong giai đoạn chuyển tiếp mà không khóa bảng diện rộng. Việc xóa cột cũ chỉ thực hiện sau khi mọi writer đã cập nhật, dữ liệu backfill đã đối chiếu khớp và hết nhu cầu rollback."
+    "Expand-and-contract giữ cho mã cũ và mới cùng hoạt động trong lúc đổi cột. Trước khi chạy ALTER TABLE trên production, thử DDL trên bản sao đủ lớn và kiểm tra thời gian chờ khóa metadata, kể cả khi dùng online DDL. Đối chiếu dữ liệu trước khi chuyển đọc. Chỉ xóa cột cũ sau khi hết thời hạn rollback và mọi tiến trình đã ngừng đọc, ghi cột đó."
   ],
   "q105": [
     "Sau khi chạy migration vừa chuyển đổi định dạng dữ liệu vừa thay đổi cấu trúc bảng, bản deploy mới phát sinh lỗi nghiêm trọng và cần quay lui. Đánh giá nào chính xác?",
@@ -852,12 +852,12 @@ const quizData = {
     "Rollback code không tự hoàn tác các thay đổi schema hay dữ liệu đã bị biến đổi mất thông tin, đồng thời job đang đợi trong queue có thể mang payload của bản mới. Cần đánh giá khả năng đọc dữ liệu mới của bản cũ và chuẩn bị sẵn phương án khôi phục đã được kiểm chứng."
   ],
   "q106": [
-    "Đội ngũ muốn kiểm chứng hiệu năng thực tế và tỷ lệ lỗi p95 của bản phát hành mới trên một nhóm nhỏ người dùng trước khi mở rộng toàn hệ thống. Chiến lược triển khai nào phù hợp nhất?",
-    "Canary deployment vì định tuyến một phần nhỏ lưu lượng sang bản mới để so sánh chỉ số lỗi và độ trễ p95 rồi mới tăng dần",
+    "Nhóm muốn đưa bản mới tới một nhóm nhỏ người dùng thật, so sánh tỷ lệ lỗi và độ trễ p95 với bản ổn định rồi mới quyết định mở rộng. Chiến lược triển khai nào phù hợp nhất?",
+    "Canary deployment vì có thể chuyển một phần lưu lượng sang bản mới và theo dõi riêng hai chỉ số theo phiên bản",
     "Blue-green deployment vì chuyển toàn bộ lưu lượng tức thì sang môi trường mới trên cùng một cụm máy chủ không cần tài nguyên dự phòng",
     "Rolling update vì thay thế lần lượt từng instance nên không yêu cầu phiên bản cũ và phiên bản mới phải tương thích với nhau",
     "Recreate deployment vì dừng toàn bộ instance cũ rồi khởi tạo bản mới giúp dữ liệu độ trễ p95 không bị nhiễu bởi lưu lượng trộn lẫn",
-    "Canary phát hành cho tỷ lệ nhỏ người dùng thật và đối chiếu tỷ lệ lỗi, độ trễ p95 với bản ổn định để giảm bán kính ảnh hưởng. Blue-green cần gấp đôi năng lực dự phòng để chuyển toàn bộ traffic, còn rolling update đòi hỏi cả hai phiên bản cùng chạy song song ổn định."
+    "Với canary, nhóm so sánh tỷ lệ lỗi và độ trễ p95 của hai phiên bản trong cùng khoảng thời gian. Chỉ tăng lưu lượng khi đã đủ mẫu và cả hai chỉ số đạt yêu cầu. Với blue-green, môi trường mới cần đủ năng lực nhận toàn bộ tải khi chuyển lưu lượng. Với rolling update, hai phiên bản phải tương thích trong thời gian thay dần các instance."
   ],
   "q107": [
     "Sau khi deploy bản sửa lỗi mới lên server dùng Supervisor chạy php artisan queue:work, các job mới được đẩy vào vẫn phát sinh lỗi y như code cũ. Nguyên nhân phổ biến và cách khắc phục đúng là gì?",
@@ -914,7 +914,7 @@ const quizData = {
     "Dựa vào dải IP và tên subnet. Đặt cả ECS task lẫn RDS ở public subnet nhưng tắt IP công khai để tận dụng Internet Gateway kết nối vào DB",
     "Dựa vào cấu hình Security Group gắn trên subnet. Chỉ cần bật tự động gán IP công khai là mọi private subnet đều tự động thành public subnet",
     "Đặt cả ALB và RDS trong public subnet để giảm độ trễ mạng qua NAT Gateway, còn worker chạy ở private subnet hoàn toàn không có đường ra ngoài",
-    "Một subnet chỉ thực sự là public khi route table của nó có đường mặc định trỏ tới Internet Gateway. Việc đặt ALB ở public subnet đa AZ, giấu ứng dụng và DB trong private subnet, giới hạn Security Group theo nguồn và đi ra ngoài qua NAT hoặc VPC endpoint giúp cô lập bề mặt tấn công."
+    "Subnet công khai có route trực tiếp tới Internet Gateway. Đích có thể là 0.0.0.0/0 hoặc một dải địa chỉ hẹp hơn. Khả năng truy cập từng tài nguyên còn phụ thuộc địa chỉ IP, security group và network ACL."
   ],
   "q114": [
     "Hệ thống đang dùng Amazon RDS Multi-AZ DB instance và lưu lượng đọc báo cáo tăng cao làm chậm truy vấn chính. Có thể cấu hình Laravel trỏ các truy vấn SELECT sang instance standby của Multi-AZ để giảm tải không?",
@@ -925,12 +925,12 @@ const quizData = {
     "Trên RDS Multi-AZ DB instance tiêu chuẩn, bản standby chỉ nhằm mục đích chịu lỗi và chuyển đổi dự phòng tự động nên không phục vụ lưu lượng đọc. Để chia tải đọc cần dùng Read Replica có thể có độ trễ đồng bộ hoặc mô hình Multi-AZ DB cluster có sẵn các node reader, đồng thời vẫn duy trì backup độc lập."
   ],
   "q115": [
-    "Để trình duyệt của người dùng tải tệp lớn trực tiếp lên S3 mà không đẩy băng thông qua máy chủ Laravel, cần triển khai quy trình nào để đảm bảo an toàn?",
-    "Backend kiểm tra quyền, tự sinh object key và cấp presigned URL ngắn hạn kèm cấu hình CORS chặt chẽ, rồi xác minh tệp tồn tại trước khi lưu trạng thái công bố",
-    "Cấp IAM Access Key giới hạn quyền PutObject xuống frontend Vue để trình duyệt tự ký yêu cầu và upload vào thư mục tùy chọn",
-    "Mở quyền s3:PutObject công khai trên bucket bằng chính sách CORS cho mọi nguồn gốc rồi để backend đọc lại đường dẫn do client gửi lên",
-    "Phát presigned URL có thời hạn 7 ngày dùng chung cho nhiều người dùng và tự động xem tệp đã hợp lệ ngay khi hàm tạo URL trả về thành công",
-    "Backend phải giữ quyền kiểm soát xác thực, định danh key đích và giới hạn thời gian sống của presigned URL vì URL có thể bị dùng lại cho đến khi hết hạn. Kết hợp CORS chỉ định đúng origin cùng bước kiểm tra lại object trên S3 trước khi ghi nhận vào DB giúp ngăn giả mạo và lỗi dữ liệu mồ côi."
+    "Backend đã kiểm tra quyền, cấp presigned URL ngắn hạn cho một key cách ly và cấu hình CORS. S3 đã bật versioning. Làm sao để người dùng chỉ tải được đúng nội dung đã duyệt dù client PUT lại cùng key?",
+    "Kiểm tra kích thước và nội dung của một VersionId cụ thể, lưu và phục vụ đúng VersionId đó",
+    "Kiểm tra kích thước và nội dung của phiên bản mới nhất, lưu key và luôn phục vụ bản mới nhất theo key",
+    "Kiểm tra object đã tồn tại, lưu VersionId và cho tải ngay nếu Content-Type trùng với giá trị đã ký",
+    "Quét phiên bản đầu tiên, đợi URL hết hạn rồi công bố phiên bản mới nhất của key mà không kiểm tra lại",
+    "URL ký có thể được dùng lại trước khi hết hạn. Chỉ kiểm tra sự tồn tại hoặc quét rồi đọc bản mới nhất theo key có thể khiến người dùng nhận nội dung khác bản đã duyệt. Nếu không bật versioning, có thể sao chép sang key riêng ngoài phạm vi ghi của URL và quét bản sao trước khi công bố."
   ],
   "q116": [
     "Khi sử dụng Amazon SQS Standard queue, một message có thể được giao hơn một lần hoặc bị xử lý dở dang khi worker đột ngột sập. Thiết kế worker nào xử lý đúng tình huống này?",
@@ -1030,20 +1030,20 @@ const quizData = {
     "Trừ tồn kho có điều kiện bên trong transaction ngăn chặn race condition làm âm số lượng khi nhiều request tranh chấp món cuối. Key chống trùng đảm bảo việc gửi lại request không tạo ra hai đơn hàng giống nhau."
   ],
   "q128": [
-    "Trong composable useSearch của Vue, khi người dùng gõ liên tiếp khiến request cũ hoàn thành muộn hơn request mới và ghi đè kết quả hiển thị, cơ chế nào giải quyết triệt để lỗi này?",
-    "Dùng debounce khi watch từ khóa, đồng thời hủy request cũ hoặc bỏ qua kết quả của nó trong hàm cleanup trước lượt mới",
-    "Lưu toàn bộ kết quả vào bộ nhớ đệm cục bộ theo từng ký tự rồi hiển thị nối tiếp cả kết quả cũ và mới lên giao diện",
-    "Đặt trạng thái loading về false ngay trước khi gọi API và khóa ô nhập liệu không cho người dùng gõ tiếp đến khi có phản hồi",
-    "Chèn thêm bộ đếm thời gian chờ cố định sau khi nhận response để các promise cũ tự kết thúc mà không cần hàm cleanup",
-    "Hàm cleanup của watcher chạy trước mỗi lần từ khóa thay đổi mới, cho phép hủy AbortController của request trước đó. Kết hợp debounce giúp giảm tải gọi API và loại bỏ hoàn toàn hiện tượng hai promise về ngược thứ tự."
+    "Trong useSearch, request A vẫn hoàn tất sau AB vì hàm tải bỏ qua AbortSignal. Cách nào giữ kết quả và trạng thái của AB?",
+    "Đánh dấu lượt A hết hiệu lực trong cleanup rồi kiểm tra cờ trước mọi lần cập nhật state",
+    "Tăng khoảng debounce lên gấp đôi rồi cho mọi request cập nhật state ngay khi nhận được phản hồi",
+    "Chỉ gọi abort() trong cleanup, sau đó để callback của mỗi request tự cập nhật cả dữ liệu lẫn lỗi",
+    "Kiểm tra hiệu lực khi ghi dữ liệu nhưng luôn ghi error trong catch và tắt loading trong finally",
+    "Debounce giảm số lần gửi. Cleanup chạy trước lần thực thi tiếp theo của watcher, đánh dấu lượt cũ hết hiệu lực và yêu cầu hủy. Hai promise vẫn có thể hoàn tất ngược thứ tự. Cờ live ngăn lượt cũ ghi đè data, error và loading."
   ],
   "q129": [
-    "Khi thiết kế hệ thống bán vé cho 10.000 người cùng chọn ghế đồng thời, nguyên tắc cốt lõi nào ngăn được việc hai người giữ hoặc thanh toán trùng một ghế?",
-    "Duy trì một trạng thái có thẩm quyền cho từng ghế với thời hạn giữ chỗ và chỉ cập nhật có điều kiện theo trạng thái hiện tại",
-    "Cho phép trình duyệt người dùng tự giữ trạng thái ghế tạm trong 15 phút rồi mới kiểm tra trùng ghế lúc nhận webhook thanh toán",
-    "Tách bảng ghế thành nhiều vùng cache độc lập không đồng bộ để tăng tốc đọc và chỉ đối soát lại các đơn trùng ghế vào cuối ngày",
-    "Khóa toàn bộ bảng sự kiện trên cơ sở dữ liệu trong suốt thời gian người dùng nhập thông tin thẻ để ngăn mọi truy cập đồng thời",
-    "Một nguồn trạng thái duy nhất kèm cập nhật có điều kiện đảm bảo tại một thời điểm chỉ có một giao dịch chuyển ghế từ trống sang đang giữ. Thời hạn giữ ghế còn giúp thu hồi vé khi hết hạn và xử lý an toàn trường hợp thanh toán muộn."
+    "Trong hệ thống bán vé, điều kiện nào bảo đảm một ghế chỉ được bán cho một đơn khi webhook của lượt giữ trước đến muộn?",
+    "Chỉ chuyển held sang sold nếu đúng mã giữ, chưa hết hạn và cập nhật được đúng một dòng",
+    "Chuyển held sang sold nếu đúng ghế và thời hạn giữ hiện tại còn hiệu lực, bỏ qua mã giữ trong webhook",
+    "Đặt unique trên event ID rồi chuyển ghế sang sold theo mã ghế khi nhận bất kỳ giao dịch thành công nào",
+    "Đọc trạng thái held trước khi gọi cổng rồi ghi sold theo mã ghế khi có kết quả, giữ nguyên quyết định ban đầu",
+    "A đã trả tiền nhưng webhook đến sau khi B mua ghế. SQL có thể ngăn bán trùng dù cổng đã thu cả hai người. Nếu không đổi được dòng nào, đối chiếu giao dịch trước khi bỏ qua webhook trùng hoặc tạo lệnh hoàn có khóa chống lặp cho lượt đã mất ghế."
   ],
   // s13
   "q130": [
@@ -1100,7 +1100,7 @@ const quizData = {
     "Đề nghị dừng toàn bộ tính năng kinh doanh trong một quý để viết lại cả hệ thống theo công nghệ mới mà không đưa ra chỉ số đo lường",
     "Chỉ giải thích về vẻ đẹp của mã nguồn sạch và nhấn mạnh rằng cấu trúc cũ đang khiến đội ngũ kỹ sư cảm thấy chán nản khi bảo trì",
     "Âm thầm cộng thêm thời gian viết lại toàn bộ module cũ vào ước lượng của các đầu việc tính năng nhỏ mà không bàn trước với product",
-    "Product ra quyết định ưu tiên dựa trên rủi ro vận hành và tốc độ ra mắt tính năng. Chia nhỏ công việc cải tạo kèm mốc đo lường và nêu rõ chi phí nếu tiếp tục trì hoãn giúp hai bên tìm được điểm cân bằng hợp lý."
+    "Ước lượng số giờ tiết kiệm mỗi tháng từ tần suất thay đổi và công sức giảm được mỗi lần. Nếu mức tiết kiệm bằng 0, không thể thu hồi chi phí bằng cách này. Có thể đề xuất thử ở phạm vi nhỏ để đo thêm tác động đến rủi ro hoặc tỷ lệ lỗi."
   ],
   "q137": [
     "Khi ứng tuyển vị trí có dùng AWS nhưng bạn mới chỉ thực hành qua bài lab cá nhân chứ chưa vận hành production thật, bạn nên trả lời thế nào?",
@@ -1120,12 +1120,12 @@ const quizData = {
   ],
   // s14
   "q139": [
-    "Một API Node.js phản hồi chậm dù truy vấn cơ sở dữ liệu rất nhanh. Làm sao xác minh chính xác event loop đang bị chặn và tìm ra đoạn mã thủ phạm?",
-    "So độ trễ event loop với p99 API trên từng tiến trình, sau đó lấy CPU profile khi cả hai cùng tăng",
+    "API Node.js phản hồi chậm dù truy vấn DB nhanh. Nên kiểm tra giả thuyết event loop bị chặn như thế nào?",
+    "So độ trễ event loop và p99 API theo tiến trình, đối chiếu CPU profile, GC và giới hạn CPU khi độ trễ tăng",
     "Tăng kích thước connection pool cơ sở dữ liệu lên gấp bốn lần và theo dõi dung lượng RAM trống để kiểm tra xem độ trễ API có giảm hay không",
     "Thêm từ khóa async vào toàn bộ các hàm xử lý nội bộ vì mọi hàm đánh dấu async đều tự động chạy trên luồng nền riêng biệt ngoài event loop",
     "Đặt bộ đếm thời gian console.time quanh các câu SQL rồi đối chiếu nhật ký của reverse proxy Nginx để tìm gói tin bị trễ ở tầng kết nối mạng",
-    "Khi độ trễ event loop và độ trễ p99 của tiến trình tăng trùng nhịp, luồng chính chắc chắn đang bị chiếm dụng bởi tác vụ đồng bộ. Thu thập CPU profile đúng thời điểm nghẽn sẽ chỉ đích danh hàm JavaScript giữ CPU quá lâu."
+    "Độ trễ event loop và p99 API cùng tăng là dấu hiệu cần điều tra. Đối chiếu CPU profile với thời gian GC và tình trạng bị giới hạn CPU. Sau đó thay đổi một yếu tố, chẳng hạn kích thước JSON, rồi đo lại ở cùng mức tải."
   ],
   "q140": [
     "Trong hệ thống Node.js, tình huống nào nên tách tác vụ sang một nhóm worker_threads thay vì xử lý trực tiếp trên event loop?",
@@ -1161,11 +1161,11 @@ const quizData = {
   ],
   "q144": [
     "Khi Kubernetes gửi tín hiệu SIGTERM để thay thế pod API Node.js đang xử lý đơn hàng, trình tự tắt an toàn là gì?",
-    "Đánh dấu hết sẵn sàng, ngừng nhận kết nối mới, chờ request dở xong mới đóng pool DB trước hạn chót",
-    "Đóng pool DB ngay khi nhận SIGTERM, sau đó mới ngừng server HTTP và thoát với mã lỗi không",
-    "Gọi process.exit ngay lập tức để bộ cân bằng tải chuyển các đơn hàng đang chạy sang pod mới",
-    "Ngừng server HTTP, chờ vô thời hạn mọi kết nối keep-alive tự ngắt rồi mới hủy pool DB",
-    "Báo hết sẵn sàng và ngừng nhận kết nối mới giúp load balancer thôi điều phối thêm traffic, trong khi vẫn giữ pool DB mở để các request đang chạy hoàn tất. Đặt hạn chót tắt ngắn hơn thời gian nền tảng cho phép giúp tránh bị ngắt cưỡng bức giữa chừng."
+    "Ngừng nhận traffic, chờ request đang chạy trong hạn cho phép, dành thời gian riêng để đóng pool DB",
+    "Đóng pool DB ngay sau khi báo hết sẵn sàng, rồi đợi các request HTTP đang chạy xử lý xong trước khi thoát",
+    "Ngừng nhận kết nối, đặt timer chỉ để đóng socket HTTP rồi chờ pool DB đóng xong mà không đặt thời hạn",
+    "Gọi process.exit ngay khi nhận SIGTERM để bộ cân bằng tải chuyển các request đang xử lý sang pod mới",
+    "Khi nhận SIGTERM, báo hết sẵn sàng và ngừng nhận kết nối mới. Giữ pool DB cho request đang chạy. Timer ép đóng kết nối HTTP chỉ giới hạn bước chờ HTTP, nên cần dành riêng thời gian đóng pool trong tổng thời gian nền tảng cho phép."
   ],
   "q145": [
     "Khi thêm trạng thái hoàn tiền mới vào quy trình thanh toán TypeScript, làm sao ép trình biên dịch báo lỗi ngay tại các hàm switch chưa xử lý trạng thái này?",
@@ -1248,12 +1248,12 @@ const quizData = {
     "Vòng phụ thuộc thường xuất phát từ việc hai service miền cùng ôm vai trò điều phối quy trình chung. Đưa trình tự checkout lên một CheckoutService điều phối giúp OrdersService và BillingService tách bạch và chỉ lo nghiệp vụ riêng."
   ],
   "q155": [
-    "DTO NestJS có trường items: LineDto[] và đã bật ValidationPipe, nhưng request gửi mảng chứa phần tử có quantity âm vẫn đi qua hợp lệ. Cần bổ sung decorator nào lên thuộc tính items?",
-    "Gắn @ValidateNested({ each: true }) kết hợp @Type(() => LineDto) của class-transformer",
-    "Gắn @IsArray() kèm @Transform(({ value }) => Number(value)) trên thuộc tính items",
-    "Bật tùy chọn forbidNonWhitelisted trong ValidationPipe để tự động kiểm tra phần tử mảng",
-    "Đổi khai báo kiểu TypeScript từ LineDto[] sang Array<LineDto> để reflect-metadata nhận diện",
-    "Ở runtime, kiểu LineDto[] chỉ cung cấp thông tin về lớp Array chứ không biết kiểu phần tử bên trong. Cần @Type để khởi tạo đúng lớp LineDto cho từng phần tử và @ValidateNested để kiểm tra các trường lồng bên trong."
+    "Trong NestJS, lines: LineDto[] đã có @IsArray() và @ArrayNotEmpty(). LineDto.quantity có @IsInt() và @Min(1). Khi dùng ValidationPipe, cần thêm gì để từ chối cả số lượng âm lẫn mảng lồng như [[]]?",
+    "@Type(() => LineDto), @ValidateNested({ each: true }) và @IsObject({ each: true })",
+    "@Type(() => LineDto) và @ValidateNested({ each: true }), giữ nguyên kiểm tra mảng ngoài",
+    "@Type(() => LineDto) và @IsObject({ each: true }), bật transform để tự kiểm tra quantity",
+    "@ValidateNested({ each: true }) và @ArrayNotEmpty(), chỉ dựa vào kiểu LineDto[] để tạo DTO",
+    "@Type tạo LineDto cho dữ liệu nhận vào. @ValidateNested chạy các rule của LineDto và hỗ trợ cả mảng nhiều chiều. @IsObject({ each: true }) yêu cầu từng phần tử trực tiếp của lines là object, nên loại được cả trường hợp lines chứa một mảng rỗng."
   ],
   "q156": [
     "Một controller NestJS gắn metadata quyền mặc định ở cấp class, nhưng một route bên trong cần ghi đè bằng danh sách quyền riêng. Cách đọc Reflector nào trong guard bảo đảm quyền ở route được ưu tiên?",
@@ -1261,7 +1261,7 @@ const quizData = {
     "Gọi reflector.getAllAndMerge với mảng đích truyền context.getClass() trước context.getHandler()",
     "Gọi reflector.get chỉ truyền context.getClass() vì NestJS tự gộp metadata của handler vào class",
     "Gọi reflector.getAllAndOverride với mảng đích truyền context.getClass() trước context.getHandler()",
-    "Phương thức getAllAndOverride trả về metadata đầu tiên khác rỗng tìm thấy theo thứ tự mảng truyền vào. Đặt context.getHandler() trước context.getClass() giúp quyền khai báo ở cấp route thay thế được mức mặc định của controller."
+    "getAllAndOverride trả về giá trị đầu tiên khác undefined theo thứ tự đã truyền. Khi handler đứng trước class, cả danh sách rỗng [] ở handler cũng ghi đè quyền mặc định. Guard cần quy định rõ cách xử lý trường hợp này."
   ],
   "q157": [
     "Interceptor đo thời gian xử lý trong NestJS ghi log ở callback tap(next) nên mọi request ném HttpException đều không có log thời gian. Cần đổi sang toán tử RxJS nào?",

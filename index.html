@@ -179,7 +179,7 @@ $b['item']-&gt;qty = 2;
 echo $a['total'], '/', $a['item']-&gt;qty; // 10/2
 $b['item'] = clone $a['item'];
 $b['item']-&gt;qty = 3; // $a vẫn là 2</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Phân biệt gán object với toán tử tham chiếu &amp;. Gán lại biến ở một bên không thay biến bên kia.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử $x = 1 rồi tạo $a = [&amp;$x]. Dù truyền $a theo giá trị, phép gán vào phần tử 0 trong hàm vẫn đổi $x vì phần tử này là tham chiếu. Với object, gán lại biến ở một bên không thay biến bên kia.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hiểu sao chép và tham chiếu giúp gỡ lỗi khi hàm thay đổi dữ liệu đầu vào. <span>Tham khảo · <a href="https://www.php.net/manual/en/langref.php" target="_blank" rel="noopener noreferrer">PHP Manual ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 7" id="q7"><details><summary><span class="tier">P0</span><small>007</small>Xử lý lỗi bằng Exception hay Throwable?</summary><div class="solution">
@@ -199,8 +199,8 @@ $b['item']-&gt;qty = 3; // $a vẫn là 2</code></pre></div>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Phải xác định lỗi nào có thể xử lý và lỗi nào cần ghi nhận ở biên ứng dụng. <span>Tham khảo · <a href="https://www.php.net/manual/en/langref.php" target="_blank" rel="noopener noreferrer">PHP Manual ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 8" id="q8"><details><summary><span class="tier">P1</span><small>008</small>Đọc CSV vài triệu dòng thế nào?</summary><div class="solution">
-<p class="short">Dùng fgetcsv và generator yield từng dòng, kiểm tra rồi ghi theo lô. Giới hạn kích thước lô, đo peak memory và lưu checkpoint sau commit để chạy tiếp. Tránh gom iterator lại thành mảng.</p>
-<p>Generator chỉ giữ dòng đang đọc. Giới hạn kích thước từng dòng và xác định cách xử lý dòng trống hoặc header trước khi nhập. Tôi gom tối đa 500 dòng trước khi ghi rồi bỏ mảng cũ. Mỗi lô cần khóa nhận diện để chạy lại sau sự cố. File có trường chứa xuống dòng phải được đọc bằng trình phân tích CSV.</p>
+<p class="short">Dùng fgetcsv và generator yield từng dòng, kiểm tra rồi ghi theo lô. Giới hạn kích thước lô, đo peak memory và lưu checkpoint cùng transaction với dữ liệu. Tránh gom iterator lại thành mảng.</p>
+<p>Với file cố định, tôi đếm bản ghi CSV vì một trường có thể chứa nhiều dòng. Nếu lưu checkpoint riêng sau commit, worker có thể chết ở giữa và đọc lại cả lô. Khi đó cần chống ghi trùng theo mã file và số thứ tự bản ghi. Giới hạn kích thước bản ghi và thống nhất cách xử lý header, dòng trống trước khi nhập.</p>
 <div class="example"><div class="lang"><b>PHP</b><button class="copy" type="button" aria-label="Sao chép mã câu 8">Sao chép</button></div>
 <pre tabindex="0"><code>function csvRows(string $file): Generator {
     $h = fopen($file, 'rb');
@@ -209,13 +209,20 @@ $b['item']-&gt;qty = 3; // $a vẫn là 2</code></pre></div>
         while (($row = fgetcsv($h, 0, ',', '"', '')) !== false) yield $row;
     } finally { fclose($h); }
 }
+$file = 'orders.csv'; // file cố định, không có header
+$last = checkpoint($file);
 $batch = [];
-foreach (csvRows('orders.csv') as $row) {
+foreach (csvRows($file) as $index =&gt; $row) {
+    $record = $index + 1;
+    if ($record &lt;= $last) continue;
     $batch[] = $row;
-    if (count($batch) === 500) { saveBatch($batch); $batch = []; }
+    if (count($batch) === 500) {
+        saveBatch($file, $batch, $record);
+        $batch = [];
+    }
 }
-if ($batch) saveBatch($batch);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> saveBatch là hàm ứng dụng. Thử 501 dòng để kiểm tra lô cuối và theo dõi memory_get_peak_usage(true).</p>
+if ($batch) saveBatch($file, $batch, $record);</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Giả sử mỗi file có một worker. Hai hàm do ứng dụng cung cấp gồm checkpoint (trả 0 khi bắt đầu) và saveBatch (ghi dữ liệu cùng số bản ghi cuối trong một transaction). Thử dừng sau lô 500 của file 501 bản ghi, chạy lại và kiểm tra chỉ thêm bản ghi 501. Ví dụ đọc lại từ đầu để bỏ qua phần đã xử lý.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Xử lý theo luồng đặc biệt hữu ích cho tác vụ nhập dữ liệu vượt giới hạn bộ nhớ. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/9e89a9a4-47e5-4d5f-bd9b-f862de81bb8c" target="_blank" rel="noopener noreferrer">JD Canawan ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 9" id="q9"><details><summary><span class="tier">P0</span><small>009</small>Composer install và update khác nhau ở CI ra sao?</summary><div class="solution">
@@ -243,7 +250,7 @@ function traced(ResponseInterface $res, LoggerInterface $log, string $id): Respo
     $log-&gt;info('Request {id}', ['id' =&gt; $id]);
     return $res-&gt;withHeader('X-Request-ID', $id);
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Gọi withHeader rồi trả $res gốc sẽ mất header. Viết test kiểm tra cả hai đối tượng.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Nếu trả $res gốc, header vẫn giữ giá trị cũ hoặc vẫn vắng mặt. Thử với response đã có sẵn X-Request-ID. Tính bất biến của HTTP message không ngăn việc thay đổi nội dung stream bên trong.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Biết vai trò từng PSR giúp tích hợp thư viện và đọc mã ngoài Laravel. <span>Tham khảo · <a href="https://www.php-fig.org/psr/" target="_blank" rel="noopener noreferrer">PHP-FIG ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 11" id="q11"><details><summary><span class="tier">P1</span><small>011</small>PHP-FPM hết worker dù CPU thấp, kiểm tra gì?</summary><div class="solution">
@@ -375,7 +382,7 @@ echo feeFor('courier')(3); // 21000</code></pre></div>
         Log::info('http', ['ms' =&gt; (hrtime(true) - $start) / 1e6]);
     }
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Đây là thời gian phần xử lý phía sau middleware. Độ trễ tại load balancer và khi truyền dữ liệu cho client nằm ngoài phép đo.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Đồng hồ chỉ đo từ khi vào middleware đến lúc $next trả Response hoặc ném lỗi. Với response dạng stream, việc gửi body còn diễn ra sau đó. Thời gian chờ ở load balancer cũng nằm ngoài phép đo.</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Biết đường đi của request giúp đặt logic đúng chỗ và khoanh vùng lỗi Laravel. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://github.com/Sabbir-Hossain12/PHP-LARAVEL-Interview-questions" target="_blank" rel="noopener noreferrer">Bộ câu hỏi PHP/Laravel ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 20" id="q20"><details><summary><span class="tier">P1</span><small>020</small>register và boot trong service provider khác nhau gì?</summary><div class="solution">
@@ -481,17 +488,18 @@ if ($end !== null) {
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 28" id="q28"><details><summary><span class="tier">P0</span><small>028</small>ShouldBeUnique có đủ để ngăn thu tiền hai lần?</summary><div class="solution">
 <p class="short">Khóa cache hạn chế dispatch trùng trong phạm vi nhất định. Cần thêm khóa nghiệp vụ duy nhất, idempotency key tại cổng và đối soát kết quả khi timeout.</p>
-<p>Máy chủ tạo mã lần thu và lưu bền vững trước lần gọi đầu. Mọi lần thử lại của cùng thao tác dùng lại mã đó, kể cả sau khi worker khởi động lại. Nếu mất response sau khi cổng đã ghi nợ, lần retry dùng lại khóa, tra cứu giao dịch và cập nhật bản ghi cũ. Một lần mua mới phải có khóa riêng.</p>
+<p>Máy chủ tạo mã lần thu và lưu bền vững trước lần gọi đầu. Mọi lần thử lại của cùng thao tác dùng lại mã đó, kể cả sau khi worker khởi động lại. Nếu mất response sau khi cổng đã ghi nợ, lần retry dùng lại khóa, tra cứu giao dịch và cập nhật bản ghi cũ. Nếu cổng đã thu nhưng lưu mã giao dịch thất bại, job phải báo lỗi để hệ thống đối soát theo khóa cũ. Một lần mua mới phải có khóa riêng.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 28">Sao chép</button></div>
 <pre tabindex="0"><code>// payments.attempt_key có UNIQUE. Cổng phải hỗ trợ idempotency.
 $key = "charge:$orderId:$attemptId";
 $p = Payment::firstOrCreate(['attempt_key' =&gt; $key], ['amount' =&gt; $amount]);
+if (!$p-&gt;exists) throw new RuntimeException('Chưa lưu được lần thu');
 if ($p-&gt;amount !== $amount) throw new LogicException('Sai số tiền');
-if (!$p-&gt;provider_id) {
-    $tx = $gateway-&gt;charge($amount, $key);
-    $p-&gt;update(['provider_id' =&gt; $tx]);
+if ($p-&gt;provider_id === null) {
+    $p-&gt;provider_id = $gateway-&gt;charge($amount, $key);
+    if (!$p-&gt;save()) throw new RuntimeException('Cần đối soát lần thu');
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Giả sử amount được cast về int và đơn đã được khóa để chỉ có một lần thu đang hoạt động. Thả khóa DB trước cuộc gọi mạng. Hai worker vẫn có thể gọi ra ngoài, nên khóa unique nội bộ chưa đủ. Kiểm tra hạn giữ key của nhà cung cấp.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Giả sử amount được cast về int và đơn đã được khóa để chỉ có một lần thu đang hoạt động. Ví dụ dùng autocommit. Trước khi gọi mạng, phải commit bản ghi lần thu và thả khóa DB. Hai worker vẫn có thể gọi cổng cùng lúc nên cần dùng chung khóa tại cổng. Thử cho observer trả false ở creating rồi ở updating. Lần đầu phải dừng trước khi gọi cổng. Lần sau phải đối soát theo khóa cũ, nhất là khi sắp hết hạn giữ khóa tại cổng.</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Phải bảo vệ tác dụng phụ như thu tiền cả khi job chạy lại sau sự cố. <span>Tham khảo · <a href="https://laravel.com/docs/12.x/queues" target="_blank" rel="noopener noreferrer">Laravel Queues ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 29" id="q29"><details><summary><span class="tier">P0</span><small>029</small>Queue cứ chạy lại cùng job, điều tra gì?</summary><div class="solution">
@@ -711,7 +719,7 @@ GROUP BY o.id;</code></pre></div>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 45" id="q45"><details><summary><span class="tier">P1</span><small>045</small>Vì sao có index vẫn full scan?</summary><div class="solution">
 <p class="short">Nếu điều kiện lấy phần lớn bảng, scan có thể rẻ hơn. Kiểm tra thống kê, ép kiểu, hàm trên cột và LIKE có wildcard đầu. Thử đổi DATE(created_at) sang khoảng nửa mở.</p>
-<p>Dùng hàm DATE trên cột thường làm index B-tree thông thường khó phục vụ range scan. Chuyển sang hai biên cố định để DB dùng thứ tự gốc. Khoảng nửa mở bao phủ cả phần giây lẻ và không đếm lặp giữa hai ngày.</p>
+<p>DATE(created_at) thường cản range scan trên index của cột gốc. Nếu index chứa đủ cột cần đọc, MySQL vẫn có thể quét toàn bộ index (type=index) thay vì quét bảng (type=ALL). Chuyển sang hai biên cố định để DB dùng thứ tự gốc. Khoảng nửa mở bao phủ cả phần giây lẻ và không đếm lặp giữa hai ngày.</p>
 <div class="example"><div class="lang"><b>SQL · MySQL</b><button class="copy" type="button" aria-label="Sao chép mã câu 45">Sao chép</button></div>
 <pre tabindex="0"><code>EXPLAIN SELECT id FROM orders
 WHERE DATE(created_at) = '2026-01-01';
@@ -949,12 +957,13 @@ return new OrderResource($order);</code></pre></div>
 <p>Webhook có thể đến nhiều lần và sai thứ tự. Tôi dùng SDK của nhà cung cấp xác minh trên body gốc, lưu vào inbox có unique theo provider và ID sự kiện, rồi xác nhận. Worker đọc inbox theo lịch nên sự cố ngay sau commit không làm mất việc.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 63">Sao chép</button></div>
 <pre tabindex="0"><code>$event = $verifier-&gt;verify($request-&gt;getContent(), $request-&gt;headers-&gt;all());
-WebhookInbox::firstOrCreate(
+$row = WebhookInbox::firstOrCreate(
     ['provider' =&gt; 'payments', 'event_id' =&gt; $event-&gt;id],
     ['state' =&gt; 'received', 'payload' =&gt; $event-&gt;sanitizedPayload()]
 );
+if (!$row-&gt;exists) throw new RuntimeException('Chưa lưu được webhook');
 return response()-&gt;noContent();</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> verifier là adapter theo đúng giao thức nhà cung cấp. Nếu xác minh lỗi phải dừng trước khi lưu. Test phát lại và sự kiện cũ tới sau khi đã hoàn tiền.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Ví dụ dùng autocommit. Nếu có transaction bao ngoài, chỉ trả 2xx sau commit. Thử chữ ký sai, observer hủy tạo bản ghi, webhook trùng và sự kiện cũ đến sau khi hoàn tiền. Khi lưu thất bại, trả lỗi 5xx để nhà cung cấp có thể gửi lại.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Ưu tiên khi tích hợp thanh toán vì phải xác thực nguồn gửi và xử lý webhook lặp. <span>Tham khảo · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/9e89a9a4-47e5-4d5f-bd9b-f862de81bb8c" target="_blank" rel="noopener noreferrer">JD Canawan ↗</a> · <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener noreferrer">OWASP API Security ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 64" id="q64"><details><summary><span class="tier">P1</span><small>064</small>Thiết kế upload file riêng tư thế nào?</summary><div class="solution">
@@ -1204,7 +1213,7 @@ const display = computed(() =&gt; vnd.format(props.amount))
 <section data-topic="s8"><header><div><h2>Kiểm thử và chất lượng mã</h2>PHPUnit · Pest · Vue Test Utils · Git · <a href="https://laravel.com/docs/12.x/testing">Laravel testing ↗</a></div><strong></strong></header>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 81" id="q81"><details><summary><span class="tier">P0</span><small>081</small>Chọn unit, integration, feature hay E2E cho checkout?</summary><div class="solution">
 <p class="short">Unit cho tính giá, integration cho ràng buộc và transaction, feature cho hợp đồng HTTP cùng policy, E2E cho hành trình mua chính. Chọn theo loại lỗi cần bắt và chi phí chạy.</p>
-<p>Tôi đặt phần lớn tổ hợp giảm giá và thuế ở unit test. Feature test dùng HTTP thật trong ứng dụng để kiểm tra validation, authorization và DB cùng lúc. Chỉ cần một số E2E xác nhận trình duyệt hoàn tất các bước chính.</p>
+<p>Tôi đặt phần lớn tổ hợp giảm giá và thuế ở unit test. Trong feature test, postJson mô phỏng request ngay trong tiến trình kiểm thử và chạy qua HTTP kernel của Laravel để kiểm tra validation, phân quyền và DB. Cần kiểm thử riêng đường đi qua Nginx, TLS hoặc proxy. Chỉ cần một số E2E xác nhận trình duyệt hoàn tất các bước chính.</p>
 <div class="example"><div class="lang"><b>PHP · PHPUnit + Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 81">Sao chép</button></div>
 <pre tabindex="0"><code>public function test_empty_cart_is_rejected(): void
 {
@@ -1378,30 +1387,31 @@ if ($value === null) {
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 93" id="q93"><details><summary><span class="tier">P1</span><small>093</small>Thiết kế rate limiter đa máy thế nào?</summary><div class="solution">
 <p class="short">Chọn khóa theo tài khoản và route, bổ sung IP khi cần. Token bucket cho phép một đợt tăng tải ngắn có giới hạn, sau đó chỉ nhận thêm theo tốc độ nạp token. Thực hiện cập nhật nguyên tử ở kho chung, trả 429 kèm Retry-After và chọn cách xử lý khi kho lỗi.</p>
-<p>Ví dụ dùng bộ đếm giới hạn theo cửa sổ cho chức năng xuất báo cáo. Nếu cần nạp lại đều và cho phép burst, dùng token bucket gồm số token còn lại và thời điểm cập nhật. Khi chạy đa máy, thao tác tính và trừ token phải nguyên tử ở Redis.</p>
+<p>Ví dụ giới hạn số lần xuất báo cáo theo cửa sổ một phút, phù hợp khi chấp nhận vượt nhẹ lúc nhiều request đến cùng lúc. Nếu cần nạp lại đều và cho phép burst, dùng token bucket gồm số token còn lại và thời điểm cập nhật. Khi chạy đa máy, thao tác tính và trừ token phải nguyên tử ở Redis.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 93">Sao chép</button></div>
 <pre tabindex="0"><code>RateLimiter::for('exports', function (Request $request) {
     return Limit::perMinute(5)-&gt;by('export:'.$request-&gt;user()-&gt;id);
 });
 Route::post('/exports', ExportController::class)
     -&gt;middleware(['auth:sanctum', 'throttle:exports']);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Đây là giới hạn theo phút, không mô phỏng token bucket. Cấu hình Redis dùng chung và thử gửi đồng thời qua hai instance. Kiểm tra chính xác giới hạn ở biên cửa sổ.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Sau 4 lượt, gửi đồng thời 2 request qua hai máy. Nếu cả hai kiểm tra trước khi tăng bộ đếm, hệ thống có thể chấp nhận cả 6 lượt. Để giữ đúng trần 5 lượt mỗi cửa sổ, gộp kiểm tra và ghi nhận lượt vào một thao tác nguyên tử trên kho chung. Chỉ tiếp tục khi thao tác đó cấp lượt.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Giới hạn lưu lượng trên nhiều máy cần trạng thái dùng chung và thao tác nguyên tử. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener noreferrer">OWASP API Security ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 94" id="q94"><details><summary><span class="tier">P1</span><small>094</small>Vì sao outbox vẫn có sự kiện trùng?</summary><div class="solution">
 <p class="short">Ghi đơn và outbox trong cùng transaction. Publisher có thể chết sau publish trước đánh dấu đã gửi. Consumer lưu event ID unique cùng transaction cập nhật nghiệp vụ. Theo dõi tuổi sự kiện chưa gửi.</p>
-<p>Publisher có thể gửi thành công rồi chết trước khi đánh dấu outbox. Tôi xử lý ở phía nhận bằng bảng inbox có unique theo consumer và event ID. Nếu đã xử lý thì kết thúc bình thường. Chỉ xác nhận message sau commit.</p>
+<p>Publisher có thể gửi thành công rồi chết trước khi đánh dấu outbox. Tôi xử lý ở phía nhận bằng bảng inbox có unique theo consumer và event ID. Nếu observer hủy tạo bản ghi, model trả về có thể có cả exists và wasRecentlyCreated bằng false. Chỉ bỏ qua khi đã có bản ghi xác nhận xử lý thành công. Chỉ xác nhận message sau commit.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 94">Sao chép</button></div>
 <pre tabindex="0"><code>DB::transaction(function () use ($event) {
     $receipt = Inbox::firstOrCreate([
         'consumer' =&gt; 'sales', 'event_id' =&gt; $event-&gt;id,
     ]);
+    if (!$receipt-&gt;exists) throw new RuntimeException('Chưa lưu được dấu nhận');
     if (!$receipt-&gt;wasRecentlyCreated) return;
     $updated = SalesTotal::whereKey($event-&gt;shopId)
         -&gt;increment('amount_cents', $event-&gt;amount);
     if ($updated !== 1) throw new RuntimeException('Không cập nhật được tổng');
 });</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Giả sử amount là số dương. Nếu thiếu dòng tổng, phải rollback cả dấu nhận event để lần thử sau còn xử lý được. Chỉ xác nhận message sau commit hoặc khi biết event đã hoàn tất. Thử phát cùng event hai lần. Nếu tác dụng phụ là HTTP bên ngoài, transaction này không thể rollback phía đối tác.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Giả sử amount là số dương. Nếu thiếu dòng tổng, phải rollback cả dấu nhận event để lần thử sau còn xử lý được. Chỉ xác nhận message sau commit hoặc khi biết event đã hoàn tất. Thử hủy lần ghi inbox đầu tiên rồi phát lại cùng event hai lần. Tổng chỉ được tăng một lần. Nếu tác dụng phụ là HTTP bên ngoài, transaction này không thể rollback phía đối tác.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Khi ghi dữ liệu và phát sự kiện qua hai hệ thống, cần tính đến việc giao trùng. <span>Tham khảo · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener noreferrer">AWS Outbox ↗</a> · <a href="https://laravel.com/docs/12.x/queues" target="_blank" rel="noopener noreferrer">Laravel Queues ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 95" id="q95"><details><summary><span class="tier">P1</span><small>095</small>Thanh toán thành công nhưng kho hết hàng thì sao?</summary><div class="solution">
@@ -1445,7 +1455,7 @@ ORDER BY writes_per_hour DESC LIMIT 10;</code></pre></div>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 98" id="q98"><details><summary><span class="tier">P1</span><small>098</small>Thiết kế xuất báo cáo lớn có thể tải lại?</summary><div class="solution">
 <p class="short">POST tạo job trả 202 kèm ID. Chốt mốc dữ liệu, đọc theo lô và stream vào kho riêng tư. Lưu trạng thái, cho polling, kiểm tra quyền khi tải, tự xóa file hết hạn và giới hạn job theo tenant.</p>
-<p>Tôi tạo bản ghi báo cáo và trả ID ngay. Worker nhận ID, ghi ra object tạm rồi chỉ công bố đường dẫn khi hoàn thành. Lưu mốc ID tối đa để giới hạn bản ghi mới. Nếu cần snapshot lịch sử chính xác phải xử lý cả dòng cũ bị cập nhật.</p>
+<p>Tôi tạo bản ghi báo cáo và trả ID ngay. Worker nhận ID, ghi ra object tạm rồi chỉ công bố đường dẫn khi hoàn thành. max_id chỉ giới hạn phạm vi ID. Một đơn cũ vẫn có thể đổi trạng thái giữa hai lô. Nếu báo cáo phải phản ánh đúng thời điểm yêu cầu, cần lưu snapshot tại thời điểm đó hoặc truy vấn dữ liệu có phiên bản theo mốc đã chốt.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 98">Sao chép</button></div>
 <pre tabindex="0"><code>$report = Report::create([
     'user_id' =&gt; $user-&gt;id, 'state' =&gt; 'queued',
@@ -1569,7 +1579,7 @@ UPDATE customers SET display_name = name
 WHERE id BETWEEN 1 AND 1000 AND display_name IS NULL;
 SELECT COUNT(*) AS mismatches FROM customers
 WHERE NOT (display_name &lt;=&gt; name);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Toán tử &lt;=&gt; của MySQL so được cả NULL. Thử DDL trên bản sao đủ lớn để đánh giá khóa và dung lượng. Chưa bỏ cột name ở lần phát hành này.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Toán tử &lt;=&gt; của MySQL so được cả NULL. Ngay cả online DDL cũng có thể chờ metadata lock khi transaction khác còn mở. Kiểm tra thuật toán DDL và thử với transaction chạy lâu trên bản sao đủ lớn trước khi triển khai. Chưa bỏ cột name ở lần phát hành này.</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Thay schema khi hai phiên bản mã cùng chạy có thể làm gián đoạn cả hệ thống. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021" target="_blank" rel="noopener noreferrer">JD WAO ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 105" id="q105"><details><summary><span class="tier">P0</span><small>105</small>Rollback ứng dụng sau migration có đủ không?</summary><div class="solution">
@@ -1585,8 +1595,8 @@ GROUP BY status;</code></pre></div>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Phải dự trù cách khôi phục dữ liệu khi quay lại mã cũ sau thay đổi schema. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021" target="_blank" rel="noopener noreferrer">JD WAO ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 106" id="q106"><details><summary><span class="tier">P1</span><small>106</small>Blue-green, canary và rolling update chọn thế nào?</summary><div class="solution">
-<p class="short">Blue-green chuyển giữa hai môi trường và cần tài nguyên dự phòng. Canary đưa một phần nhỏ traffic sang bản mới rồi so lỗi và p95. Rolling thay dần instance, đòi hỏi hai phiên bản cùng hoạt động được.</p>
-<p>Với canary tôi tách metric theo phiên bản, chỉ tăng traffic sau khi có đủ mẫu. Ví dụ đặt điều kiện dừng khi lỗi vượt 1% hoặc p95 tăng hơn 20% so với nhóm đối chứng. Đây là ngưỡng minh họa phải điều chỉnh theo SLO và lưu lượng.</p>
+<p class="short">Blue-green chuyển giữa hai môi trường và cần tài nguyên dự phòng. Canary đưa một phần nhỏ traffic sang bản mới rồi so tỷ lệ lỗi và độ trễ p95 với bản ổn định. Rolling thay dần instance, đòi hỏi hai phiên bản cùng hoạt động được.</p>
+<p>Với canary tôi tách metric theo phiên bản, chỉ tăng traffic sau khi có đủ mẫu. Ví dụ đặt điều kiện dừng khi tỷ lệ lỗi vượt 1% hoặc độ trễ p95 tăng hơn 20% so với nhóm đối chứng. Đây là ngưỡng minh họa phải điều chỉnh theo SLO và lưu lượng.</p>
 <div class="example"><div class="lang"><b>JavaScript</b><button class="copy" type="button" aria-label="Sao chép mã câu 106">Sao chép</button></div>
 <pre tabindex="0"><code>function rollout(next, stable) {
   if (Math.min(next.requests, stable.requests) &lt; 1000) return 'wait'
@@ -1698,7 +1708,7 @@ echo "$remaining / $budget"; // 500 / 2000</code></pre></div>
   --filters "Name=vpc-id,Values=$VPC_ID" \
   --query 'RouteTables[].{Id:RouteTableId,Subnets:Associations[].SubnetId,Main:Associations[].Main,Routes:Routes}' \
   --output json</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Subnet không gán tường minh dùng bảng main. Kiểm tra đích 0.0.0.0/0, phân biệt igw với NAT và xem riêng IPv6 nếu bật dual stack.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Subnet không gán tường minh dùng bảng main. Kiểm tra route trực tiếp tới Internet Gateway. Đích IPv4 thường là 0.0.0.0/0 nhưng có thể là dải hẹp hơn. Phân biệt với route qua NAT và kiểm tra riêng IPv6 khi bật dual stack.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Đào sâu định tuyến subnet khi phải thiết kế mạng cloud hoặc trực tiếp quản lý VPC. <span>Tham khảo · <a href="https://aws.amazon.com/architecture/well-architected/" target="_blank" rel="noopener noreferrer">AWS Well-Architected ↗</a> · <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021" target="_blank" rel="noopener noreferrer">JD WAO ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 114" id="q114"><details><summary><span class="tier">P2</span><small>114</small>RDS Multi-AZ có thay read replica không?</summary><div class="solution">
@@ -1712,7 +1722,7 @@ echo "$remaining / $budget"; // 500 / 2000</code></pre></div>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Khác biệt giữa các chế độ RDS cần cho dự án dùng AWS. Nguyên lý replica nằm ở câu 052. <span>Tham khảo · <a href="https://aws.amazon.com/architecture/well-architected/" target="_blank" rel="noopener noreferrer">AWS Well-Architected ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 115" id="q115"><details><summary><span class="tier">P2</span><small>115</small>Cho trình duyệt upload trực tiếp S3 thế nào?</summary><div class="solution">
-<p class="short">Backend kiểm tra quyền và chọn key, phát presigned URL ngắn hạn. Cấu hình CORS cụ thể, xác minh object sau upload trước khi công bố. URL có thể được dùng lại tới khi hết hạn.</p>
+<p class="short">Backend kiểm tra quyền và chọn key, phát presigned URL ngắn hạn. Giới hạn origin qua CORS, kiểm tra dung lượng và nội dung trong vùng cách ly rồi chỉ công bố phiên bản đã duyệt. URL có thể được dùng lại tới khi hết hạn.</p>
 <p>Tôi xác minh quyền upload trước rồi cấp URL chỉ cho một object do server đặt tên. Trình duyệt gửi PUT trực tiếp với các header đã ký. URL là quyền tạm thời nên đặt hạn ngắn và không ghi log URL đầy đủ.</p>
 <div class="example"><div class="lang"><b>PHP · AWS SDK v3</b><button class="copy" type="button" aria-label="Sao chép mã câu 115">Sao chép</button></div>
 <pre tabindex="0"><code>$key = 'pending/'.$tenantId.'/'.bin2hex(random_bytes(16)).'.pdf';
@@ -1722,7 +1732,7 @@ $command = $s3-&gt;getCommand('PutObject', [
 ]);
 $signed = $s3-&gt;createPresignedRequest($command, '+5 minutes');
 return ['url' =&gt; (string) $signed-&gt;getUri(), 'key' =&gt; $key];</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Content-Type không chứng minh nội dung an toàn. Kiểm tra dung lượng và nội dung, chỉ công bố phiên bản đã kiểm tra. Nếu cần giới hạn kích thước ngay khi nhận, xem POST policy.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Content-Type không chứng minh nội dung an toàn. Thử PUT lại cùng key sau khi quét. Nếu bật versioning, quét và phục vụ đúng VersionId đã duyệt. Cách khác là lưu bản sao riêng ngoài phạm vi ghi của URL, quét bản sao đó rồi mới cho tải. Nếu cần giới hạn kích thước ngay khi nhận, xem POST policy.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Cơ chế ủy quyền tải thẳng lên S3 phù hợp dự án dùng kho đối tượng và tệp lớn. <span>Tham khảo · <a href="https://aws.amazon.com/architecture/well-architected/" target="_blank" rel="noopener noreferrer">AWS Well-Architected ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 116" id="q116"><details><summary><span class="tier">P1</span><small>116</small>SQS giao trùng hoặc worker chết giữa chừng thì sao?</summary><div class="solution">
@@ -1974,12 +1984,12 @@ export function useSearch(term, load, delay = 250) {
   }, { immediate: true })
   return { data, loading, error, retry: () =&gt; attempt.value++ }
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Test gõ nhanh chỉ gọi load một lần, phản hồi đảo thứ tự, xóa trắng khi đang tải và retry sau lỗi. Hàm load phải kiểm tra response.ok nếu dùng fetch.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Gõ liên tiếp trong khoảng debounce thì load chỉ chạy một lần. Sau đó cho A và AB đều được gửi, để load bỏ qua tín hiệu hủy và cho A hoàn tất sau AB. Nhờ cờ live, chỉ AB được cập nhật giao diện. Thử cả xóa trắng khi đang tải và retry sau lỗi. Hàm load phải kiểm tra response.ok nếu dùng fetch.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Bài thực hành composable dành cho vị trí phải viết và kiểm thử Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener noreferrer">MDN Promise ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 129" id="q129"><details><summary><span class="tier">P0</span><small>129</small>45 phút · Thiết kế bán vé cho 10.000 người cùng chọn ghế?</summary><div class="solution">
 <p class="short">Chốt thời hạn giữ ghế, duy trì một trạng thái có thẩm quyền cho từng ghế và cập nhật có điều kiện. Xử lý hết hạn, thanh toán muộn, webhook trùng và sự kiện quá tải. Tự vẽ luồng thất bại bên cạnh luồng thành công.</p>
-<p>Mỗi ghế của suất diễn có một dòng với khóa chính (show_id, seat_id). Chỉ request thay đổi được đúng một dòng mới giành quyền giữ ghế. Thời hạn lấy từ đồng hồ DB. Khi nhận thanh toán, cập nhật có điều kiện với mã giữ ghế duy nhất để không bán nhầm ghế vừa được người khác giữ.</p>
+<p>Mỗi ghế của suất diễn có một dòng với khóa chính (show_id, seat_id). Chỉ request thay đổi được đúng một dòng mới giành quyền giữ ghế. Thời hạn lấy từ đồng hồ DB. Chỉ chuyển ghế sang sold khi ghế còn ở trạng thái held, đúng mã giữ và chưa hết hạn. Điều kiện này ngăn bán trùng ghế nhưng cổng vẫn có thể đã thu tiền hai người.</p>
 <div class="example"><div class="lang"><b>SQL · MySQL</b><button class="copy" type="button" aria-label="Sao chép mã câu 129">Sao chép</button></div>
 <pre tabindex="0"><code>-- Dùng tham số bind từ ứng dụng, mỗi bước là một giao dịch ngắn
 UPDATE seats
@@ -1992,7 +2002,7 @@ AND (state='free' OR (state='held' AND expires_at &lt;= UTC_TIMESTAMP()));
 UPDATE seats SET state='sold', order_id=:order_id
 WHERE show_id=:show AND seat_id=:seat
   AND state='held' AND hold_token=:token AND expires_at &gt; UTC_TIMESTAMP();</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Không giữ transaction trong năm phút. Nếu lệnh hai không đổi dòng, phân biệt webhook trùng với thanh toán muộn trước khi hoàn tiền. Dùng hàng đợi chờ và giới hạn tải để bảo vệ DB.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> A đã trả tiền nhưng webhook đến sau khi B giữ và mua ghế. Nếu lệnh thứ hai không đổi dòng, đối chiếu mã giao dịch. Bỏ qua thông báo lặp của giao dịch đã xử lý. Nếu đã thu tiền của A và A mất ghế, tạo lệnh hoàn có khóa chống trùng như câu 95. Không giữ transaction suốt năm phút. Dùng hàng đợi chờ và giới hạn tải để bảo vệ DB.</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Bài giữ ghế kiểm tra khả năng bảo đảm chỉ một người mua thành công khi có tranh chấp. <span>Tham khảo · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html" target="_blank" rel="noopener noreferrer">MySQL InnoDB ↗</a> · <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener noreferrer">System Design Primer ↗</a></span></p>
 </div></details></article>
 </section>
@@ -2078,8 +2088,10 @@ $changesPerMonth = 6;
 $hoursSavedPerChange = 1.5;
 $saved = $changesPerMonth * $hoursSavedPerChange;
 $months = $saved &gt; 0 ? $refactorHours / $saved : null;
-echo round($months, 1); // giả định trên cho khoảng 2,7 tháng</code></pre></div>
-<p class="check"><b>Khi trình bày</b> Đây là giả định minh họa. Nếu tần suất sửa giảm một nửa, thời gian hoàn vốn tăng gấp đôi. Tính thêm rủi ro hồi quy và chi phí chuyển đổi.</p>
+echo $months === null
+    ? 'Không hoàn vốn với mức tiết kiệm hiện tại'
+    : round($months, 1).' tháng';</code></pre></div>
+<p class="check"><b>Khi trình bày</b> Với giả định trên, nhóm tiết kiệm 9 giờ mỗi tháng và hoàn vốn sau khoảng 2,7 tháng. Thử đặt số lần thay đổi về 0. Nếu tần suất sửa giảm một nửa, thời gian hoàn vốn tăng gấp đôi. Tính thêm rủi ro hồi quy và chi phí chuyển đổi.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Quy đổi khoản nợ kỹ thuật thành chi phí và rủi ro giúp thảo luận ưu tiên với sản phẩm. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021" target="_blank" rel="noopener noreferrer">JD WAO ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 137" id="q137"><details><summary><span class="tier">P2</span><small>137</small>Nếu chưa có kinh nghiệm AWS production thì trả lời sao?</summary><div class="solution">
@@ -2113,7 +2125,7 @@ GROUP BY service;</code></pre></div>
 </section>
 <section data-topic="s14"><header><div><h2>Node.js và TypeScript</h2>Node.js 22 · TypeScript · NestJS 11 (câu 151–158) · <a href="https://nodejs.org/api/">Node.js ↗</a> · <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook ↗</a></div><strong></strong></header>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 139" id="q139"><details><summary><span class="tier">P2</span><small>139</small>API Node.js chậm dù truy vấn nhanh. Làm sao biết event loop bị chặn?</summary><div class="solution">
-<p class="short">Đo độ trễ event loop cùng p99 của API trên từng tiến trình. Nếu cả hai tăng cùng lúc, lấy CPU profile trong khoảng đó để tìm đoạn mã chạy đồng bộ quá lâu.</p>
+<p class="short">Đo độ trễ event loop cùng p99 của API trên từng tiến trình. Nếu cả hai tăng cùng lúc, đối chiếu CPU profile, thời gian thu gom rác (GC) và mức giới hạn CPU trong khoảng đó trước khi kết luận đoạn mã nào gây nghẽn.</p>
 <p>Ví dụ, JSON.stringify một báo cáo lớn có thể giữ luồng chính khiến cả endpoint kiểm tra sức khỏe phải chờ. Tôi chạy lại cùng tải với báo cáo nhỏ hơn, theo dõi cả thời gian GC và thời gian chờ kết nối DB để kiểm chứng giả thuyết.</p>
 <div class="example"><div class="lang"><b>JavaScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 139">Sao chép</button></div>
 <pre tabindex="0"><code>import { monitorEventLoopDelay } from 'node:perf_hooks'
@@ -2193,24 +2205,24 @@ function log(message: string) {
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 144" id="q144"><details><summary><span class="tier">P2</span><small>144</small>Khi nhận SIGTERM, API Node.js đang xử lý đơn hàng nên tắt thế nào?</summary><div class="solution">
 <p class="short">Báo hết sẵn sàng, ngừng nhận kết nối mới, đợi request đang chạy hoàn tất rồi đóng pool DB. Đặt hạn chót ngắn hơn thời gian nền tảng cho phép.</p>
-<p>Ví dụ dưới đây dùng HTTP/1.1 trên Node.js 22. Tôi gọi close trước khi ép đóng kết nối để tránh nhận thêm kết nối trong lúc dọn dẹp. Nếu có WebSocket hoặc consumer, cần theo dõi và đóng riêng các tài nguyên đó.</p>
+<p>Ví dụ dùng HTTP/1.1 trên Node.js 22. Giả sử ứng dụng đã báo hết sẵn sàng và hàm closeDb áp dụng thời hạn được truyền vào. Nếu nền tảng cho 30 giây, có thể dành 20 giây chờ kết nối, tối đa 5 giây đóng pool và 5 giây dự phòng. Tôi gọi close trước khi ép đóng kết nối để tránh nhận thêm kết nối trong lúc dọn dẹp. Nếu có WebSocket hoặc consumer, cần theo dõi và đóng riêng các tài nguyên đó.</p>
 <div class="example"><div class="lang"><b>TypeScript · Node.js</b><button class="copy" type="button" aria-label="Sao chép mã câu 144">Sao chép</button></div>
 <pre tabindex="0"><code>import type { Server } from 'node:http'
 
-function installShutdown(server: Server, closeDb: () =&gt; Promise&lt;void&gt;) {
+function installShutdown(server: Server, closeDb: (timeoutMs: number) =&gt; Promise&lt;void&gt;) {
   process.once('SIGTERM', () =&gt; {
-    const deadline = setTimeout(() =&gt; server.closeAllConnections(), 20_000)
-    deadline.unref()
+    const httpDeadline = setTimeout(() =&gt; server.closeAllConnections(), 20_000)
+    httpDeadline.unref()
     server.close(() =&gt; {
-      clearTimeout(deadline)
-      closeDb().catch(error =&gt; {
+      clearTimeout(httpDeadline)
+      closeDb(5_000).catch(error =&gt; {
         console.error(error)
         process.exitCode = 1
       })
     })
   })
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Gửi SIGTERM giữa lúc ghi đơn. Đóng socket cưỡng bức vẫn có thể để lại tác vụ DB đang chạy. Theo dõi các tác vụ đó và kiểm tra kết quả trước khi thử lại.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử cả khi closeDb bị treo. Timer 20 giây chỉ giới hạn bước chờ HTTP. Hàm closeDb phải xử lý quá hạn theo khả năng của driver DB và báo lỗi nếu không thể đóng pool trong 5 giây. Gửi SIGTERM giữa lúc ghi đơn. Đóng socket cưỡng bức vẫn có thể để lại tác vụ DB đang chạy. Theo dõi các tác vụ đó và kiểm tra kết quả trước khi thử lại.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Trình tự đóng HTTP server phụ thuộc API quản lý kết nối của Node.js. <span>Tham khảo · <a href="https://nodejs.org/api/http.html" target="_blank" rel="noopener noreferrer">HTTP server ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 145" id="q145"><details><summary><span class="tier">P2</span><small>145</small>Thêm trạng thái hoàn tiền, làm sao để TypeScript chỉ ra nơi xử lý còn thiếu?</summary><div class="solution">
@@ -2397,12 +2409,12 @@ export class CheckoutService {
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Câu này kiểm tra quyết định tách trách nhiệm khi xử lý phụ thuộc vòng trong NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/fundamentals/circular-dependency" target="_blank" rel="noopener noreferrer">NestJS · Circular dependency ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 155" id="q155"><details><summary><span class="tier">P2</span><small>155</small>NestJS · Vì sao ValidationPipe bỏ lọt số lượng âm trong mảng sản phẩm?</summary><div class="solution">
-<p class="short">Kiểu LineDto[] chỉ cung cấp thông tin về lớp Array ở runtime. Tôi dùng @Type để tạo đúng lớp cho từng phần tử và @ValidateNested để kiểm tra các trường bên trong.</p>
+<p class="short">Kiểu LineDto[] chỉ cung cấp thông tin về lớp Array ở runtime. Dùng @Type để tạo LineDto, @ValidateNested để kiểm tra quantity và @IsObject với each: true để loại mảng lồng bên trong lines.</p>
 <p>Gắn orderPipe bằng app.useGlobalPipes(orderPipe) và dùng CreateOrderDto làm kiểu tham số @Body() qua import giá trị. whitelist dựa vào decorator kiểm tra dữ liệu. Bật thêm forbidNonWhitelisted để báo lỗi khi client gửi trường ngoài hợp đồng.</p>
 <div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 155">Sao chép</button></div>
 <pre tabindex="0"><code>import { ValidationPipe } from '@nestjs/common'
 import { Type } from 'class-transformer'
-import { ArrayNotEmpty, IsArray, IsInt, Min, ValidateNested } from 'class-validator'
+import { ArrayNotEmpty, IsArray, IsInt, IsObject, Min, ValidateNested } from 'class-validator'
 
 class LineDto {
   @IsInt()
@@ -2413,6 +2425,7 @@ class LineDto {
 export class CreateOrderDto {
   @IsArray()
   @ArrayNotEmpty()
+  @IsObject({ each: true })
   @ValidateNested({ each: true })
   @Type(() =&gt; LineDto)
   lines!: LineDto[]
@@ -2421,11 +2434,11 @@ export class CreateOrderDto {
 export const orderPipe = new ValidationPipe({
   transform: true, whitelist: true, forbidNonWhitelisted: true
 })</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Thử mảng rỗng, phần tử thứ hai có quantity bằng -1 và phần tử có thêm price. Cả ba phải bị từ chối. Thử lại với một dòng có quantity bằng 2.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Từ chối mảng rỗng, dòng có quantity bằng -1, dòng có thêm price và cả {"lines":[[]]}. @ValidateNested hỗ trợ mảng nhiều chiều nên cần kiểm tra hình dạng từng phần tử. Thử lại với {"lines":[{"quantity":2}]} và xác nhận được chấp nhận.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> DTO lồng nhau cần sự phối hợp giữa NestJS, class-transformer và class-validator. <span>Tham khảo · <a href="https://docs.nestjs.com/techniques/validation" target="_blank" rel="noopener noreferrer">NestJS · Validation ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 156" id="q156"><details><summary><span class="tier">P2</span><small>156</small>NestJS · Khi controller và route cùng khai báo quyền, guard ưu tiên mức nào?</summary><div class="solution">
-<p class="short">Nếu route được phép thay thế yêu cầu mặc định của controller, tôi dùng getAllAndOverride và truyền handler trước class.</p>
+<p class="short">Nếu route được phép thay thế quyền mặc định, tôi truyền handler trước class vào getAllAndOverride. Hàm lấy giá trị đầu tiên khác undefined.</p>
 <p>Ví dụ yêu cầu một quyền và từ chối khi thiếu metadata. Guard xác thực chạy trước để gắn user. Nếu nghiệp vụ yêu cầu cả hai quyền, tôi đọc riêng từng mức rồi kiểm tra đủ tất cả. Quyền sửa đơn vẫn cần đi kèm kiểm tra phạm vi dữ liệu của người gọi.</p>
 <div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 156">Sao chép</button></div>
 <pre tabindex="0"><code>import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
@@ -2447,7 +2460,7 @@ export class PermissionGuard implements CanActivate {
     return !!required &amp;&amp; !!user?.permissions.includes(required)
   }
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Gắn @Permission('read') lên controller và @Permission('write') lên route. Thử tài khoản chỉ có read, chỉ có write và route thiếu cả hai khai báo.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Gắn @Permission('read') lên controller và @Permission('write') lên route. Thử tài khoản chỉ có read, chỉ có write và route thiếu cả hai khai báo. Nếu đổi sang danh sách quyền, [] ở handler vẫn ghi đè danh sách của class. Quy định rõ guard cho phép hay từ chối khi danh sách rỗng.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Cách đọc metadata qua Reflector quyết định chính sách áp dụng cho từng endpoint NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/guards" target="_blank" rel="noopener noreferrer">NestJS · Guards ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 157" id="q157"><details><summary><span class="tier">P2</span><small>157</small>NestJS · Vì sao interceptor đo thời gian bỏ sót các request bị lỗi?</summary><div class="solution">
