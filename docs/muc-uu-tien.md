@@ -1,4 +1,4 @@
-# Thứ tự ôn 150 câu Senior PHP/Laravel Backend
+# Thứ tự ôn 158 câu Senior PHP/Laravel Backend
 
 Rà soát ngày 14/12/2026 cho vị trí phát triển API Laravel, dùng SQL và chịu trách nhiệm về chất lượng sau phát hành. Mỗi câu có một mức mặc định. Mở câu trong sổ tay để xem lý do và nguồn ở cuối lời giải.
 
@@ -20,11 +20,11 @@ Mẫu chọn có chủ đích gồm bốn tin senior cho thị trường Việt 
 - [JD WAO](https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021) bao gồm trách nhiệm vận hành, chuyển đổi cloud và hướng dẫn thành viên. Đây là ví dụ vị trí cần đưa phần hạ tầng lên sớm.
 - [JD TopCV](https://www.topcv.vn/brand/topcv/tuyen-dung/backend-developer-php-j1971855.html) bổ sung góc nhìn về JWT, kiến trúc sự kiện và phân mảnh dữ liệu. Tin này yêu cầu từ hai năm kinh nghiệm, được dùng để đối chiếu phạm vi backend.
 
-Đối chiếu dạng câu hỏi với chia sẻ của [ứng viên PHP trên Viblo](https://viblo.asia/p/tong-hop-cac-cau-hoi-phong-van-php-yMnKM6VmZ7P) về session và cookie, [người phỏng vấn senior trên r/PHP](https://www.reddit.com/r/PHP/comments/18mf27u/are_my_interview_questions_too_tough/) về trait và đọc lỗi trong mã, cùng [bộ câu hỏi PHP/Laravel/MySQL](https://github.com/Sabbir-Hossain12/PHP-LARAVEL-Interview-questions), [System Design Primer](https://github.com/donnemartin/system-design-primer) và [Tech Interview Handbook](https://github.com/yangshun/tech-interview-handbook). Các chia sẻ cá nhân và bộ đề cộng đồng chỉ minh họa cách hỏi. Tài liệu kỹ thuật gắn tại từng câu giúp kiểm tra nội dung hoặc phạm vi áp dụng. Mức ưu tiên là đánh giá biên soạn, không có nguồn nào chấm P0–P2 cho bộ 150 câu này.
+Đối chiếu dạng câu hỏi với chia sẻ của [ứng viên PHP trên Viblo](https://viblo.asia/p/tong-hop-cac-cau-hoi-phong-van-php-yMnKM6VmZ7P) về session và cookie, [người phỏng vấn senior trên r/PHP](https://www.reddit.com/r/PHP/comments/18mf27u/are_my_interview_questions_too_tough/) về trait và đọc lỗi trong mã, cùng [bộ câu hỏi PHP/Laravel/MySQL](https://github.com/Sabbir-Hossain12/PHP-LARAVEL-Interview-questions), [System Design Primer](https://github.com/donnemartin/system-design-primer) và [Tech Interview Handbook](https://github.com/yangshun/tech-interview-handbook). Các chia sẻ cá nhân và bộ đề cộng đồng chỉ minh họa cách hỏi. Tài liệu kỹ thuật gắn tại từng câu giúp kiểm tra nội dung hoặc phạm vi áp dụng. Mức ưu tiên là đánh giá biên soạn, không có nguồn nào chấm P0–P2 cho bộ 158 câu này.
 
 ## Tra cứu theo số câu
 
-| Chủ đề | P0 (52) | P1 (50) | P2 (48) |
+| Chủ đề | P0 (52) | P1 (50) | P2 (56) |
 |---|---|---|---|
 | PHP hiện đại | 001, 002, 003, 005, 007, 009 | 004, 006, 008, 010, 011, 012 | — |
 | OOP và kiến trúc mã | 013, 014, 017 | 015, 016, 018 | — |
@@ -39,7 +39,7 @@ Mẫu chọn có chủ đích gồm bốn tin senior cho thị trường Việt 
 | AWS và hạ tầng | — | 116, 118, 119 | 111, 112, 113, 114, 115, 117, 120, 121 |
 | Live coding và bài tập | 126, 127, 129 | 122, 123, 124, 125 | 128 |
 | Kinh nghiệm và dẫn dắt | 130, 132, 133, 134, 135 | 131, 136, 138 | 137 |
-| [Node.js và TypeScript](../index.html#s14) | — | — | 139–150 |
+| [Node.js và TypeScript](../index.html#s14) | — | — | 139–150, [NestJS 151–158](../index.html#q151) |
 
 ## So với 70 câu từng đánh dấu sao
 

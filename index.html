@@ -22,10 +22,10 @@
 <div class="frame workspace">
 <aside class="rail">
 <div class="progress"><div><strong id="count"></strong><span id="percent"></span></div>
-<progress aria-label="Tiến độ lộ trình" max="150" value="0"></progress>
+<progress aria-label="Tiến độ lộ trình" max="158" value="0"></progress>
 <div id="storage" hidden>Chỉ lưu tạm trong phiên này.</div></div>
 <div class="railTitle" id="menuTitle">Chủ đề</div>
-<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>150</small></a>
+<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>158</small></a>
 <a href="#s1"><span>01</span>PHP hiện đại<small></small></a>
 <a href="#s2"><span>02</span>OOP và kiến trúc mã<small></small></a>
 <a href="#s3"><span>03</span>Laravel<small></small></a>
@@ -2106,7 +2106,7 @@ GROUP BY service;</code></pre></div>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hỏi về trực vận hành và tiêu chí thành công giúp đánh giá mức phù hợp của vị trí. <span>Tham khảo · <a href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">Tech Interview Handbook ↗</a></span></p>
 </div></details></article>
 </section>
-<section data-topic="s14"><header><div><h2>Node.js và TypeScript</h2>Node.js 22 · TypeScript · <a href="https://nodejs.org/api/">Node.js ↗</a> · <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook ↗</a></div><strong></strong></header>
+<section data-topic="s14"><header><div><h2>Node.js và TypeScript</h2>Node.js 22 · TypeScript · NestJS 11 (câu 151–158) · <a href="https://nodejs.org/api/">Node.js ↗</a> · <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook ↗</a></div><strong></strong></header>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 139" id="q139"><details><summary><span class="tier">P2</span><small>139</small>API Node.js chậm dù truy vấn nhanh. Làm sao biết event loop bị chặn?</summary><div class="solution">
 <p class="short">Đo độ trễ event loop cùng p99 của API trên từng tiến trình. Nếu cả hai tăng cùng lúc, lấy CPU profile trong khoảng đó để tìm đoạn mã chạy đồng bộ quá lâu.</p>
 <p>Ví dụ, JSON.stringify một báo cáo lớn có thể giữ luồng chính khiến cả endpoint kiểm tra sức khỏe phải chờ. Tôi chạy lại cùng tải với báo cáo nhỏ hơn, theo dõi cả thời gian GC và thời gian chờ kết nối DB để kiểm chứng giả thuyết.</p>
@@ -2313,6 +2313,186 @@ emit('paid', { receipt: 'R42' })</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Thử emit với tên paid và payload chỉ có reason. Khi thêm loại sự kiện thứ ba, kiểm tra lại nhánh else và hợp đồng với consumer.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Kỹ thuật này phù hợp với SDK và hệ thống sự kiện viết bằng TypeScript. <span>Tham khảo · <a href="https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html" target="_blank" rel="noopener noreferrer">Indexed access types ↗</a></span></p>
 </div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 151" id="q151"><details><summary><span class="tier">P2</span><small>151</small>NestJS · Vì sao guard nhận ID dạng chuỗi dù controller đã dùng ParseIntPipe?</summary><div class="solution">
+<p class="short">Trong NestJS, guard chạy trước pipe. Kiểu number trên tham số của handler chỉ mô tả giá trị mà handler nhận sau khi pipe chuyển đổi thành công.</p>
+<p>Với HTTP, middleware chạy trước guard, tiếp theo là phần đầu của interceptor, pipe và handler. Kết quả đi ngược qua các interceptor. Tôi dùng guard để xác thực người gọi, rồi truy vấn đơn theo cả ID đã kiểm tra và tenant của người gọi ở tầng nghiệp vụ.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 151">Sao chép</button></div>
+<pre tabindex="0"><code>import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common'
+
+@Controller('orders')
+export class OrdersController {
+  @Get(':id')
+  read(@Param('id', ParseIntPipe) id: number) {
+    return { id, type: typeof id }
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Gửi /orders/abc khi guard cho qua và khi guard trả false. Vì sao lần đầu nhận 400 còn lần sau nhận 403 dù cùng một ID?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Thứ tự xử lý trong NestJS quyết định vị trí đặt logic kiểm tra đầu vào. <span>Tham khảo · <a href="https://docs.nestjs.com/faq/request-lifecycle" target="_blank" rel="noopener noreferrer">NestJS · Request lifecycle ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 152" id="q152"><details><summary><span class="tier">P2</span><small>152</small>NestJS · Hai module cần cùng một client. Làm sao tránh tạo hai pool kết nối?</summary><div class="solution">
+<p class="short">Đăng ký client tại một module, export token rồi import module đó ở cả hai nơi sử dụng. Dùng useExisting khi cần thêm một tên cho cùng instance singleton.</p>
+<p>Interface TypeScript bị xóa khi chạy nên tôi dùng một Symbol chung làm token. Khai báo lại useClass cho token thứ hai có thể tạo thêm instance và thêm một pool. Ví dụ dùng một client giả để kiểm tra danh tính đối tượng.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 152">Sao chép</button></div>
+<pre tabindex="0"><code>import { Injectable, Module } from '@nestjs/common'
+
+export const STORAGE = Symbol('STORAGE')
+
+@Injectable()
+export class StorageClient {}
+
+@Module({
+  providers: [
+    StorageClient,
+    { provide: STORAGE, useExisting: StorageClient }
+  ],
+  exports: [STORAGE, StorageClient]
+})
+export class StorageModule {}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Trong TestingModule, so sánh moduleRef.get(STORAGE) với moduleRef.get(StorageClient) bằng ===. Thử đổi useExisting thành useClass rồi chạy lại.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Bài này kiểm tra cách NestJS quản lý provider và phạm vi chia sẻ giữa các module. <span>Tham khảo · <a href="https://docs.nestjs.com/fundamentals/custom-providers" target="_blank" rel="noopener noreferrer">NestJS · Custom providers ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 153" id="q153"><details><summary><span class="tier">P2</span><small>153</small>NestJS · Sau khi thêm tenant vào request scope, vì sao số instance tăng mạnh?</summary><div class="solution">
+<p class="short">Scope.REQUEST lan lên các lớp phụ thuộc vào provider đó. Một controller dùng service có phụ thuộc request-scoped cũng có thể được tạo lại cho từng request.</p>
+<p>Tôi đo số lần khởi tạo và p95 ở cùng mức tải. Nếu chỉ cần tenantId cho một truy vấn, tôi truyền ID đã xác thực vào phương thức của singleton. Tách pool DB khỏi dữ liệu từng request để tránh tạo lại pool hoặc dùng nhầm tenant.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 153">Sao chép</button></div>
+<pre tabindex="0"><code>import { Injectable } from '@nestjs/common'
+
+@Injectable()
+export class OrderLookup {
+  criteria(tenantId: string, orderId: number) {
+    return { tenantId, orderId }
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Cho hai tenant cùng truy vấn đơn số 42 đồng thời. Kiểm tra điều kiện gửi xuống DB ở từng lần gọi. Điều gì xảy ra nếu lưu tenantId vào this trước một lần await?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Thiết kế ứng dụng đa tenant cần hiểu vòng đời provider trong NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/fundamentals/injection-scopes" target="_blank" rel="noopener noreferrer">NestJS · Injection scopes ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 154" id="q154"><details><summary><span class="tier">P2</span><small>154</small>NestJS · OrdersService và BillingService gọi lẫn nhau. Khi nào nên tách luồng checkout?</summary><div class="solution">
+<p class="short">Nếu vòng phụ thuộc xuất hiện vì hai service cùng điều phối checkout, tôi đưa trình tự xử lý vào CheckoutService. Mỗi service con chỉ cần biết nghiệp vụ của mình.</p>
+<p>forwardRef có thể trì hoãn việc phân giải token khi còn phụ thuộc vòng. Thứ tự khởi tạo khi đó khó dự đoán. Tôi tránh gọi service đối diện trong constructor và kiểm tra cả vòng import do file index.ts xuất lại nhiều lớp.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 154">Sao chép</button></div>
+<pre tabindex="0"><code>import { Injectable } from '@nestjs/common'
+
+export abstract class Orders {
+  abstract confirm(id: string): Promise&lt;void&gt;
+}
+export abstract class Billing {
+  abstract chargeOnce(id: string): Promise&lt;void&gt;
+}
+
+@Injectable()
+export class CheckoutService {
+  constructor(private orders: Orders, private billing: Billing) {}
+
+  async run(id: string) {
+    await this.billing.chargeOnce(id)
+    await this.orders.confirm(id)
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Đăng ký implementation cho hai abstract class. Nếu đã thu tiền nhưng confirm lỗi, cần lưu trạng thái nào để thử lại? Giải thích cách chargeOnce dùng khóa idempotency ổn định cho cùng lần thanh toán.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Câu này kiểm tra quyết định tách trách nhiệm khi xử lý phụ thuộc vòng trong NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/fundamentals/circular-dependency" target="_blank" rel="noopener noreferrer">NestJS · Circular dependency ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 155" id="q155"><details><summary><span class="tier">P2</span><small>155</small>NestJS · Vì sao ValidationPipe bỏ lọt số lượng âm trong mảng sản phẩm?</summary><div class="solution">
+<p class="short">Kiểu LineDto[] chỉ cung cấp thông tin về lớp Array ở runtime. Tôi dùng @Type để tạo đúng lớp cho từng phần tử và @ValidateNested để kiểm tra các trường bên trong.</p>
+<p>Gắn orderPipe bằng app.useGlobalPipes(orderPipe) và dùng CreateOrderDto làm kiểu tham số @Body() qua import giá trị. whitelist dựa vào decorator kiểm tra dữ liệu. Bật thêm forbidNonWhitelisted để báo lỗi khi client gửi trường ngoài hợp đồng.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 155">Sao chép</button></div>
+<pre tabindex="0"><code>import { ValidationPipe } from '@nestjs/common'
+import { Type } from 'class-transformer'
+import { ArrayNotEmpty, IsArray, IsInt, Min, ValidateNested } from 'class-validator'
+
+class LineDto {
+  @IsInt()
+  @Min(1)
+  quantity!: number
+}
+
+export class CreateOrderDto {
+  @IsArray()
+  @ArrayNotEmpty()
+  @ValidateNested({ each: true })
+  @Type(() =&gt; LineDto)
+  lines!: LineDto[]
+}
+
+export const orderPipe = new ValidationPipe({
+  transform: true, whitelist: true, forbidNonWhitelisted: true
+})</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử mảng rỗng, phần tử thứ hai có quantity bằng -1 và phần tử có thêm price. Cả ba phải bị từ chối. Thử lại với một dòng có quantity bằng 2.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> DTO lồng nhau cần sự phối hợp giữa NestJS, class-transformer và class-validator. <span>Tham khảo · <a href="https://docs.nestjs.com/techniques/validation" target="_blank" rel="noopener noreferrer">NestJS · Validation ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 156" id="q156"><details><summary><span class="tier">P2</span><small>156</small>NestJS · Khi controller và route cùng khai báo quyền, guard ưu tiên mức nào?</summary><div class="solution">
+<p class="short">Nếu route được phép thay thế yêu cầu mặc định của controller, tôi dùng getAllAndOverride và truyền handler trước class.</p>
+<p>Ví dụ yêu cầu một quyền và từ chối khi thiếu metadata. Guard xác thực chạy trước để gắn user. Nếu nghiệp vụ yêu cầu cả hai quyền, tôi đọc riêng từng mức rồi kiểm tra đủ tất cả. Quyền sửa đơn vẫn cần đi kèm kiểm tra phạm vi dữ liệu của người gọi.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 156">Sao chép</button></div>
+<pre tabindex="0"><code>import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
+
+export const Permission = Reflector.createDecorator&lt;string&gt;()
+
+@Injectable()
+export class PermissionGuard implements CanActivate {
+  constructor(private reflector: Reflector) {}
+
+  canActivate(ctx: ExecutionContext): boolean {
+    const required = this.reflector.getAllAndOverride(Permission, [
+      ctx.getHandler(), ctx.getClass()
+    ])
+    const { user } = ctx.switchToHttp().getRequest&lt;{
+      user?: { permissions: string[] }
+    }&gt;()
+    return !!required &amp;&amp; !!user?.permissions.includes(required)
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Gắn @Permission('read') lên controller và @Permission('write') lên route. Thử tài khoản chỉ có read, chỉ có write và route thiếu cả hai khai báo.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Cách đọc metadata qua Reflector quyết định chính sách áp dụng cho từng endpoint NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/guards" target="_blank" rel="noopener noreferrer">NestJS · Guards ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 157" id="q157"><details><summary><span class="tier">P2</span><small>157</small>NestJS · Vì sao interceptor đo thời gian bỏ sót các request bị lỗi?</summary><div class="solution">
+<p class="short">Nếu chỉ đo trong callback next của tap, luồng phát lỗi trước khi trả dữ liệu sẽ bị bỏ sót. Dùng finalize để ghi thời gian khi Observable hoàn tất, phát lỗi hoặc bị hủy đăng ký.</p>
+<p>Tôi đặt thời điểm bắt đầu trong intercept để mỗi request có đồng hồ riêng. Khoảng đo bao gồm pipe và handler phía trong. Guard từ chối sớm và thời gian gửi hết body cho client nằm ngoài phạm vi đo đó.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 157">Sao chép</button></div>
+<pre tabindex="0"><code>import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common'
+import { finalize } from 'rxjs'
+
+@Injectable()
+export class TimingInterceptor implements NestInterceptor {
+  intercept(ctx: ExecutionContext, next: CallHandler) {
+    const start = performance.now()
+    const handler = ctx.getHandler().name
+    return next.handle().pipe(
+      finalize(() =&gt; console.log({ handler, ms: performance.now() - start }))
+    )
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> So sánh ba ca handler thành công, pipe ném lỗi và guard từ chối. Nếu cần tổng thời gian đến khi response phát sự kiện finish, bạn sẽ bắt đầu đo ở đâu?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Cần hiểu Observable và vị trí interceptor trong vòng đời request NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/interceptors" target="_blank" rel="noopener noreferrer">NestJS · Interceptors ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 158" id="q158"><details><summary><span class="tier">P2</span><small>158</small>NestJS · Test gọi trực tiếp controller đã xanh nhưng API vẫn trả 400. Kiểm thử ở tầng nào?</summary><div class="solution">
+<p class="short">Tôi gửi HTTP vào ứng dụng NestJS đã khởi tạo để chạy qua routing, guard và pipe. Dùng overrideProvider ở biên tích hợp để kiểm soát kết quả dịch vụ ngoài.</p>
+<p>Ví dụ dùng lại OrdersController của câu 151 trong file orders.controller.ts để kiểm tra ParseIntPipe. Khi thử toàn bộ ứng dụng, tôi import AppModule và dùng chung hàm cấu hình global pipe với main.ts trước khi khởi động server.</p>
+<div class="example"><div class="lang"><b>TypeScript · NestJS</b><button class="copy" type="button" aria-label="Sao chép mã câu 158">Sao chép</button></div>
+<pre tabindex="0"><code>import { Test } from '@nestjs/testing'
+import { strict as assert } from 'node:assert'
+import { OrdersController } from './orders.controller'
+
+export async function verifyRoute() {
+  const moduleRef = await Test.createTestingModule({
+    controllers: [OrdersController]
+  }).compile()
+  const app = moduleRef.createNestApplication()
+  try {
+    await app.listen(0, '127.0.0.1')
+    const base = await app.getUrl()
+    const bad = await fetch(base + '/orders/abc')
+    assert.equal(bad.status, 400)
+    const good = await fetch(base + '/orders/42')
+    assert.equal(good.status, 200)
+    assert.deepEqual(await good.json(), { id: 42, type: 'number' })
+  } finally {
+    await app.close()
+  }
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Gọi await verifyRoute() trong test. Bỏ ParseIntPipe rồi chạy lại để xác định assertion nào phát hiện lỗi. Vì sao chỉ kiểm tra mã 200 cho ID hợp lệ vẫn có thể bỏ sót lỗi kiểu dữ liệu?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> TestingModule giúp kiểm tra hợp đồng HTTP qua các thành phần của NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/fundamentals/testing" target="_blank" rel="noopener noreferrer">NestJS · Testing ↗</a></span></p>
+</div></details></article>
 </section>
 </div>
 <div id="nextTopic"><button id="prev">← Chủ đề trước</button><button id="next">Chủ đề tiếp →</button></div>
@@ -2320,7 +2500,7 @@ emit('paid', { receipt: 'R42' })</code></pre></div>
 <p>Đây là bộ câu hỏi tự biên soạn theo kỹ năng trong mô tả tuyển dụng và các chủ đề luyện phỏng vấn. Mức ưu tiên là gợi ý học tập, không phải thống kê tần suất hay đề nội bộ. Tin tuyển dụng có thể hết hạn.</p>
 <ul><li><a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer">GTEMAS · Senior PHP/Laravel</a> đề cập Redis, test, CI, giám sát worker và nhiều cách triển khai. <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021">WAO · Senior PHP Engineer</a> nêu GitHub Actions và hạ tầng cloud.</li>
 <li><a href="https://heynatively.com/interview-questions/php">Natively · Các chủ đề phỏng vấn PHP</a> và <a href="https://www.reddit.com/r/PHP/comments/1vhvlmq/recent_phplaravel_interview_questions/">chia sẻ của ứng viên trên r/PHP</a> dùng để tham khảo dạng câu hỏi.</li>
-<li>Ví dụ dựa trên PHP 8.x, Laravel 12.x, CakePHP 5.x, Vue 3, Node.js 22 và MySQL 8.4. Đối chiếu phiên bản dự án trước khi áp dụng. Mỗi mục có liên kết đọc thêm.</li>
+<li>Ví dụ dựa trên PHP 8.x, Laravel 12.x, CakePHP 5.x, Vue 3, Node.js 22, NestJS 11 và MySQL 8.4. Đối chiếu phiên bản dự án trước khi áp dụng. Mỗi mục có liên kết đọc thêm.</li>
 <li>Tra cứu ví dụ tại <a href="https://laravel.com/docs/12.x/container">Laravel Container</a>, <a href="https://laravel.com/docs/12.x/http-client">HTTP Client</a>, <a href="https://book.cakephp.org/5/en/orm/saving-data.html">CakePHP Saving Data</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL Isolation</a> và <a href="https://vuejs.org/guide/reusability/composables.html">Vue Composables</a>.</li>
 <li>Đối chiếu phần vận hành với <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws">GitHub OIDC</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html">RDS Multi-AZ</a>, <a href="https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/s3-presigned-url.html">S3 Presigned URL</a> và <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html">SQS Visibility Timeout</a>.</li>
 <li>Đọc sâu về <a href="https://book.cakephp.org/5/en/orm/validation.html">CakePHP validation</a>, <a href="https://vuejs.org/guide/best-practices/performance.html">hiệu năng Vue</a>, <a href="https://docs.docker.com/build/building/multi-stage/">Docker multi-stage</a> và <a href="https://laravel.com/docs/12.x/deployment">triển khai Laravel</a>.</li></ul><a href="#top">↑ Về đầu trang</a></details></footer>
@@ -2353,7 +2533,7 @@ emit('paid', { receipt: 'R42' })</code></pre></div>
 <p id="legend-p0"><b>P0 · Bắt buộc nắm vững</b> <span>Ôn trước. Bạn cần giải thích được cách làm, rủi ro và cách kiểm tra kết quả.</span></p>
 <p id="legend-p1"><b>P1 · Nên nắm vững</b> <span>Ôn sau P0. Chuẩn bị một ví dụ thực tế và so sánh các cách xử lý.</span></p>
 <p id="legend-p2"><b>P2 · Tùy vị trí</b> <span>Ưu tiên nếu mô tả công việc yêu cầu công nghệ hoặc kỹ năng này.</span></p>
-<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 150 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
+<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 158 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
 <p>Mức ôn do người biên soạn đề xuất dựa trên phạm vi công việc và hậu quả khi xử lý sai. Mỗi lời giải có lý do và liên kết tham khảo về năng lực hoặc chủ đề. Các nguồn không đo tần suất ra đề.</p>
 </details>
 <details class="note"><summary>Cách dùng ví dụ và kế hoạch ôn 14 ngày</summary>
