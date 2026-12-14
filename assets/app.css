@@ -516,3 +516,28 @@ pre{font-size:9pt}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
 :root.glass,:root.glass .top{--glass-tint:color-mix(in oklab,var(--paper) 94%,transparent);--glass-thick:var(--paper);--glass-clear:color-mix(in oklab,var(--paper) 94%,transparent);--glass-clear-thick:var(--paper)}
 }
+
+@media(min-width:741px) and (max-width:970px){
+  .top .frame{flex-wrap:wrap;gap:0;padding-block:6px}
+  .tracks{order:3;width:100%;justify-content:space-around}
+  :root.glass .tracks{margin:4px 0 8px}
+  :root.glass .tracks a{flex:auto}
+}
+@media(min-width:971px) and (max-width:1200px){
+  .top .frame{gap:12px}
+  .tracks{gap:12px}
+  :root.glass .tracks a{padding:0 7px}
+  :root.glass .tracks{gap:2px}
+}
+@media(max-width:970px){
+  :root.glass .tracks a{font-size:13px;padding:0 4px}
+}
+@media(max-width:560px){
+  .tracks,:root.glass .tracks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .tracks a{grid-column:span 2}
+  .tracks a:nth-child(-n+2){grid-column:span 3}
+  :root.glass .tracks a{white-space:normal;line-height:1.15;text-align:center}
+  .tracks a{min-height:36px;text-align:center}
+  :root.glass .tracks a{min-height:36px}
+  :root.glass .tracks{border-radius:22px}
+}

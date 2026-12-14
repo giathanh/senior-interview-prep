@@ -769,7 +769,8 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
         ]}
       ]
     },
-    ciCourse
+    ciCourse,
+    mobileCourse
   ];
 
   var LS_KEY = "senior-prep-progress-v1";
