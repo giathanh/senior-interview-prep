@@ -1851,7 +1851,7 @@ const quizData = {
     "Đọc trực tiếp thư mục làm việc của job test từ job package vì toàn bộ các job luôn chia sẻ chung một ổ đĩa",
     "Đổi từ khóa needs thành chạy nối tiếp step để hai máy ảo tự đồng bộ toàn bộ tệp tạm qua bộ nhớ chung",
     "Chạy lại lệnh cài đặt mã nguồn trong job package để tự động sao chép kết quả đầu ra từ runner của job test",
-    "Mỗi job chạy trên một runner độc lập với thư mục làm việc riêng biệt ngay cả khi có khai báo phụ thuộc thứ tự bằng needs. Để truyền tệp giữa hai job, cần xuất ra artifact ở job trước và tải về ở job sau."
+    "Khai báo needs quy định thứ tự chạy. GitHub Actions có thể cấp runner khác cho job package, nên job này không thể giả định tệp của job test có sẵn trong thư mục làm việc. Job test tải tệp lên làm artifact, rồi job package tải đúng artifact của lần chạy đó."
   ],
   "ci2-2": [
     "Khi cấu hình workflow chạy php artisan test cho dự án Laravel trên mỗi pull request, cách xử lý cấu hình và phụ thuộc nào bảo đảm tính nhất quán và an toàn?",
@@ -1870,12 +1870,12 @@ const quizData = {
     "Unit test chạy rất nhanh nên phù hợp để bao phủ dày các trường hợp biên, còn một vài kịch bản end-to-end giúp kiểm chứng luồng nghiệp vụ xuyên suốt. Tách các nhóm có dữ liệu độc lập để chạy song song sẽ rút ngắn đáng kể thời gian chờ trên PR."
   ],
   "ci2-4": [
-    "Cùng một commit trên CI chạy lúc đạt lúc trượt khi các bài kiểm thử chạy song song, trong đó có hai test cùng tạo bản ghi đơn hàng với mã cố định 42. Nguyên nhân gốc rễ và hướng xử lý đúng là gì?",
-    "Hai test tranh chấp dữ liệu dùng chung. Cần cấp mã định danh riêng cho từng test và dọn sạch dữ liệu sau khi chạy",
+    "Cùng một commit trên CI lúc đạt lúc trượt. Hai test chạy song song, cùng ghi vào bảng đơn hàng trong một database và cùng tạo đơn mã 42. Ở lần trượt, log báo trùng khóa 42. Nguyên nhân và cách sửa là gì?",
+    "Hai test tranh chấp cùng một khóa. Cấp mã đơn riêng cho từng test và dọn dữ liệu do chính test đó tạo",
     "Runner bị lệch múi giờ hệ thống. Cần đổi giờ máy chủ CI về cùng múi giờ với máy cá nhân của người viết test",
     "Phiên bản thư viện trên CI khác máy cá nhân. Cần xóa tệp khóa phụ thuộc để CI tự nâng cấp toàn bộ gói mới",
     "Thư mục làm việc không có tệp mã nguồn. Cần kiểm tra lại bước lấy mã và đường dẫn tương đối trong lệnh chạy",
-    "Khi chạy song song hoặc đổi thứ tự thực thi, việc dùng chung một mã bản ghi cố định gây xung đột trạng thái và tạo ra lỗi bất định. Mỗi test cần tạo dữ liệu định danh tách biệt và tự dọn dẹp để kết quả luôn lặp lại ổn định."
+    "Nếu đơn 42 của test thứ nhất vẫn còn trong bảng khi test thứ hai ghi, lần ghi sau sẽ bị từ chối vì trùng khóa. Dùng mã đơn riêng cho từng test hoặc tách database theo tiến trình sẽ tránh được tranh chấp này."
   ],
   // ci3
   "ci3-1": [
@@ -1929,11 +1929,11 @@ const quizData = {
   ],
   "ci4-3": [
     "Trong quy trình expand-migrate-contract để đổi tên cột fee sang shipping_fee mà không làm gián đoạn các máy cũ đang chạy song song, thứ tự thao tác nào là an toàn?",
-    "Thêm cột mới cho phép rỗng, nâng cấp mọi nơi ghi để ghi kép cùng giao dịch, chép dữ liệu cũ, chuyển đọc rồi mới xóa cột cũ",
+    "Thêm cột nullable, ghi kép, backfill và đối chiếu trước khi chuyển đọc. Giữ ghi kép hết thời hạn rollback, sau đó ngừng dùng cột cũ ở mọi nơi rồi mới xóa",
     "Đổi tên trực tiếp cột fee thành shipping_fee trên cơ sở dữ liệu trước rồi triển khai rolling mã ứng dụng mới",
     "Thêm cột mới rồi chuyển ứng dụng sang đọc ngay cột mới trước khi các worker nền kịp nâng cấp sang cơ chế ghi kép",
     "Vừa triển khai mã đọc cột mới vừa xóa ngay cột fee trong cùng một lần phát hành để tránh phải bảo trì thao tác ghi kép",
-    "Khi hai phiên bản mã cùng chạy, việc xóa hay đổi tên cột cũ ngay sẽ khiến các máy hoặc worker chưa nâng cấp gặp lỗi truy vấn. Thêm cột mới, ghi kép qua toàn bộ tiến trình ghi, đồng bộ dữ liệu cũ và chỉ xóa cột cũ sau khi hết nhu cầu quay lại giúp chuyển đổi không gián đoạn."
+    "Thêm shipping_fee cho phép NULL. Chờ mọi tiến trình ghi, kể cả worker, ghi cả hai cột trong cùng giao dịch rồi mới backfill theo lô. Khi dữ liệu đã khớp, chuyển đọc sang shipping_fee và tiếp tục ghi kép để có thể rollback. Hết thời hạn rollback, triển khai mã bỏ mọi tham chiếu tới fee. Xác nhận mọi tiến trình đã cập nhật rồi mới xóa fee trong đợt sau."
   ],
   "ci4-4": [
     "Sau khi phát hành bản B thì luồng thanh toán bị lỗi, nhưng quá trình chạy vừa làm thay đổi cấu trúc dữ liệu khiến bản ổn định A trước đó không còn tương thích để chạy lại. Hướng xử lý khôi phục nào phù hợp nhất?",
@@ -1962,19 +1962,19 @@ const quizData = {
   ],
   "ci5-3": [
     "Commit A chạy test chậm nên hoàn tất sau commit B, dù commit B mới hơn đã được triển khai lên production. Cơ chế nào ngăn bản A ghi đè làm tụt phiên bản production?",
-    "Khóa triển khai theo môi trường và kiểm tra phiên bản đích còn là bản mới nhất trước khi phát hành",
+    "Lấy khóa triển khai của production, so digest của gói sắp triển khai với digest đã chọn cho production và bỏ qua job nếu hai giá trị khác nhau",
     "Xếp hàng các job triển khai theo thứ tự hoàn thành test để chạy tuần tự mà không hủy bản cũ",
     "Tăng số lần tự động thử lại cho job của commit A để bảo đảm mọi bước triển khai đều chạy đủ",
     "Tạm khóa đẩy commit mới lên nhánh chính cho đến khi toàn bộ pipeline của commit trước kết thúc",
-    "Nếu chỉ xếp hàng tuần tự, commit cũ hoàn tất test muộn vẫn chạy sau và đưa production lùi về bản cũ. Khóa triển khai theo từng môi trường kết hợp kiểm tra phiên bản đích còn hợp lệ trước khi chạy giúp chặn bản lỗi thời và tách biệt với rollback có chủ đích."
+    "Sau khi A lấy được khóa, bản được chọn cho production vẫn là B, nên job của A dừng. Một commit C vừa lên main và còn chạy test cũng chưa thay đổi lựa chọn đó. Khi cần rollback có chủ đích, nhóm chọn lại digest của A cho production rồi triển khai qua cùng bước kiểm tra."
   ],
   "ci5-4": [
-    "Khi phát hành chính sách miễn phí giao hàng từ 400.000 đồng ở mức canary 5%, toàn bộ yêu cầu HTTP đều trả về 200 nhưng 3 trên 100 đơn đủ điều kiện vẫn bị tính phí. Cần xử lý bước tiếp theo như thế nào?",
-    "Dừng mở rộng tỉ lệ canary ngay và tắt cờ hoặc hoàn tác logic tính phí mới về bản ổn định",
+    "Nhóm hạ ngưỡng miễn phí giao hàng từ 500.000 xuống 400.000 đồng cho nhóm canary 5%. Trong 100 đơn thuộc nhóm canary đủ điều kiện miễn phí theo chính sách mới, có 3 đơn bị thu phí dù mọi yêu cầu HTTP đều trả về 200. Nhóm nên xử lý thế nào?",
+    "Dừng mở rộng canary, chặn việc thu sai phí ở đơn mới và đối soát ba đơn đã thu sai",
     "Tăng tỉ lệ canary lên 25% để thu thập thêm mẫu đơn hàng nhằm xác định lỗi có tự hết hay không",
     "Giữ nguyên mức canary 5% vì mọi yêu cầu HTTP đều thành công và tỉ lệ sai lệch còn tương đối nhỏ",
     "Sửa trực tiếp công thức tính phí trên cụm canary đang chạy rồi cho mở rộng tiếp lên 100% lưu lượng",
-    "Mã HTTP 200 không bảo đảm đúng nghiệp vụ vì lỗi tính sai tiền ảnh hưởng trực tiếp tới khách hàng. Khi phát hiện sai lệch ở giai đoạn canary, cần dừng mở rộng ngay và vô hiệu hóa hoặc hoàn tác logic lỗi trước khi điều tra."
+    "HTTP 200 cho biết yêu cầu đã được xử lý thành công, nhưng số tiền thu trên ba đơn lại sai. Dừng mở rộng và cô lập luồng tính phí lỗi để tránh thu sai ở đơn mới. Đối chiếu phí đã thu với mức phí đã chốt cho từng đơn bị ảnh hưởng, xử lý khoản thu thừa và kiểm tra lại luồng thanh toán trước khi mở rộng."
   ],
   // mb1
   "mb1-1": [
