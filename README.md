@@ -10,6 +10,8 @@ Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể 
 
 Tiến độ lưu trong trình duyệt theo địa chỉ truy cập. Nếu đã học bằng file PHP cũ và chưa thấy dấu tích, mở [file cũ](on-phong-van-senior-php.html), bấm **Xuất tiến độ PHP**, sau đó vào **? → Nhập tiến độ PHP** ở trang chính. Dữ liệu nhập chỉ điền vào câu chưa học.
 
+Sau khi sửa CSS hoặc JS, chạy `python3 scripts/version-assets.py` trước khi commit và đưa cả `index.html` vào commit. Tham số `?v=` chỉ đổi với file có nội dung thay đổi.
+
 ## Nội dung
 
 | File | Nội dung |
