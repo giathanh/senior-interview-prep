@@ -2,9 +2,9 @@
 
 Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể chạy `open index.html` trong thư mục dự án. Không cần cài thư viện hay chạy server, nhưng cần giữ `index.html` cùng thư mục [`assets/`](assets/) vì giao diện và mã chạy nằm ở đó.
 
-Ôn Senior PHP/Laravel Backend theo ba mức [P0 · Bắt buộc nắm vững (52)](index.html#p0), [P1 · Nên nắm vững (50)](index.html#p1) và [P2 · Tùy vị trí (56)](index.html#p2). Xem [tiêu chí, nguồn và bảng tra cứu 158 câu](docs/muc-uu-tien.md). Chọn **Chưa học** hoặc **Cần ôn lại** rồi bấm **Luyện từng câu**. Tiến độ dùng chung với bộ 158 câu.
+Ôn Senior PHP/Laravel Backend theo ba mức [P0 · Bắt buộc nắm vững (52)](index.html#p0), [P1 · Nên nắm vững (50)](index.html#p1) và [P2 · Tùy vị trí (64)](index.html#p2). Xem [tiêu chí, nguồn và bảng tra cứu 166 câu](docs/muc-uu-tien.md). Chọn **Chưa học** hoặc **Cần ôn lại** rồi bấm **Luyện từng câu**. Tiến độ dùng chung với bộ 166 câu.
 
-1. [PHP & Web](index.html#s1) gồm 158 câu trong 14 chủ đề. Phần [Node.js và TypeScript](index.html#s14) có thêm 8 câu [NestJS](index.html#q151) từ 151 đến 158. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
+1. [PHP & Web](index.html#s1) gồm 166 câu trong 15 chủ đề. Phần [Node.js và TypeScript](index.html#s14) có thêm 8 câu [NestJS](index.html#q151) từ 151 đến 158. [ReactJS](index.html#s15) gồm câu 159–166. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
 2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
 3. [Claude Developer](index.html#claude-dev) giữ lại lộ trình chuẩn bị và 4 tuần học.
 4. [CI/CD](index.html#ci-cd) gồm 20 bài trong 5 tuần. Thực hành với PHP 8.3 và Laravel 12, từ tích hợp liên tục đến viết workflow GitHub Actions, quản lý bản dựng, triển khai an toàn và xử lý sự cố. Mã mẫu nằm trong [assets/ci-cd.js](assets/ci-cd.js).

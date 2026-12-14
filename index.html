@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sổ tay Senior · PHP &amp; Web, System Design, Claude Developer, CI/CD và Mobile</title>
-<meta name="description" content="Ôn phỏng vấn PHP, Laravel, CakePHP, Vue.js, Node.js, TypeScript, thiết kế hệ thống, Claude Developer, CI/CD và Flutter cho mobile qua câu hỏi, ví dụ mã, bài tập và lộ trình tự học.">
+<meta name="description" content="Ôn phỏng vấn PHP, Laravel, CakePHP, Vue.js, ReactJS, Node.js, TypeScript, thiết kế hệ thống, Claude Developer, CI/CD và Flutter cho mobile qua câu hỏi, ví dụ mã, bài tập và lộ trình tự học.">
 <link rel="stylesheet" href="assets/app.css?v=c6d052a9d442">
 <script>try{if(JSON.parse(localStorage.getItem('senior-glass'))===false)document.documentElement.classList.remove('glass')}catch{}</script>
 </head>
@@ -22,10 +22,10 @@
 <div class="frame workspace">
 <aside class="rail">
 <div class="progress"><div><strong id="count"></strong><span id="percent"></span></div>
-<progress aria-label="Tiến độ lộ trình" max="158" value="0"></progress>
+<progress aria-label="Tiến độ lộ trình" max="166" value="0"></progress>
 <div id="storage" hidden>Chỉ lưu tạm trong phiên này.</div></div>
 <div class="railTitle" id="menuTitle">Chủ đề</div>
-<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>158</small></a>
+<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>166</small></a>
 <a href="#s1"><span>01</span>PHP hiện đại<small></small></a>
 <a href="#s2"><span>02</span>OOP và kiến trúc mã<small></small></a>
 <a href="#s3"><span>03</span>Laravel<small></small></a>
@@ -40,10 +40,11 @@
 <a href="#s12"><span>12</span>Live coding và bài tập<small></small></a>
 <a href="#s13"><span>13</span>Kinh nghiệm và dẫn dắt<small></small></a>
 <a href="#s14"><span>14</span>Node.js và TypeScript<small></small></a>
+<a href="#s15"><span>15</span>ReactJS<small></small></a>
 </nav>
 
 <nav id="weeksNav" aria-label="Tuần học" hidden></nav>
-<select id="topics" aria-label="Chọn chủ đề"><option value="all">Tất cả chủ đề</option><option value="s1">01 · PHP hiện đại</option><option value="s2">02 · OOP và kiến trúc mã</option><option value="s3">03 · Laravel</option><option value="s4">04 · CakePHP</option><option value="s5">05 · SQL và tính nhất quán</option><option value="s6">06 · HTTP, API và bảo mật</option><option value="s7">07 · JavaScript và Vue.js</option><option value="s8">08 · Kiểm thử và chất lượng mã</option><option value="s9">09 · System Design, Redis và queue</option><option value="s10">10 · CI/CD, Docker và DevOps</option><option value="s11">11 · AWS và hạ tầng</option><option value="s12">12 · Live coding và bài tập</option><option value="s13">13 · Kinh nghiệm và dẫn dắt</option><option value="s14">14 · Node.js và TypeScript</option></select>
+<select id="topics" aria-label="Chọn chủ đề"><option value="all">Tất cả chủ đề</option><option value="s1">01 · PHP hiện đại</option><option value="s2">02 · OOP và kiến trúc mã</option><option value="s3">03 · Laravel</option><option value="s4">04 · CakePHP</option><option value="s5">05 · SQL và tính nhất quán</option><option value="s6">06 · HTTP, API và bảo mật</option><option value="s7">07 · JavaScript và Vue.js</option><option value="s8">08 · Kiểm thử và chất lượng mã</option><option value="s9">09 · System Design, Redis và queue</option><option value="s10">10 · CI/CD, Docker và DevOps</option><option value="s11">11 · AWS và hạ tầng</option><option value="s12">12 · Live coding và bài tập</option><option value="s13">13 · Kinh nghiệm và dẫn dắt</option><option value="s14">14 · Node.js và TypeScript</option><option value="s15">15 · ReactJS</option></select>
 <select id="weekPick" aria-label="Chọn tuần học" hidden></select>
 </aside>
 <main id="content" tabindex="-1">
@@ -2494,13 +2495,181 @@ export async function verifyRoute() {
 <p class="rationale"><b>P2 · Tùy vị trí.</b> TestingModule giúp kiểm tra hợp đồng HTTP qua các thành phần của NestJS. <span>Tham khảo · <a href="https://docs.nestjs.com/fundamentals/testing" target="_blank" rel="noopener noreferrer">NestJS · Testing ↗</a></span></p>
 </div></details></article>
 </section>
+<section data-topic="s15"><header><div><h2>ReactJS</h2>React 19 · State, Hooks, hiệu năng và SSR · <a href="https://react.dev/learn">React ↗</a></div><strong></strong></header>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 159" id="q159"><details><summary><span class="tier">P2</span><small>159</small>Vì sao bấm “Thêm 2” nhưng giỏ hàng chỉ tăng một sản phẩm?</summary><div class="solution">
+<p class="short">Mỗi lần render cung cấp một giá trị state cố định cho handler. Hai lần gọi setCount(count + 1) trong cùng handler đều yêu cầu thay bằng cùng một giá trị.</p>
+<p>Khi kết quả phụ thuộc giá trị trước, tôi truyền hàm cập nhật. React lần lượt áp dụng các hàm trong hàng đợi. Tôi giữ hàm này thuần để việc React gọi lại khi kiểm tra trong môi trường phát triển không làm gửi đơn hai lần.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 159">Sao chép</button></div>
+<pre tabindex="0"><code>import { useState } from 'react'
+
+export function Cart() {
+  const [count, setCount] = useState(0)
+  function addTwo() {
+    setCount(n =&gt; n + 1)
+    setCount(n =&gt; n + 1)
+  }
+  return &lt;button onClick={addTwo}&gt;Thêm 2 · {count}&lt;/button&gt;
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Nếu thay dòng cập nhật thứ hai bằng setCount(count + 1), kết quả từ 0 là bao nhiêu? Đổi thứ tự hai dòng và giải thích vì sao kết quả thay đổi.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Cần hiểu hàng đợi cập nhật khi nhiều thao tác React cùng thay đổi một giá trị. <span>Tham khảo · <a href="https://react.dev/learn/queueing-a-series-of-state-updates" target="_blank" rel="noopener noreferrer">React · State updates ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 160" id="q160"><details><summary><span class="tier">P2</span><small>160</small>Đổi khách hàng nhưng form vẫn hiện ghi chú của người trước. Sửa ở đâu?</summary><div class="solution">
+<p class="short">React giữ state khi cùng loại component ở cùng vị trí và cùng key. Nếu bản nháp chỉ thuộc một khách hàng, dùng ID ổn định làm key cho phần form cần khởi tạo lại.</p>
+<p>Tôi đặt key ở ranh giới nhỏ nhất để giữ các bộ lọc và vị trí cuộn bên ngoài form. Nếu người dùng cần quay lại bản nháp cũ, tôi lưu bản nháp theo customerId ở component cha và quy định lúc nào xóa nó.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 160">Sao chép</button></div>
+<pre tabindex="0"><code>import { useState } from 'react'
+
+function Draft() {
+  const [note, setNote] = useState('')
+  return &lt;textarea value={note} onChange={e =&gt; setNote(e.target.value)} /&gt;
+}
+
+export function Customer({ id }: { id: string }) {
+  return &lt;Draft key={id} /&gt;
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Nhập ghi chú ở A, chuyển sang B rồi quay lại A. Kết quả nào phù hợp với chính sách lưu nháp? Vì sao key ngẫu nhiên có thể làm mất cả focus?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Danh tính component trong React quyết định khi nào state cục bộ được giữ lại. <span>Tham khảo · <a href="https://react.dev/learn/preserving-and-resetting-state" target="_blank" rel="noopener noreferrer">React · Preserving state ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 161" id="q161"><details><summary><span class="tier">P2</span><small>161</small>Gõ tìm kiếm nhanh khiến kết quả cũ ghi đè kết quả mới. Xử lý race condition thế nào?</summary><div class="solution">
+<p class="short">Tôi hủy request khi từ khóa đổi và chỉ cho phép effect còn hiệu lực cập nhật giao diện. Cả nhánh thành công lẫn nhánh lỗi đều phải tuân theo quy tắc này.</p>
+<p>Ví dụ API trả văn bản. Kết quả đi kèm từ khóa để giao diện có thể ẩn dữ liệu của truy vấn trước ngay trong lần render mới. AbortController giúp giảm I/O còn cờ active bảo vệ cả các bước xử lý bất đồng bộ sau fetch.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 161">Sao chép</button></div>
+<pre tabindex="0"><code>import { useEffect, useState } from 'react'
+
+export function Search({ query }: { query: string }) {
+  const [result, setResult] = useState&lt;{ query: string, text: string }&gt;()
+  useEffect(() =&gt; {
+    const controller = new AbortController()
+    let active = true
+    async function load() {
+      try {
+        const url = '/search?q=' + encodeURIComponent(query)
+        const response = await fetch(url, { signal: controller.signal })
+        if (!response.ok) throw new Error(String(response.status))
+        const text = await response.text()
+        if (active) setResult({ query, text })
+      } catch {
+        if (active) setResult({ query, text: 'Tìm kiếm thất bại' })
+      }
+    }
+    void load()
+    return () =&gt; {
+      active = false
+      controller.abort()
+    }
+  }, [query])
+  return &lt;p&gt;{result?.query === query ? result.text : 'Đang tìm…'}&lt;/p&gt;
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Cho truy vấn A trả về sau B, thử cả khi A thành công và khi A lỗi. Sau đó tháo component lúc B còn chờ và kiểm tra tín hiệu hủy.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Đồng bộ dữ liệu qua effect đòi hỏi kiểm soát vòng đời từng truy vấn trong React. <span>Tham khảo · <a href="https://react.dev/reference/react/useEffect" target="_blank" rel="noopener noreferrer">React · useEffect ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 162" id="q162"><details><summary><span class="tier">P2</span><small>162</small>Vì sao bật StrictMode lại thấy hai lần kết nối WebSocket?</summary><div class="solution">
+<p class="short">Khi StrictMode bao toàn bộ ứng dụng ở môi trường phát triển, React chạy thêm một chu kỳ thiết lập và dọn dẹp effect lúc mount. Tôi kiểm tra số kết nối còn hoạt động sau khi ổn định.</p>
+<p>Mỗi lần thiết lập cần trả về cleanup đóng đúng socket vừa tạo. Dùng ref để chặn lần chạy tiếp theo có thể khiến component mất kết nối sau cleanup. Nếu có lịch tự kết nối lại, cleanup cũng cần hủy timer và ngăn callback cũ mở socket mới.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 162">Sao chép</button></div>
+<pre tabindex="0"><code>import { useEffect } from 'react'
+
+export function useRoom(url: string) {
+  useEffect(() =&gt; {
+    const socket = new WebSocket(url)
+    return () =&gt; socket.close()
+  }, [url])
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Dùng WebSocket giả để đếm kết nối sau mount, đổi phòng và unmount. Khi các thao tác đóng hoàn tất, số kết nối mong đợi lần lượt là 1, 1 và 0.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> StrictMode giúp phát hiện lỗi quản lý tài nguyên trong React. <span>Tham khảo · <a href="https://react.dev/reference/react/StrictMode" target="_blank" rel="noopener noreferrer">React · StrictMode ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 163" id="q163"><details><summary><span class="tier">P2</span><small>163</small>Đã bọc từng hàng bằng memo, vì sao chọn một hàng vẫn render lại cả bảng?</summary><div class="solution">
+<p class="short">React mặc định so sánh từng prop bằng Object.is. Callback tạo trong map hoặc object mới ở mỗi render khiến props thay đổi ngay cả khi dữ liệu hàng vẫn như cũ.</p>
+<p>Tôi đo bằng Profiler rồi truyền ID, trạng thái được chọn và hàm setter ổn định. Callback tạo bên trong Row chỉ xuất hiện khi hàng đó render. Nếu viết hàm so sánh riêng mà bỏ qua callback, người dùng có thể kích hoạt logic giữ dữ liệu cũ.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 163">Sao chép</button></div>
+<pre tabindex="0"><code>import { memo, useState } from 'react'
+
+type Props = { id: string, selected: boolean, select: (id: string) =&gt; void }
+
+const Row = memo(function Row({ id, selected, select }: Props) {
+  return &lt;button aria-pressed={selected} onClick={() =&gt; select(id)}&gt;{id}&lt;/button&gt;
+})
+
+export function Table({ ids }: { ids: string[] }) {
+  const [current, select] = useState&lt;string&gt;()
+  return ids.map(id =&gt;
+    &lt;Row key={id} id={id} selected={current === id} select={select} /&gt;
+  )
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Khi chuyển từ A sang B, những hàng nào đổi props? Đo lại khi mỗi hàng đọc một context có giá trị thay đổi theo lựa chọn.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Tối ưu bảng React cần xác định nguyên nhân render và chi phí thực tế. <span>Tham khảo · <a href="https://react.dev/reference/react/memo" target="_blank" rel="noopener noreferrer">React · memo ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 164" id="q164"><details><summary><span class="tier">P2</span><small>164</small>Lọc danh sách lớn khiến ô nhập bị giật. Khi nào dùng useDeferredValue?</summary><div class="solution">
+<p class="short">Tôi cập nhật ngay giá trị điều khiển ô nhập và cho phần danh sách nhận giá trị trễ. React có thể ưu tiên lần gõ mới khi đang render kết quả ở nền.</p>
+<p>Tách danh sách thành component dùng memo và giữ tham chiếu items ổn định để có thể bỏ qua render nặng khi từ khóa trễ còn giữ nguyên. Nếu một lần filter đồng bộ đã chiếm quá nhiều thời gian, cần giảm dữ liệu hoặc chuyển phép tính sang worker.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 164">Sao chép</button></div>
+<pre tabindex="0"><code>import { memo, useDeferredValue, useState } from 'react'
+
+type Items = { items: string[] }
+
+const Results = memo(function Results({ items, query }: Items &amp; { query: string }) {
+  return &lt;ul&gt;{items.filter(id =&gt; id.includes(query)).map(id =&gt;
+    &lt;li key={id}&gt;{id}&lt;/li&gt;
+  )}&lt;/ul&gt;
+})
+
+export function Filter({ items }: Items) {
+  const [query, setQuery] = useState('')
+  const deferred = useDeferredValue(query)
+  return &lt;&gt;
+    &lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} /&gt;
+    &lt;div aria-busy={query !== deferred}&gt;
+      &lt;Results items={items} query={deferred} /&gt;
+    &lt;/div&gt;
+  &lt;/&gt;
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Dùng danh sách ID duy nhất, giảm tốc CPU rồi gõ nhanh. Nếu mỗi từ khóa gọi API, vì sao vẫn cần debounce hoặc cache để kiểm soát số request?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Ưu tiên cập nhật giao diện là kỹ năng tối ưu tương tác trong React. <span>Tham khảo · <a href="https://react.dev/reference/react/useDeferredValue" target="_blank" rel="noopener noreferrer">React · useDeferredValue ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 165" id="q165"><details><summary><span class="tier">P2</span><small>165</small>Kết nối kho dữ liệu ngoài React thế nào để tránh render lặp vô hạn?</summary><div class="solution">
+<p class="short">Dùng useSyncExternalStore với subscribe trả về hàm hủy đăng ký và getSnapshot trả về giá trị ổn định khi dữ liệu chưa đổi. React so sánh snapshot bằng Object.is.</p>
+<p>Ví dụ đọc tín hiệu mạng của trình duyệt dưới dạng boolean. Nếu store chứa object có thể thay đổi, tôi tạo snapshot bất biến khi dữ liệu đổi và giữ lại nó giữa các lần đọc. Tạo object mới mỗi lần đọc có thể khiến React liên tục yêu cầu cập nhật.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 165">Sao chép</button></div>
+<pre tabindex="0"><code>import { useSyncExternalStore } from 'react'
+
+function subscribe(notify: () =&gt; void) {
+  window.addEventListener('online', notify)
+  window.addEventListener('offline', notify)
+  return () =&gt; {
+    window.removeEventListener('online', notify)
+    window.removeEventListener('offline', notify)
+  }
+}
+
+export function useOnline() {
+  return useSyncExternalStore(subscribe, () =&gt; navigator.onLine, () =&gt; true)
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Giả lập trình duyệt offline khi trang SSR tải lần đầu. Giá trị true là giả định ban đầu dùng chung khi hydrate. Làm sao kiểm tra API thực sự truy cập được khi trình duyệt báo online?</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Đây là hợp đồng React dùng để đọc nguồn dữ liệu có cơ chế đăng ký riêng. <span>Tham khảo · <a href="https://react.dev/reference/react/useSyncExternalStore" target="_blank" rel="noopener noreferrer">React · useSyncExternalStore ↗</a></span></p>
+</div></details></article>
+<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 166" id="q166"><details><summary><span class="tier">P2</span><small>166</small>Trang SSR báo hydration mismatch ở thời gian đơn hàng. Chẩn đoán thế nào?</summary><div class="solution">
+<p class="short">So sánh HTML do server gửi với lần render đầu tiên phía client. Cùng timestamp có thể cho ra chuỗi khác nhau khi múi giờ hoặc locale khác nhau.</p>
+<p>Tôi truyền chuỗi ISO đã chuẩn hóa từ server, dùng chính chuỗi đó cho lần render đầu rồi định dạng theo trình duyệt sau khi mount. Nếu server đã biết múi giờ người dùng, có thể truyền sẵn nhãn hiển thị để giảm thay đổi bố cục.</p>
+<div class="example"><div class="lang"><b>TypeScript · React (TSX)</b><button class="copy" type="button" aria-label="Sao chép mã câu 166">Sao chép</button></div>
+<pre tabindex="0"><code>import { useEffect, useState } from 'react'
+
+export function OrderTime({ iso }: { iso: string }) {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() =&gt; setMounted(true), [])
+  const label = mounted ? new Date(iso).toLocaleString() : iso
+  return &lt;time dateTime={iso}&gt;{label}&lt;/time&gt;
+}</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Render server ở UTC, mở trình duyệt ở Asia/Ho_Chi_Minh và theo dõi onRecoverableError của hydrateRoot. Kiểm tra thêm khi JavaScript tải chậm.</p>
+<p class="rationale"><b>P2 · Tùy vị trí.</b> Tính nhất quán của HTML ban đầu là yêu cầu khi dùng React với SSR. <span>Tham khảo · <a href="https://react.dev/reference/react-dom/client/hydrateRoot" target="_blank" rel="noopener noreferrer">React · hydrateRoot ↗</a></span></p>
+</div></details></article>
+</section>
 </div>
 <div id="nextTopic"><button id="prev">← Chủ đề trước</button><button id="next">Chủ đề tiếp →</button></div>
 <footer id="nguon"><details><summary>Nguồn và phạm vi</summary>
 <p>Đây là bộ câu hỏi tự biên soạn theo kỹ năng trong mô tả tuyển dụng và các chủ đề luyện phỏng vấn. Mức ưu tiên là gợi ý học tập, không phải thống kê tần suất hay đề nội bộ. Tin tuyển dụng có thể hết hạn.</p>
 <ul><li><a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer">GTEMAS · Senior PHP/Laravel</a> đề cập Redis, test, CI, giám sát worker và nhiều cách triển khai. <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021">WAO · Senior PHP Engineer</a> nêu GitHub Actions và hạ tầng cloud.</li>
 <li><a href="https://heynatively.com/interview-questions/php">Natively · Các chủ đề phỏng vấn PHP</a> và <a href="https://www.reddit.com/r/PHP/comments/1vhvlmq/recent_phplaravel_interview_questions/">chia sẻ của ứng viên trên r/PHP</a> dùng để tham khảo dạng câu hỏi.</li>
-<li>Ví dụ dựa trên PHP 8.x, Laravel 12.x, CakePHP 5.x, Vue 3, Node.js 22, NestJS 11 và MySQL 8.4. Đối chiếu phiên bản dự án trước khi áp dụng. Mỗi mục có liên kết đọc thêm.</li>
+<li>Ví dụ dựa trên PHP 8.x, Laravel 12.x, CakePHP 5.x, Vue 3, React 19, Node.js 22, NestJS 11 và MySQL 8.4. Đối chiếu phiên bản dự án trước khi áp dụng. Mỗi mục có liên kết đọc thêm.</li>
 <li>Tra cứu ví dụ tại <a href="https://laravel.com/docs/12.x/container">Laravel Container</a>, <a href="https://laravel.com/docs/12.x/http-client">HTTP Client</a>, <a href="https://book.cakephp.org/5/en/orm/saving-data.html">CakePHP Saving Data</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL Isolation</a> và <a href="https://vuejs.org/guide/reusability/composables.html">Vue Composables</a>.</li>
 <li>Đối chiếu phần vận hành với <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws">GitHub OIDC</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html">RDS Multi-AZ</a>, <a href="https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/s3-presigned-url.html">S3 Presigned URL</a> và <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html">SQS Visibility Timeout</a>.</li>
 <li>Đọc sâu về <a href="https://book.cakephp.org/5/en/orm/validation.html">CakePHP validation</a>, <a href="https://vuejs.org/guide/best-practices/performance.html">hiệu năng Vue</a>, <a href="https://docs.docker.com/build/building/multi-stage/">Docker multi-stage</a> và <a href="https://laravel.com/docs/12.x/deployment">triển khai Laravel</a>.</li></ul><a href="#top">↑ Về đầu trang</a></details></footer>
@@ -2533,7 +2702,7 @@ export async function verifyRoute() {
 <p id="legend-p0"><b>P0 · Bắt buộc nắm vững</b> <span>Ôn trước. Bạn cần giải thích được cách làm, rủi ro và cách kiểm tra kết quả.</span></p>
 <p id="legend-p1"><b>P1 · Nên nắm vững</b> <span>Ôn sau P0. Chuẩn bị một ví dụ thực tế và so sánh các cách xử lý.</span></p>
 <p id="legend-p2"><b>P2 · Tùy vị trí</b> <span>Ưu tiên nếu mô tả công việc yêu cầu công nghệ hoặc kỹ năng này.</span></p>
-<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 158 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
+<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 166 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
 <p>Mức ôn do người biên soạn đề xuất dựa trên phạm vi công việc và hậu quả khi xử lý sai. Mỗi lời giải có lý do và liên kết tham khảo về năng lực hoặc chủ đề. Các nguồn không đo tần suất ra đề.</p>
 </details>
 <details class="note"><summary>Cách dùng ví dụ và kế hoạch ôn 14 ngày</summary>
