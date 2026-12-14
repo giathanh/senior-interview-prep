@@ -10,6 +10,10 @@ Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể 
 4. [CI/CD](index.html#ci-cd) gồm 20 bài trong 5 tuần. Thực hành với PHP 8.3 và Laravel 12, từ tích hợp liên tục đến viết workflow GitHub Actions, quản lý bản dựng, triển khai an toàn và xử lý sự cố. Mã mẫu nằm trong [assets/ci-cd.js](assets/ci-cd.js).
 5. [Mobile](index.html#mobile) gồm 16 câu phỏng vấn trong 4 tuần về Flutter, Dart và các tình huống trên Android, iOS. Mỗi câu có gợi ý trả lời và câu hỏi đào sâu.
 
+**Trắc nghiệm** có 259 câu. Mỗi câu hỏi hoặc bài học trong danh sách có một câu trắc nghiệm tương ứng, gồm 166 câu PHP & Web, 38 câu System Design, 19 câu Claude Developer, 20 câu CI/CD và 16 câu Mobile. Chọn **Bắt đầu**, chọn một đáp án A–D rồi bấm **Câu tiếp**. Bạn có thể quay lại sửa trước khi bấm **Xem kết quả**. Mỗi câu sai đều có đáp án bạn chọn, đáp án đúng và lời giải. Có thể luyện riêng các câu sai hoặc làm lại toàn bộ. Nút **Xem lại** ở câu sai mở bài gốc. Bài trắc nghiệm bao quát cả mục đang chọn, độc lập với bộ lọc. Ở **Tất cả chủ đề**, bài tổng hợp gồm đủ 166 câu PHP & Web.
+
+Đóng hộp thoại vẫn giữ lượt làm bài cho đến khi bạn chuyển mục hoặc tải lại trang. Điểm trắc nghiệm độc lập với tiến độ tự đánh dấu.
+
 Tiến độ lưu trong trình duyệt theo địa chỉ truy cập. Nếu đã học bằng file PHP cũ và chưa thấy dấu tích, mở [file cũ](on-phong-van-senior-php.html), bấm **Xuất tiến độ PHP**, sau đó vào **? → Nhập tiến độ PHP** ở trang chính. Dữ liệu nhập chỉ điền vào câu chưa học.
 
 Mỗi lần push lên `main`, [GitHub Actions](.github/workflows/pages.yml) tự cập nhật `?v=` theo nội dung từng file CSS và JS trong bản xuất bản lên GitHub Pages. Bạn chỉ cần commit các file đã sửa. Workflow giữ nguyên mã nguồn trong Git. Để xem trước các version mới ở máy cá nhân, chạy `python3 scripts/version-assets.py`.
@@ -19,6 +23,7 @@ Mỗi lần push lên `main`, [GitHub Actions](.github/workflows/pages.yml) tự
 | File | Nội dung |
 |---|---|
 | [`index.html`](index.html) | Bản chính dùng để học và cập nhật nội dung (câu hỏi, lời giải, ví dụ). |
+| [`assets/quiz-data.js`](assets/quiz-data.js) | 259 câu trắc nghiệm và lời giải theo mã câu gốc. Chạy `node scripts/check-quiz.js` sau khi sửa để kiểm tra độ phủ và cấu trúc. |
 | [`assets/app.css`](assets/app.css) | Toàn bộ giao diện: theme sáng/tối, hiệu ứng kính và dải màu khi hover. |
 | [`assets/app.js`](assets/app.js) | Mã chạy trang: lọc, tìm kiếm, luyện từng câu, lưu và chuyển tiến độ. |
 | [`assets/prism.js`](assets/prism.js), [`assets/highlight.js`](assets/highlight.js) | PrismJS 1.30.0 (MIT, đóng gói sẵn để dùng offline) và đoạn tô màu mã, đánh số dòng trong ví dụ. |

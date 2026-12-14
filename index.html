@@ -80,6 +80,10 @@
 </g></svg>
 
 </div>
+<div id="quizBar" hidden>
+<div><strong>Trắc nghiệm</strong><span id="quizInfo"></span></div>
+<button class="primary" id="quizStart" aria-haspopup="dialog">Bắt đầu</button>
+</div>
 <div id="practice">
 <div class="tools">
 <label class="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Tìm câu hỏi hoặc mã…" aria-label="Tìm câu hỏi, lời giải và mã"></label>
@@ -2695,6 +2699,15 @@ export function OrderTime({ iso }: { iso: string }) {
 <div id="finish" hidden><button id="retry">Luyện lại câu còn yếu</button><button id="back" class="primary">Về danh sách</button></div>
 </dialog>
 
+<dialog id="quiz" aria-labelledby="quizTitle">
+<div class="line"><strong id="quizTopic"></strong><button id="quizClose">Đóng</button></div>
+<div id="quizStep" class="kicker"></div>
+<progress id="quizProgress" aria-label="Số câu đã trả lời"></progress>
+<h2 id="quizTitle" tabindex="-1"></h2>
+<div id="quizBody"></div>
+<div id="quizActions"></div>
+</dialog>
+
 <dialog id="help" aria-labelledby="helpTitle">
 <div class="line"><h2 id="helpTitle">Cách dùng sổ tay</h2><button id="hideHelp">Đóng ×</button></div>
 <p>Chọn PHP &amp; Web để luyện từng câu. Sang System Design để học theo tuần, tự trả lời rồi mở lời giải và các câu liên quan. Với Claude Developer, chọn từng bài để đọc tóm tắt. Trong CI/CD, mở từng bài, làm bài tập rồi đánh dấu đã học. Trong Mobile, tự trả lời từng câu về Flutter, Android và iOS rồi mở gợi ý để đối chiếu.</p>
@@ -2728,6 +2741,7 @@ export function OrderTime({ iso }: { iso: string }) {
 <script src="assets/highlight.js?v=29d5c0f69034"></script>
 <script src="assets/ci-cd.js"></script>
 <script src="assets/mobile.js"></script>
+<script src="assets/quiz-data.js"></script>
 <script src="assets/app.js?v=bcb543e9b89b"></script>
 </body>
 </html>

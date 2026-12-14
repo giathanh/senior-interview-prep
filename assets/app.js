@@ -1367,6 +1367,8 @@ function route(){
   })
   if(dialog.open)dialog.close()
   $('#help').close()
+  $('#quiz').close()
+  $('#quizBar').hidden=!!note
   $('#practice').hidden=$('#phpNav').hidden=topics.hidden=!!course
   $('#weeksNav').hidden=weekPick.hidden=!course
   $('#course').hidden=!course||!!note
@@ -1380,6 +1382,7 @@ function route(){
     week=note?noteIndex[note].week:course.weeks.find(w=>w.id===id)||course.weeks.find(w=>w.items.some(i=>!done[i.id]))||course.weeks[0]
     links[currentTab].href='#'+week.id
     showCourse(note)
+    if(!note)setupQuiz(week.id)
     if(!note&&fromNote){
       const row=$('#item-'+fromNote)
       if(row){
@@ -1399,6 +1402,7 @@ function route(){
   $('#list').classList.toggle('multi',!section)
   $('#chapter').textContent=section?'Chủ đề '+topics.value.slice(1).padStart(2,'0')+' / '+sections.length:'PHP & Web'
   $('#heading').textContent=section?section.querySelector('h2').textContent:topics.selectedOptions[0].textContent
+  setupQuiz(topics.value)
   const subtitle=$('#subtitle')
   if(section){
     const head=section.querySelector('header>div').cloneNode(true)
@@ -1478,3 +1482,130 @@ function exportProgress(){
 $('#export').onclick=exportProgress
 route()
 init()
+
+function setupQuiz(id){
+  const modal=$('#quiz'), start=$('#quizStart'), title=$('#quizTitle')
+  const body=$('#quizBody'), actions=$('#quizActions'), progress=$('#quizProgress')
+  const mixed=id==='all'
+  const sources=course?week.items:rows.filter(row=>mixed||row.parentElement.dataset.topic===id)
+  const pool=sources.map(source=>source.id)
+  $('#quizBar').hidden=!pool.length
+  if(!pool.length)return
+  const letters='ABCD'
+  const info=$('#quizInfo')
+  info.textContent=pool.length+(mixed?' câu · toàn bộ 15 chủ đề':' câu · chọn 1 đáp án mỗi câu')
+  start.textContent='Bắt đầu'
+  $('#quizTopic').textContent=mixed?'Tổng hợp PHP & Web':$('#heading').textContent
+  $('#quizClose').onclick=()=>modal.close()
+  let questions, position
+
+  function begin(items){
+    questions=items.map(sourceId=>{
+      const item=quizData[sourceId]
+      const options=item.slice(1,5)
+      for(let i=options.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1))
+        const temp=options[i]
+        options[i]=options[j]
+        options[j]=temp
+      }
+      return {sourceId,item,options,correct:options.indexOf(item[1]),choice:null}
+    })
+    position=0
+    progress.max=questions.length
+    start.textContent='Tiếp tục'
+    if(!modal.open)modal.showModal()
+    showQuestion()
+  }
+
+  function screen(step,heading){
+    $('#quizStep').textContent=step
+    title.textContent=heading
+    body.replaceChildren()
+    actions.replaceChildren()
+    modal.scrollTop=0
+    title.focus({preventScroll:true})
+  }
+
+  function action(label,handler,primary=false){
+    const button=el('button',primary?'primary':null,label)
+    button.onclick=handler
+    actions.append(button)
+    return button
+  }
+
+  function showQuestion(){
+    const q=questions[position]
+    const last=position===questions.length-1
+    screen('Câu '+(position+1)+' / '+questions.length,q.item[0])
+    function update(){
+      progress.value=questions.filter(question=>question.choice!==null).length
+      next.disabled=q.choice===null
+      info.textContent=progress.value+' / '+questions.length+' câu đã trả lời'
+    }
+    const group=el('div','quizOptions')
+    group.setAttribute('role','radiogroup')
+    group.setAttribute('aria-labelledby','quizTitle')
+    q.options.forEach((option,i)=>{
+      const label=el('label'), input=el('input')
+      input.type='radio'
+      input.name='quizChoice'
+      input.checked=i===q.choice
+      input.onchange=()=>{
+        q.choice=i
+        update()
+      }
+      label.append(input,el('b',null,letters[i]),el('span',null,option))
+      group.append(label)
+    })
+    body.append(group)
+    action('Câu trước',()=>{position--;showQuestion()}).disabled=position===0
+    const next=action(last?'Xem kết quả':'Câu tiếp',()=>{
+      if(last)results()
+      else{position++;showQuestion()}
+    },true)
+    update()
+  }
+
+  function results(){
+    const wrong=questions.filter(q=>q.choice!==q.correct)
+    const score=questions.length-wrong.length
+    screen('Kết quả · '+Math.round(score/questions.length*100)+'%', 'Bạn trả lời đúng '+score+'/'+questions.length+' câu')
+    start.textContent='Xem kết quả'
+    info.textContent='Đúng '+score+'/'+questions.length+' câu'
+    if(!wrong.length)body.append(el('p','quizRight','Chính xác tất cả! Bạn đã hoàn thành bài trắc nghiệm.'))
+    questions.forEach(({sourceId,item,choice,correct,options},i)=>{
+      if(choice===correct)return
+      const review=el('div','quizReview')
+      review.append(
+        el('strong',null,'Câu '+(i+1)+' · Sai — '+item[0]),
+        el('p','quizWrong','Bạn chọn '+letters[choice]+'. '+options[choice]),
+        el('p','quizRight','Đáp án đúng '+letters[correct]+'. '+options[correct]),
+        el('p',null,item[5])
+      )
+      const source=document.getElementById(course?'item-'+sourceId:sourceId)
+      const link=el('button','quizSource',course?'Xem lại bài '+(pool.indexOf(sourceId)+1):'Xem lại câu '+sourceId.slice(1))
+      link.onclick=()=>{
+        modal.close()
+        if(source.hidden)$('#reset').click()
+        const details=source.querySelector('details')
+        if(details)details.open=true
+        source.querySelector('summary,input').focus({preventScroll:true})
+        source.scrollIntoView({block:'center'})
+      }
+      review.append(link)
+      body.append(review)
+    })
+    action('Làm lại toàn bộ',restart,!wrong.length)
+    if(wrong.length)action('Luyện lại '+wrong.length+' câu sai',()=>begin(wrong.map(q=>q.sourceId)),true)
+  }
+
+  function restart(){
+    begin(pool)
+  }
+  start.onclick=()=>{
+    if(!questions)return restart()
+    modal.showModal()
+    title.focus({preventScroll:true})
+  }
+}
