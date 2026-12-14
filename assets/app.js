@@ -1453,7 +1453,9 @@ $('#readFile').onchange=async e=>{
   try{
     if(file.size>50000)throw Error()
     const data=JSON.parse(await file.text())
-    if(!Array.isArray(data)||data.length!==rows.length||data.some(v=>!['new','review','done'].includes(v)))throw Error()
+    // Earlier exports follow the same question order, with fewer entries.
+    const supportedLengths=[138,150,158,rows.length]
+    if(!Array.isArray(data)||!supportedLengths.includes(data.length)||data.some(v=>!['new','review','done'].includes(v)))throw Error()
     let n=0
     data.forEach((v,i)=>{
       if(v!=='new'&&rows[i].dataset.state==='new'){save(rows[i],v);n++}
