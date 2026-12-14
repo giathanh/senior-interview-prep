@@ -1,6 +1,6 @@
 # Tuần 3: Agents và MCP
 
-Tuần này học bốn khoá **Introduction to MCP**, **MCP: Advanced topics**, **Introduction to subagents**, **Introduction to agent skills**, và đọc bài **Building effective agents**. Nội dung thuộc hai phần thi Agents & Workflows (~15%) và Tools & MCP (~11%).
+Tuần này học bốn khoá **Introduction to MCP**, **MCP: Advanced topics**, **Introduction to subagents**, **Introduction to agent skills**, và đọc bài **Building effective agents**. Nội dung thuộc hai phần thi Agents & Workflows (17%) và Tools & MCP (10%), theo đề cương hiệu lực từ 7/12/2026.
 
 ## 1. Workflow hay agent (bài Building effective agents)
 
@@ -54,11 +54,12 @@ Tuần này học bốn khoá **Introduction to MCP**, **MCP: Advanced topics**,
 
 ## 3. MCP nâng cao
 
-**Tính năng nâng cao:**
+**Tính năng nâng cao** (theo khoá học, đúng đến đặc tả 2025-11-25):
 
 - **Sampling:** server nhờ client gọi LLM hộ. Server không cần API key riêng, client giữ quyền kiểm soát và chi phí.
 - **Notifications:** server gửi log và tiến độ cho tác vụ chạy lâu.
 - **Roots:** client cho server biết thư mục hoặc URI nào được phép truy cập.
+- **Từ đặc tả 2026-07-28:** Sampling, Roots và Logging bị deprecated, vẫn chạy thêm ít nhất 12 tháng. Server mới nên tự gọi API LLM, nhận đường dẫn qua tham số tool hoặc cấu hình, và ghi log ra stderr. Server không còn tự gửi request về client; elicitation đi qua kết quả `InputRequiredResult`.
 
 **Các loại thông điệp:**
 
@@ -70,15 +71,21 @@ Tuần này học bốn khoá **Introduction to MCP**, **MCP: Advanced topics**,
 
 - **STDIO:**
   - Client chạy server như tiến trình con, giao tiếp qua stdin/stdout.
-  - Mở đầu bằng bắt tay `initialize` rồi `initialized`.
   - Chỉ dùng trên cùng máy.
 - **Streamable HTTP:**
   - Server là một endpoint HTTP. Phản hồi là JSON hoặc stream SSE.
-  - Phiên được theo dõi bằng header session id.
+  - Đến đặc tả 2025-11-25, phiên được theo dõi bằng header `Mcp-Session-Id`.
   - Dùng cho server từ xa hoặc dùng chung.
-- **Stateless HTTP:**
+- **Stateless HTTP** (với đặc tả cũ):
   - Tắt trạng thái phiên để chạy nhiều bản server sau load balancer.
   - Đổi lại mất các tính năng cần server chủ động gửi về client, như sampling hay notification theo phiên.
+
+**Thay đổi ở đặc tả 2026-07-28:**
+
+- Bỏ bước bắt tay `initialize`/`initialized` (trước đây áp dụng cho mọi transport). Client gửi phiên bản và capabilities trong `_meta` của từng request, và gọi `server/discover` để biết server hỗ trợ gì.
+- Streamable HTTP bỏ session và header `Mcp-Session-Id`, nên giao thức không còn trạng thái phiên.
+- Transport HTTP+SSE cũ bị deprecated.
+- Đề cương thi chỉ nêu resources, tools, prompts, chọn transport (stdio hay HTTP) và xác thực, nên không cần học sâu lifecycle hay sampling.
 
 **Gọi MCP từ Claude API có hai cách:**
 
@@ -220,7 +227,8 @@ asyncio.run(main())
 
 - **"Các bước đã biết trước, cần ổn định"** → đáp án thường là workflow, không phải agent.
 - **"Dữ liệu chỉ để đọc, ứng dụng quyết định đưa vào context"** → đáp án là resource, không phải tool.
-- **"Server HTTP chạy nhiều bản sau load balancer bị lỗi phiên"** → cần chế độ stateless.
+- **"Server HTTP chạy nhiều bản sau load balancer bị lỗi phiên"** → với SDK theo đặc tả cũ, cần chế độ stateless. Từ đặc tả 2026-07-28, giao thức không còn session.
+- **"Nhiều nhóm dùng chung một MCP server"** → Streamable HTTP kèm xác thực; stdio chỉ hợp với công cụ cục bộ.
 - **"Luôn chạy formatter sau khi sửa file"** → dùng hook, không dùng CLAUDE.md hay skill.
 - **"Skill không bao giờ được kích hoạt"** → thường do phần description quá chung chung.
 

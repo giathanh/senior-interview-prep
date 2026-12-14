@@ -76,20 +76,20 @@ Giả định học 1–1,5 giờ vào ngày thường và 3–4 giờ vào cu�
 
 **Trước khi đăng ký**, kiểm tra điều kiện dự thi và đề cương với đơn vị tổ chức.
 
-**Tỷ trọng điểm** (theo trang cộng đồng không chính thức, chưa xác nhận với Anthropic):
+**Tỷ trọng điểm** (theo [hướng dẫn thi chính thức CCDV-F v1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), hiệu lực từ 7/12/2026):
 
 | Phần thi | Tỷ trọng |
 |---|---|
-| Applications & Integration | 33,1% |
-| Model Selection & Optimisation | 16,8% |
-| Agents & Workflows | 14,7% |
-| Prompt & Context Engineering | 11,0% |
-| Tools & MCP | 10,6% |
-| Security & Safety | 8,1% |
-| Claude Code | 3,1% |
-| Eval, Testing & Debugging | 2,6% |
+| Applications & Integration | 20% |
+| Agents & Workflows | 17% |
+| Prompt & Context Engineering | 15% |
+| Model Selection & Optimization | 12% |
+| Eval, Testing & Debugging | 10% |
+| Tools & MCP | 10% |
+| Claude Code | 8% |
+| Security & Safety | 8% |
 
-Theo cùng nguồn này, bài thi có 53 câu trong 120 phút, cần đạt 720/1000 điểm, chứng chỉ có hiệu lực 12 tháng.
+Bài thi có 70 câu (10 câu thử nghiệm không tính điểm) trong 120 phút, cần đạt 720/1000 điểm, lệ phí $125, chứng chỉ có hiệu lực 12 tháng. Kỳ thi dành cho thành viên Claude Partner Network. Trước ngày 7/12/2026, đề có 53 câu với tỷ trọng khác.
 
 | Tuần | Khoá học trên [Claude Academy](https://academy.claude.com/courses) | Tự làm |
 |---|---|---|
@@ -102,7 +102,7 @@ Theo cùng nguồn này, bài thi có 53 câu trong 120 phút, cần đạt 720/
 - [Tài liệu chính thức của Anthropic](https://docs.anthropic.com)
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [Đặc tả MCP](https://modelcontextprotocol.io)
-- [AICertGuides](https://aicertguides.com/blog/claude-certified-developer-foundations-exam-guide): đề thi thử, trang cộng đồng không chính thức
+- [AICertGuides](https://aicertguides.com/blog/claude-certified-developer-foundations-exam-guide): đề thi thử, trang cộng đồng không chính thức, có thể vẫn theo đề cương cũ
 
 ---
 

@@ -310,7 +310,7 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
           ["Built-in tools:", " web search, web fetch, code execution chạy phía Anthropic, bạn không phải tự thực thi."],
           ["Skills:", " gói hướng dẫn và script, chỉ được nạp khi tác vụ cần."],
           ["MCP:", " chuẩn để kết nối agent với hệ thống bên ngoài."],
-          ["Context management:", " context editing xoá bớt kết quả tool cũ, compaction tóm tắt phần hội thoại cũ khi gần đầy context."]
+          ["Context management:", " context editing xoá bớt kết quả tool cũ, compaction (beta) tóm tắt phần hội thoại cũ khi chạm ngưỡng token bạn đặt (mặc định 150K, thấp hơn nhiều so với cửa sổ 1M) hoặc khi bạn chủ động gọi."]
         ]},
         { h: "Managed Agents và Claude Code", points: [
           ["Managed Agents:", " Anthropic chạy vòng lặp agent và cung cấp sandbox. Bạn tạo agent một lần (cấu hình có version), mỗi lần chạy là một session."],
@@ -319,7 +319,8 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
       ],
       tips: [
         "Phân biệt rõ ba thứ: Tool Runner (helper trong SDK, chạy loop cho tool bạn tự định nghĩa), Claude Agent SDK (bộ khung của Claude Code, có sẵn tool đọc ghi file, bash), Managed Agents (Anthropic host cả loop lẫn sandbox).",
-        "Câu hỏi kiểu “vì sao agent dừng” thường xoay quanh `stop_reason`: `end_turn`, `max_tokens`, `tool_use`, `refusal`."
+        "Câu hỏi kiểu “vì sao agent dừng” thường xoay quanh `stop_reason`: `end_turn`, `max_tokens`, `stop_sequence`, `tool_use`, `pause_turn`, `refusal`, `model_context_window_exceeded`.",
+        "Khi stream, sự kiện kết thúc là `message_stop`, còn `stop_reason` nằm trong `message_delta`. `content_block_stop` chỉ đóng một block, đừng coi đó là hết câu trả lời."
       ]
     },
 
@@ -331,7 +332,7 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
       sections: [
         { h: "1. Truy cập Claude qua API", points: [
           "Lấy API key và để trong biến môi trường, không viết thẳng vào code.",
-          ["Multi-turn:", " API không lưu trạng thái, mỗi request phải gửi lại toàn bộ lịch sử. Tin nhắn đầu tiên là `user`."],
+          ["Multi-turn:", " API không lưu trạng thái, mỗi request phải gửi lại toàn bộ lịch sử, xen kẽ lượt `user` và `assistant`."],
           ["System prompt", " đặt vai trò và quy tắc chung cho cả cuộc hội thoại."],
           ["Temperature:", " khoá học có dạy, nhưng các model mới không còn nhận `temperature`/`top_p` (trả lỗi 400). Hãy điều khiển hành vi bằng prompt và `effort`."],
           ["Streaming", " để hiện chữ dần và tránh timeout khi đầu ra dài."],
@@ -473,10 +474,11 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
       basis: ACADEMY_BASIS,
       source: { label: "Mở khoá học gốc", href: "https://academy.claude.com/courses/model-context-protocol-advanced-topics" },
       sections: [
-        { h: "Tính năng nâng cao", points: [
+        { h: "Tính năng nâng cao (theo khoá học, đúng đến đặc tả 2025-11-25)", points: [
           ["Sampling:", " server nhờ client gọi LLM hộ. Server không cần API key riêng, client giữ quyền kiểm soát và chi phí."],
           ["Notifications:", " server gửi log và tiến độ cho tác vụ chạy lâu, người dùng không phải chờ trong im lặng."],
-          ["Roots:", " client cho server biết thư mục hoặc URI nào được phép truy cập, tạo ranh giới an toàn."]
+          ["Roots:", " client cho server biết thư mục hoặc URI nào được phép truy cập, tạo ranh giới an toàn."],
+          ["Đặc tả 2026-07-28:", " Sampling, Roots và Logging bị deprecated, vẫn chạy thêm ít nhất 12 tháng. Server mới nên tự gọi API LLM, nhận đường dẫn qua tham số tool hoặc cấu hình, và ghi log ra stderr. Server không còn tự gửi request về client; elicitation đi qua kết quả `InputRequiredResult`."]
         ]},
         { h: "Các loại thông điệp", points: [
           ["Request:", " có `id`, bên kia phải trả lời."],
@@ -484,14 +486,16 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
           ["Notification:", " không có `id`, không cần trả lời."]
         ]},
         { h: "Transport", points: [
-          ["STDIO:", " client chạy server như một tiến trình con, giao tiếp qua stdin/stdout. Mở đầu bằng bắt tay `initialize` rồi `initialized`. Chỉ dùng trên cùng máy."],
-          ["Streamable HTTP:", " server là một endpoint HTTP. Phản hồi có thể là JSON hoặc stream SSE. Phiên được theo dõi bằng header session id."],
-          ["Stateless HTTP:", " tắt trạng thái phiên để chạy nhiều bản server sau load balancer. Đổi lại mất các tính năng cần server chủ động gửi về client như sampling hay notification theo phiên."]
+          ["STDIO:", " client chạy server như một tiến trình con, giao tiếp qua stdin/stdout. Chỉ dùng trên cùng máy."],
+          ["Streamable HTTP:", " server là một endpoint HTTP. Phản hồi có thể là JSON hoặc stream SSE. Đến đặc tả 2025-11-25, phiên được theo dõi bằng header `Mcp-Session-Id`."],
+          ["Stateless HTTP:", " với đặc tả cũ, tắt trạng thái phiên để chạy nhiều bản server sau load balancer. Đổi lại mất các tính năng cần server chủ động gửi về client như sampling hay notification theo phiên."],
+          ["Đặc tả 2026-07-28:", " bỏ bước bắt tay `initialize`/`initialized` (trước đây áp dụng cho mọi transport) và bỏ session của Streamable HTTP. Client gửi phiên bản và capabilities trong `_meta` của từng request, gọi `server/discover` để biết server hỗ trợ gì. Transport HTTP+SSE cũ bị deprecated."]
         ]}
       ],
       tips: [
-        "Chọn STDIO cho công cụ chạy local của một người dùng, Streamable HTTP cho server dùng chung hoặc từ xa.",
-        "Đề có thể hỏi vì sao một server HTTP scale ngang bị lỗi. Thường là do phụ thuộc trạng thái phiên mà không bật chế độ stateless."
+        "Chọn STDIO cho công cụ chạy local của một người dùng, Streamable HTTP kèm xác thực cho server dùng chung hoặc từ xa.",
+        "Với SDK và server theo đặc tả cũ, một server HTTP scale ngang hay lỗi vì phụ thuộc trạng thái phiên mà không bật chế độ stateless. Từ đặc tả 2026-07-28, giao thức không còn session.",
+        "Đề cương thi chỉ nêu resources, tools, prompts, chọn transport (stdio hay HTTP) và xác thực. Không cần học sâu lifecycle hay sampling."
       ]
     },
 
@@ -555,7 +559,7 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
         ]}
       ],
       tips: [
-        "Domain Agents & Workflows (~15%) hay hỏi chọn mẫu nào cho tình huống nào. Hãy học thuộc 5 mẫu workflow kèm một ví dụ cho mỗi mẫu.",
+        "Domain Agents & Workflows (17%) hay hỏi chọn mẫu nào cho tình huống nào. Hãy học thuộc 5 mẫu workflow kèm một ví dụ cho mỗi mẫu.",
         "Khi đề có các bước cố định và cần độ ổn định cao, đáp án thường là workflow, không phải agent."
       ]
     },
@@ -568,21 +572,22 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
       sections: [
         { h: "Các phần nên đọc", points: [
           ["Architecture:", " vai trò host, client, server."],
-          ["Lifecycle:", " bắt tay `initialize`, hai bên khai báo năng lực (capabilities) mình hỗ trợ."],
+          ["Thống nhất phiên bản và capabilities:", " đến đặc tả 2025-11-25 làm một lần bằng bắt tay `initialize`. Từ bản 2026-07-28, client gửi phiên bản và capabilities trong `_meta` của từng request và gọi `server/discover` để biết năng lực của server."],
           ["Server features:", " tools, resources, prompts."],
-          ["Client features:", " sampling, roots, elicitation (server hỏi thêm thông tin từ người dùng)."],
-          ["Transports:", " STDIO và Streamable HTTP."],
-          ["Authorization:", " server HTTP dùng OAuth 2.1."]
+          ["Client features:", " elicitation (server hỏi thêm thông tin từ người dùng, từ 2026-07-28 đi qua `InputRequiredResult`). Sampling và roots đã bị deprecated."],
+          ["Transports:", " STDIO và Streamable HTTP. HTTP+SSE cũ đã bị deprecated."],
+          ["Authorization:", " tuỳ chọn cho server HTTP, dựa trên OAuth 2.1."]
         ]},
         { h: "Gợi ý bài tự làm", points: [
           "Viết server có 2 tool (một đọc, một ghi) và 1 resource, chạy bằng STDIO.",
           "Kiểm tra bằng MCP Inspector, rồi thêm vào Claude Code bằng `claude mcp add`.",
-          "Viết một agent gọi server qua MCP connector của Messages API, hoặc qua client tự viết.",
-          "Mở rộng: chuyển sang Streamable HTTP và thử chế độ stateless."
+          "Viết một agent gọi server STDIO qua client tự viết (`anthropic[mcp]`). MCP connector của Messages API chỉ nối tới server HTTP từ xa, nên chỉ dùng được sau bước mở rộng.",
+          "Mở rộng: chuyển sang Streamable HTTP, triển khai ra ngoài rồi gọi qua MCP connector."
         ]}
       ],
       tips: [
-        "Không cần học thuộc toàn bộ đặc tả. Tập trung vào lifecycle, ba loại năng lực của server và cách chọn transport."
+        "Không cần học thuộc toàn bộ đặc tả. Tập trung vào ba loại năng lực của server, cách chọn transport và xác thực.",
+        "Ghi chú này đối chiếu với đặc tả 2026-07-28. Khoá học và nhiều SDK vẫn mô tả bản cũ, nên khi gặp `initialize` hay session id, hiểu đó là cách làm trước bản này."
       ]
     },
 
@@ -594,7 +599,7 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
       sections: [
         { h: "Claude Code 101", points: [
           "Claude Code là coding agent chạy trong terminal, IDE và desktop. Nó thu thập context, hành động, rồi kiểm tra kết quả.",
-          ["Chế độ quyền:", " mặc định hỏi trước khi sửa, accept edits (tự sửa file), auto, và Plan Mode (chỉ lập kế hoạch, chưa sửa)."],
+          ["Chế độ quyền:", " mặc định hỏi trước khi sửa; accept edits (tự sửa file và tự duyệt các lệnh file như `mkdir`, `mv`, `cp`, `rm`, `sed` trong thư mục làm việc); Plan Mode (chặn công cụ sửa file, nhưng lệnh shell chạy lúc lập kế hoạch vẫn có thể đổi file); auto (bộ phân loại tự duyệt thao tác an toàn); dontAsk (từ chối mọi thứ chưa được cho phép sẵn, hợp với CI); bypassPermissions (bỏ hết bước hỏi, chỉ dùng trong container cô lập)."],
           ["Quy trình:", " explore → plan → code → commit."],
           ["Quản lý context:", " `/clear` để bắt đầu lại, `/compact` để tóm tắt, `/context` để xem đang dùng bao nhiêu."],
           ["Tuỳ biến:", " CLAUDE.md (quy ước, lệnh build và test), subagents, skills, MCP, hooks."]
@@ -607,8 +612,8 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
         ]}
       ],
       tips: [
-        "Domain Claude Code chỉ chiếm khoảng 3% điểm. Học đủ để phân biệt các cơ chế tuỳ biến, đừng dành quá nhiều thời gian.",
-        "Phần hooks và quyền cũng liên quan tới domain Security & Safety (~8%)."
+        "Từ 7/12/2026, domain Claude Code chiếm 8% điểm. Đề hỏi cả thứ tự ưu tiên của CLAUDE.md và settings.json, chế độ headless, và cách chọn, viết, đóng gói Skill, plugin, Rules file, hook, subagent hay slash command cho một quy trình của nhóm.",
+        "Phần hooks và quyền cũng liên quan tới domain Security & Safety (8%): hook và luật deny là lớp chặn tất định, vẫn hiệu lực khi model bị lừa."
       ]
     },
 
@@ -632,21 +637,32 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
         ]}
       ],
       tips: [
-        "Kết hợp với domain Model Selection (~17%): đề hay hỏi cách chứng minh một model rẻ hơn là đủ tốt. Đáp án là eval trên dữ liệu thật.",
-        "Nên kiểm tra LLM judge bằng vài case chấm tay trước khi tin điểm của nó."
+        "Từ 7/12/2026, domain Eval, Testing & Debugging chiếm 10%, kết hợp với Model Selection (12%): đề hay hỏi cách chứng minh một model rẻ hơn là đủ tốt. Đáp án là eval trên dữ liệu thật.",
+        "Hiệu chỉnh LLM judge bằng một bộ case do người chấm (golden set) trước khi tin điểm của nó, và chạy lại eval mỗi khi đổi phiên bản model.",
+        "Đề cũng đưa trace để phân loại lỗi: bịa thông tin, từ chối, làm thiếu việc, mất context, lệch định dạng. Cần tách lỗi ở tầng tích hợp (code, request) khỏi lỗi ở đầu ra của model rồi sửa đúng nguyên nhân."
       ]
     },
 
     "mock-exam": {
       title: "Luyện đề thi thử",
-      meta: "AICertGuides · trang cộng đồng, không chính thức",
-      basis: "Thông tin về hình thức thi lấy từ trang cộng đồng, chưa xác nhận với Anthropic.",
-      source: { label: "Mở AICertGuides", href: "https://aicertguides.com/blog/claude-certified-developer-foundations-exam-guide" },
+      meta: "Hướng dẫn thi CCDV-F v1.1 · hiệu lực từ 7/12/2026",
+      basis: "Hình thức thi lấy từ hướng dẫn thi chính thức của Anthropic, bản hiệu lực từ 7/12/2026. Hướng dẫn có thể đổi mà không báo trước, nên tải lại bản mới nhất khi đăng ký.",
+      source: { label: "Mở hướng dẫn thi chính thức", href: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" },
       sections: [
-        { h: "Hình thức thi (theo nguồn không chính thức)", points: [
-          "53 câu trắc nghiệm một hoặc nhiều đáp án, trong 120 phút, tức khoảng 2 phút mỗi câu.",
-          "Cần đạt 720/1000 điểm. Chứng chỉ có hiệu lực 12 tháng.",
-          "Thi có giám sát, xác minh danh tính, qua Pearson."
+        { h: "Hình thức thi", points: [
+          "70 câu trong 120 phút, khoảng 1,7 phút mỗi câu. 10 câu là câu thử nghiệm không tính điểm và không được đánh dấu, nên phải làm hết mọi câu.",
+          "Câu hỏi theo tình huống, mỗi câu ghi rõ phải chọn mấy đáp án.",
+          "Cần đạt 720 trên thang 100–1000. Lệ phí $125. Bảng điểm có tỷ lệ đúng theo từng domain.",
+          "Chứng chỉ có hiệu lực 12 tháng, gia hạn miễn phí bằng một bài đánh giá không giám sát trên Anthropic Partner Academy.",
+          "Thi có giám sát qua Pearson, online hoặc tại trung tâm. Trượt thì chờ 14, 30, rồi 90 ngày mới thi lại, tối đa 4 lần trong 12 tháng, mỗi lần đều tính phí."
+        ]},
+        { h: "Chủ đề đề cương mới nêu tên", points: [
+          ["Agents & Workflows:", " Claude Agent SDK và hook; chọn harness tự host hay runtime được quản lý; đọc trace để tìm lỗi agent (vòng lặp tool không dừng, subagent không cô lập, mất context)."],
+          ["Applications & Integration:", " sự kiện streaming, `stop_reason`, ảnh đầu vào, Files API, retry và fallback theo loại lỗi; ghim phiên bản model, quản lý phiên bản prompt, tích hợp CI."],
+          ["Prompt & Context:", " quản lý context phiên dài (compaction, cắt bớt kết quả tool, subagent, khi nào mở phiên mới); trả lời có trích dẫn và trả “không tìm thấy”; parse phòng thủ."],
+          ["Model Selection:", " token, cửa sổ context, tính không tất định, adaptive thinking và `effort`; đặt nhiều breakpoint cache theo nhịp thay đổi của nội dung."],
+          ["Security:", " gọi API qua server proxy thay vì nhúng key ở client; key theo workspace so với admin key; tách môi trường, xoay vòng key."],
+          ["Tools & MCP:", " mô tả tool và lỗi có cấu trúc; chọn giữa built-in tool, custom tool, Skill và MCP."]
         ]},
         { h: "Cách dùng đề thử hiệu quả", points: [
           "Làm bài chẩn đoán trước để biết domain nào yếu.",
@@ -657,7 +673,8 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
         ]}
       ],
       tips: [
-        "Câu hỏi thật có thể khác đề thử. Dùng đề thử để luyện tốc độ và tìm lỗ hổng, đừng học thuộc đáp án."
+        "Câu hỏi thật có thể khác đề thử. Dùng đề thử để luyện tốc độ và tìm lỗ hổng, đừng học thuộc đáp án.",
+        "Đề thử của các trang cộng đồng như AICertGuides có thể vẫn theo đề cương cũ (53 câu). Làm thêm 3 câu mẫu trong hướng dẫn chính thức để quen dạng câu hỏi mới."
       ]
     }
   };
@@ -728,14 +745,14 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
       intro: "Kiểm tra đề cương trước khi chọn phần ôn trọng tâm.",
       callout: true,
       weights: [
-        ["Applications & Integration", 33.1],
-        ["Model Selection & Optimisation", 16.8],
-        ["Agents & Workflows", 14.7],
-        ["Prompt & Context Engineering", 11.0],
-        ["Tools & MCP", 10.6],
-        ["Security & Safety", 8.1],
-        ["Claude Code", 3.1],
-        ["Eval, Testing & Debugging", 2.6]
+        ["Applications & Integration", 20],
+        ["Agents & Workflows", 17],
+        ["Prompt & Context Engineering", 15],
+        ["Model Selection & Optimization", 12],
+        ["Eval, Testing & Debugging", 10],
+        ["Tools & MCP", 10],
+        ["Claude Code", 8],
+        ["Security & Safety", 8]
       ],
       weeks: [
         { id: "cd0", label: "Trước khi bắt đầu", title: "Kiểm tra điều kiện thi", items: [

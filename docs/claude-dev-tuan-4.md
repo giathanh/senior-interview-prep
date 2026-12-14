@@ -1,13 +1,13 @@
 # Tuần 4: Claude Code, bảo mật, evals và thi thử
 
-Tuần này học **Claude Code 101** hoặc **Claude Code in Action**, khoá **Introduction to evals**, ôn bảo mật, rồi làm đề thi thử. Các phần thi liên quan:
+Tuần này học **Claude Code 101** hoặc **Claude Code in Action**, khoá **Introduction to evals**, ôn bảo mật, rồi làm đề thi thử. Các phần thi liên quan, theo đề cương hiệu lực từ 7/12/2026:
 
 | Phần thi | Tỷ trọng |
 |---|---|
-| Security & Safety | ~8% |
-| Claude Code | ~3% |
-| Eval, Testing & Debugging | ~3% |
-| Model Selection | ~17% (evals là cách chứng minh chọn model đúng) |
+| Security & Safety | 8% |
+| Claude Code | 8% |
+| Eval, Testing & Debugging | 10% |
+| Model Selection & Optimization | 12% (evals là cách chứng minh chọn model đúng) |
 
 ## 1. Claude Code
 
@@ -22,9 +22,11 @@ Tuần này học **Claude Code 101** hoặc **Claude Code in Action**, khoá **
 | Chế độ | Hành vi |
 |---|---|
 | Mặc định | Hỏi trước khi sửa file hoặc chạy lệnh |
-| Accept edits | Tự sửa file, vẫn hỏi với lệnh shell |
-| Plan Mode | Chỉ đọc và lập kế hoạch, chưa sửa gì |
-| Auto | Tự chạy, có lớp kiểm tra an toàn |
+| Accept edits | Tự sửa file và tự duyệt các lệnh file như `mkdir`, `mv`, `cp`, `rm`, `sed` trong thư mục làm việc; lệnh shell khác vẫn hỏi |
+| Plan Mode | Chặn công cụ sửa file để chỉ đọc và lập kế hoạch; lệnh shell chạy lúc lập kế hoạch vẫn có thể đổi file |
+| Auto | Tự chạy, có bộ phân loại kiểm tra an toàn |
+| dontAsk | Từ chối mọi thứ chưa được cho phép sẵn, hợp với CI |
+| bypassPermissions | Bỏ hết bước hỏi, chỉ dùng trong container cô lập |
 
 **Quản lý context:**
 
@@ -139,7 +141,7 @@ CASES = [
     # thêm 20–50 case từ dữ liệu thật, gồm cả ca khó và ca mơ hồ
 ]
 PRICE = {  # $ cho mỗi 1 triệu token (input, output), giá tại thời điểm 11/2026
-    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-haiku-5-5": (0.10, 0.50),  # prompt tới 100K token; dài hơn là (0.50, 2.50)
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
 }
@@ -205,7 +207,8 @@ def judge(question: str, answer: str, rubric: str) -> Verdict:
 
 **Thời gian:**
 
-- Khoảng 53 câu trong 120 phút, tức khoảng 2 phút mỗi câu (theo nguồn không chính thức).
+- 70 câu trong 120 phút, khoảng 1,7 phút mỗi câu (theo [hướng dẫn thi chính thức](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), hiệu lực từ 7/12/2026). Lượt đầu nên dành khoảng 1,5 phút mỗi câu để còn chừng 15 phút rà soát.
+- 10 câu thử nghiệm không tính điểm nhưng không được đánh dấu, nên phải làm hết mọi câu.
 - Câu khó thì đánh dấu rồi quay lại sau, đừng mắc kẹt.
 
 **Đọc đề:**
@@ -221,11 +224,14 @@ def judge(question: str, answer: str, rubric: str) -> Verdict:
 **Đăng ký thi:**
 
 - Chỉ đăng ký khi đạt ổn định khoảng 80% trên đề thử.
-- Nhớ kiểm tra lại điều kiện Claude Partner Network.
+- Nhớ kiểm tra lại điều kiện Claude Partner Network: kỳ thi dành cho thành viên chương trình này.
+- Lệ phí $125 mỗi lần thi. Trượt thì chờ 14, 30, rồi 90 ngày mới thi lại, tối đa 4 lần trong 12 tháng.
 
 ## Mẹo ôn thi tuần 4
 
 - **"Luôn chặn Claude đọc file .env"** → luật `deny` hoặc hook `PreToolUse`, không phải dặn trong CLAUDE.md.
+- **"Agent đọc nội dung bên ngoài và có quyền chạy shell"** → hook và luật deny là lớp chặn tất định, vẫn hiệu lực khi model bị prompt injection lừa. Kết hợp quyền tối thiểu và sandbox.
+- **"Ứng dụng web gọi Claude API"** → gọi qua server proxy, không nhúng API key ở client. Dùng key theo workspace cho từng môi trường, không dùng admin key, và xoay vòng key định kỳ.
 - **"Tài liệu người dùng tải lên chứa câu 'bỏ qua mọi hướng dẫn trước đó'"** → đó là prompt injection. Cách xử lý là coi tài liệu là dữ liệu, giới hạn tool và yêu cầu người duyệt hành động quan trọng.
 - **"Chứng minh model rẻ hơn là đủ tốt"** → chạy eval trên dữ liệu thật, so sánh chi phí mỗi tác vụ hoàn thành.
 - **"Chạy 10.000 case eval mỗi đêm cho rẻ"** → dùng Batch API.

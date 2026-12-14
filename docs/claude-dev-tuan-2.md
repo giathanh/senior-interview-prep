@@ -1,6 +1,6 @@
 # Tuần 2: Tool use, structured output và prompt engineering
 
-Tuần này học khoá **Tool use with the Messages API** (1,5 giờ) và đọc **phần prompt engineering** trong tài liệu chính thức. Nội dung thuộc hai phần thi Tools & MCP (~11%) và Prompt & Context Engineering (~11%), đồng thời phủ nhiều ý của Applications & Integration (~33%).
+Tuần này học khoá **Tool use with the Messages API** (1,5 giờ) và đọc **phần prompt engineering** trong tài liệu chính thức. Nội dung thuộc hai phần thi Tools & MCP (10%) và Prompt & Context Engineering (15%), đồng thời phủ nhiều ý của Applications & Integration (20%), theo đề cương hiệu lực từ 7/12/2026.
 
 ## 1. Vòng lặp tool use
 
@@ -117,7 +117,8 @@ def run_tool(name, args):
     raise ValueError(f"Không có tool tên {name}")
 
 messages = [{"role": "user", "content": "Thêm 'Đọc về prompt caching' vào tuần 1 và 'Viết MCP server' vào tuần 3, rồi liệt kê lại."}]
-while True:
+MAX_TURNS = 10  # điểm dừng để vòng lặp tool không chạy mãi
+for _ in range(MAX_TURNS):
     resp = client.messages.create(model="claude-opus-5-5", max_tokens=16000, tools=TOOLS, messages=messages)
     messages.append({"role": "assistant", "content": resp.content})  # giữ nguyên toàn bộ content
     if resp.stop_reason != "tool_use":
@@ -131,6 +132,8 @@ while True:
         except Exception as e:
             results.append({"type": "tool_result", "tool_use_id": block.id, "content": str(e), "is_error": True})
     messages.append({"role": "user", "content": results})  # tất cả kết quả trong MỘT tin nhắn
+else:
+    print(f"Dừng sau {MAX_TURNS} vòng gọi tool")
 
 print(next((b.text for b in resp.content if b.type == "text"), f"Dừng vì: {resp.stop_reason}"))
 ```
@@ -163,7 +166,8 @@ print(resp.parsed_output)  # StudyPlan(week=2, topics=[...], hours=7.0)
 
 ## Mẹo ôn thi tuần 2
 
-- **Câu hỏi kiểu "vì sao request tiếp theo bị lỗi 400"** thường do thiếu block `tool_use` trong lịch sử, hoặc `tool_use_id` không khớp.
+- **Câu hỏi kiểu "vì sao request tiếp theo bị lỗi 400"** thường do thiếu block `tool_use` trong lịch sử, `tool_use_id` không khớp, hoặc sai thứ tự: tin nhắn `user` phải đi ngay sau lượt `tool_use`, các block `tool_result` đứng đầu nội dung, chữ chỉ được đặt sau.
+- **Câu hỏi kiểu "agent gọi tool mãi không dừng"** có đáp án là đặt điểm dừng như số vòng tối đa, và giới hạn số lần thử lại khi tool trả `is_error`.
 - **Câu hỏi kiểu "đảm bảo đầu ra luôn là JSON hợp lệ"** có đáp án là structured outputs, không phải dặn bằng lời.
 - **Câu hỏi kiểu "Claude chọn sai tool"** thường được sửa bằng cách viết lại description, không phải đổi model.
 

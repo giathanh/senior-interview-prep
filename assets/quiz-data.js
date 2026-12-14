@@ -1702,7 +1702,7 @@ const quizData = {
     "Bật streaming đồng bộ với model mạnh nhất và gửi lặp lại toàn bộ hướng dẫn trong từng lượt gọi",
     "Tăng max_tokens lên mức tối đa và tách từng tài liệu thành nhiều câu đơn gọi tuần tự đồng bộ",
     "Lưu tạm toàn bộ hướng dẫn hệ thống vào biến môi trường rồi gọi messages.create theo từng dòng",
-    "Batch phù hợp cho tác vụ không cần kết quả ngay. Đọc lại tiền tố đã cache vẫn có chi phí. Cần tính cả chi phí ghi cache, tỷ lệ tái sử dụng và chất lượng phân loại."
+    "Batch giảm 50% giá và phù hợp cho tác vụ không cần kết quả ngay. Đọc tiền tố đã cache rẻ hơn nhiều so với input thường nhưng vẫn có phí, còn ghi cache đắt hơn input. Batch có thể chạy lâu hơn 5 phút nên dùng cache 1 giờ. Cần tính cả tỷ lệ tái sử dụng và chất lượng phân loại."
   ],
   // cd2
   "cd2-1": [
@@ -1727,7 +1727,7 @@ const quizData = {
     "Ghi trực tiếp chuỗi phản hồi của mô hình vào cơ sở dữ liệu mà không cần qua bước xác thực",
     "Bỏ qua ngoại lệ khi tool lỗi và trả về kết quả rỗng mặc định nhằm tránh dừng luồng chạy",
     "Tăng tham số temperature lên mức tối đa để mô hình tự sáng tạo lại cấu trúc JSON bị thiếu",
-    "Kết quả từ tool bên ngoài và dữ liệu sinh bởi LLM đều có thể sai định dạng hoặc gặp lỗi tạm thời. Xác thực schema trước khi dùng và trả lỗi có cấu trúc giúp luồng xử lý thử lại đúng cách hoặc dừng an toàn."
+    "Kết quả từ tool bên ngoài và dữ liệu sinh bởi LLM đều có thể sai định dạng hoặc gặp lỗi tạm thời. Xác thực schema trước khi dùng. Khi tool lỗi, vẫn gửi `tool_result` kèm `is_error: true` và mô tả lỗi rõ ràng để mô hình thử lại đúng cách hoặc dừng an toàn."
   ],
   // cd3
   "cd3-1": [
@@ -1739,12 +1739,12 @@ const quizData = {
     "Trong kiến trúc MCP, ứng dụng AI đóng vai trò Host quản lý các Client, và mỗi Client duy trì kết nối một-một tới một Server cụ thể. Mọi thông điệp qua lại giữa Client và Server được chuẩn hóa bằng giao thức JSON-RPC."
   ],
   "cd3-2": [
-    "Trong các tính năng nâng cao của MCP, khi một MCP Server cần gọi LLM để suy luận nhưng không muốn tự quản lý API key và muốn phía Host kiểm soát chi phí, cơ chế nào đáp ứng đúng yêu cầu này?",
-    "Dùng Sampling để Server nhờ Client gọi LLM hộ trong khi Client giữ quyền kiểm soát và chi phí",
-    "Gắn trực tiếp API key của nhà cung cấp LLM vào tệp cấu hình công khai bên phía MCP Server",
-    "Dùng Notification để buộc Host đẩy toàn bộ khóa bí mật sang lưu trữ tạm trên bộ nhớ của Server",
-    "Mở thêm một máy chủ web riêng trên Server để hỏi trực tiếp khóa truy cập từ trình duyệt người dùng",
-    "Sampling cho phép MCP Server gửi yêu cầu suy luận LLM ngược về phía Client thực hiện thay. Nhờ vậy Server không cần lưu API key riêng, còn Client vẫn giữ toàn quyền phê duyệt và kiểm soát chi phí."
+    "Nhiều nhóm trong công ty muốn dùng chung một MCP server bọc REST API nội bộ, từ nhiều máy và nhiều ứng dụng khác nhau. Nên triển khai server này theo cách nào?",
+    "Dùng Streamable HTTP, chạy thành một dịch vụ dùng chung và bật xác thực cho mọi client",
+    "Dùng stdio rồi cho các máy khác kết nối vào tiến trình server đó qua mạng nội bộ",
+    "Dùng transport HTTP+SSE cũ vì đây là lựa chọn được khuyến nghị cho server dùng chung",
+    "Bỏ server, dán mô tả REST API vào system prompt để Claude tự gọi các endpoint",
+    "stdio chạy server như một tiến trình con trên máy của client nên chỉ hợp với công cụ cục bộ của một người dùng. Server dùng chung cần Streamable HTTP kèm xác thực. Transport HTTP+SSE cũ đã bị deprecated, còn mô tả trong prompt không giúp Claude tự gọi được API."
   ],
   "cd3-3": [
     "Khi sử dụng Claude Code, vì sao nên giao nhiệm vụ tìm kiếm và phân tích mã nguồn lớn cho subagent khai báo trong thư mục .claude/agents/ thay vì thực hiện tất cả trên luồng chính?",
@@ -1755,7 +1755,7 @@ const quizData = {
     "Các bước đọc và tìm kiếm diễn ra trong ngữ cảnh riêng. Yêu cầu subagent chỉ báo cáo phát hiện cùng vị trí tệp giúp luồng chính giữ được thông tin cần thiết."
   ],
   "cd3-4": [
-    "Khi xây dựng tính năng xử lý tài liệu có các bước trích xuất, kiểm tra định dạng và lưu trữ hoàn toàn cố định, vì sao kiến trúc Workflow thường phù hợp hơn Agent tự chủ?",
+    "Khi xây dựng tính năng xử lý tài liệu có các bước trích xuất, kiểm tra định dạng và lưu trữ hoàn toàn cố định, nên chọn kiến trúc nào và vì sao?",
     "Chọn Workflow vì luồng điều phối định sẵn bằng code giúp kết quả ổn định, dễ đoán và dễ kiểm soát",
     "Chọn Agent tự chủ vì việc để LLM tự chọn lại thứ tự bước luôn giảm thời gian phản hồi nhanh nhất",
     "Chọn Agent tự chủ vì mô hình sẽ tự khắc phục mọi lỗi nghiệp vụ mà không cần mã kiểm tra đầu ra",
@@ -1763,21 +1763,21 @@ const quizData = {
     "Workflow điều phối LLM và công cụ theo trình tự lập trình sẵn nên phù hợp với quy trình cố định cần độ tin cậy cao. Agent tự chủ linh hoạt hơn cho bài toán mở nhưng tốn chi phí hơn và khó dự đoán hơn."
   ],
   "cd3-5": [
-    "Khi tự viết một MCP Server và kết nối từ ứng dụng agent, giai đoạn bắt tay initialize đầu phiên thực hiện nhiệm vụ cốt lõi gì?",
-    "Hai bên thống nhất phiên bản giao thức và khai báo các năng lực capabilities mà mỗi phía hỗ trợ",
-    "Server tải toàn bộ mã nguồn của ứng dụng Host về bộ nhớ cục bộ để tự biên dịch lại giao diện",
-    "Client gửi toàn bộ lịch sử hội thoại từ các phiên trước lên Server để đồng bộ hóa trạng thái",
-    "Server bàn giao toàn bộ danh sách khóa bí mật nội bộ về cho Client lưu trữ suốt thời gian chạy",
-    "Bước initialize là quá trình bắt tay khởi tạo vòng đời kết nối MCP nhằm xác nhận phiên bản giao thức tương thích. Đồng thời, cả Client và Server khai báo danh sách capabilities được hỗ trợ trước khi gọi công cụ."
+    "Khi tự viết một MCP Server và kết nối từ ứng dụng agent, vì sao Client và Server phải thống nhất phiên bản giao thức và capabilities trước khi dùng tính năng?",
+    "Để mỗi bên chỉ dùng tính năng phía kia hỗ trợ và báo lỗi rõ khi phiên bản không tương thích",
+    "Để Server tải toàn bộ mã nguồn của ứng dụng Host về bộ nhớ cục bộ và tự biên dịch lại giao diện",
+    "Để Client gửi toàn bộ lịch sử hội thoại từ các phiên trước lên Server nhằm đồng bộ hóa trạng thái",
+    "Để Server bàn giao danh sách khóa bí mật nội bộ về cho Client lưu trữ suốt thời gian chạy",
+    "Đến đặc tả 2025-11-25, việc này làm một lần qua bắt tay initialize. Từ bản 2026-07-28, Client gửi phiên bản và capabilities trong _meta của từng request và gọi server/discover để biết năng lực của Server. Cả hai cách đều nhằm tránh gọi tính năng mà phía kia không hỗ trợ."
   ],
   // cd4
   "cd4-1": [
-    "Khi dùng Claude Code để điều tra một lỗi phức tạp trên kho mã nguồn lớn và muốn công cụ tuyệt đối không chỉnh sửa tệp cho tới khi bạn duyệt xong hướng xử lý, nên bật chế độ quyền nào?",
+    "Khi dùng Claude Code để điều tra một lỗi phức tạp trên kho mã nguồn lớn và muốn Claude chỉ đọc mã và đề xuất kế hoạch, chưa sửa tệp cho tới khi bạn duyệt xong hướng xử lý, nên bật chế độ quyền nào?",
     "Plan Mode để Claude Code thu thập ngữ cảnh và lập kế hoạch mà chưa thực thi sửa đổi tệp",
     "Chế độ accept edits để công cụ tự động áp dụng ngay mọi chỉnh sửa tệp sau mỗi bước phân tích",
     "Chế độ auto để bỏ qua bước xác nhận quyền và cho phép ghi tệp liên tục trong suốt phiên chạy",
     "Chế độ mặc định tắt quyền đọc mã nguồn để công cụ chỉ đưa ra phán đoán dựa trên tên thư mục",
-    "Plan Mode giới hạn agent ở việc thu thập ngữ cảnh và đề xuất kế hoạch hành động mà chưa thực hiện chỉnh sửa lên mã nguồn. Điều này giúp lập trình viên kiểm tra và thống nhất giải pháp trước khi chuyển sang bước sửa tệp."
+    "Plan Mode giới hạn agent ở việc thu thập ngữ cảnh và đề xuất kế hoạch hành động mà chưa thực hiện chỉnh sửa lên mã nguồn. Điều này giúp lập trình viên kiểm tra và thống nhất giải pháp trước khi chuyển sang bước sửa tệp. Plan Mode chặn công cụ sửa file nhưng lệnh shell chạy lúc lập kế hoạch vẫn có thể đổi file, nên khi cần chặn cứng hãy thêm luật deny hoặc hook."
   ],
   "cd4-2": [
     "Khi đánh giá nhiều model bằng bộ eval cho hệ thống tự động phân loại yêu cầu khách hàng với ngưỡng chính xác tối thiểu 95%, tiêu chí chọn model tối ưu chi phí là gì?",
@@ -1788,20 +1788,20 @@ const quizData = {
     "Ngưỡng chính xác tối thiểu được đặt dựa trên chi phí rủi ro của một lần trả lời sai, sau đó mới tối ưu ngân sách. Tính theo chi phí mỗi tác vụ hoàn thành phản ánh đúng tổng tiêu hao thực tế hơn so với giá đơn lẻ từng request."
   ],
   "cd4-3": [
-    "Một công cụ trợ lý lập trình đọc tài liệu từ kho mã bên ngoài rồi chạy lệnh shell qua hook tự động. Biện pháp nào giảm rủi ro chèn chỉ thị độc hại thực thi lệnh ngoài ý muốn?",
-    "Tách dữ liệu đọc được khỏi ngữ cảnh lệnh và yêu cầu phê duyệt trước khi hook chạy lệnh thay đổi hệ thống",
+    "Một agent lập trình đọc tài liệu từ kho mã bên ngoài và có quyền chạy lệnh shell. Biện pháp nào giảm rủi ro chỉ thị độc hại trong tài liệu khiến agent chạy lệnh ngoài ý muốn?",
+    "Coi nội dung đọc được là dữ liệu không tin cậy, giữ bước duyệt lệnh shell và chặn lệnh nguy hiểm bằng luật deny",
     "Lưu khóa API trong biến môi trường thay vì tệp cấu hình để mô hình không đọc trực tiếp được chuỗi khóa",
     "Tăng độ dài ngữ cảnh hệ thống để chỉ thị gốc nằm ở đầu luôn ghi đè mọi văn bản đọc thêm về sau",
     "Tắt cơ chế ghi nhật ký hook để tiến trình chạy khép kín và không làm lộ tham số dòng lệnh",
-    "Nội dung từ kho mã ngoài có thể chứa chỉ thị giả mạo đánh lừa mô hình gọi công cụ nguy hiểm. Tách ranh giới dữ liệu với lệnh và chặn hook bằng bước xác nhận giúp kiểm soát tác động thực tế lên máy."
+    "Chỉ thị giả trong dữ liệu chỉ gây hại khi mô hình gọi tool. Luật deny và hook PreToolUse do người dùng cấu hình, chạy tất định, nên vẫn chặn được lệnh nguy hiểm kể cả khi mô hình bị lừa. Kết hợp thêm quyền tối thiểu, sandbox và bước người duyệt cho thao tác thay đổi hệ thống."
   ],
   "cd4-4": [
-    "Một đề thi thử giả định cho phép quay lại câu đã đánh dấu và có 53 câu trong 120 phút. Cách phân bổ thời gian nào giúp dành được thời gian kiểm tra lại?",
-    "Dành khoảng hai phút mỗi câu ở lượt đầu, đánh dấu câu khó để quay lại",
+    "Một đề thi thử giả định cho phép quay lại câu đã đánh dấu và có 70 câu trong 120 phút. Cách phân bổ thời gian nào giúp dành được thời gian kiểm tra lại?",
+    "Dành khoảng một phút rưỡi mỗi câu ở lượt đầu, đánh dấu câu khó để quay lại",
     "Dành nửa thời gian đầu cho hai mươi câu đầu tiên nhằm bảo đảm điểm tuyệt đối trước khi sang phần sau",
     "Chỉ chọn một đáp án cho mọi câu để rút ngắn thời gian đọc đề vì điểm chuẩn chỉ cần mức trung bình khá",
     "Dành hẳn năm đến mười phút cho mỗi câu khó ngay từ lượt đầu để tránh phải quay lại đọc lại đề bài",
-    "Nếu dành hai phút cho mỗi câu, lượt đầu mất tối đa 106 phút và còn ít nhất 14 phút để rà soát."
+    "Nếu dành một phút rưỡi cho mỗi câu, lượt đầu mất tối đa 105 phút và còn ít nhất 15 phút để rà soát. Đề thật có câu không tính điểm nhưng không cho biết là câu nào, nên vẫn phải làm hết."
   ],
   "cd4-5": [
     "Sau khi làm đề thi thử, kết quả cho thấy bạn đạt điểm cao ở phần thao tác công cụ nhưng hay sai ở nhóm câu về đánh giá chất lượng và bảo mật. Bước chuẩn bị nào hiệu quả nhất trước khi đăng ký thi thật?",
