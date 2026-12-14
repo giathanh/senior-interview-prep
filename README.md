@@ -7,6 +7,7 @@ Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể 
 1. [PHP & Web](index.html#s1) gồm 138 câu trong 13 chủ đề. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
 2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
 3. [Claude Developer](index.html#claude-dev) giữ lại lộ trình chuẩn bị và 4 tuần học.
+4. [CI/CD](index.html#ci-cd) gồm 20 bài trong 5 tuần. Thực hành với PHP 8.3 và Laravel 12, từ tích hợp liên tục đến viết workflow GitHub Actions, quản lý bản dựng, triển khai an toàn và xử lý sự cố. Mã mẫu nằm trong [assets/ci-cd.js](assets/ci-cd.js).
 
 Tiến độ lưu trong trình duyệt theo địa chỉ truy cập. Nếu đã học bằng file PHP cũ và chưa thấy dấu tích, mở [file cũ](on-phong-van-senior-php.html), bấm **Xuất tiến độ PHP**, sau đó vào **? → Nhập tiến độ PHP** ở trang chính. Dữ liệu nhập chỉ điền vào câu chưa học.
 

@@ -1,5 +1,5 @@
 // Only decorate example blocks. The quiz clones these nodes, and copying uses textContent.
-for (const block of document.querySelectorAll('#list .example')) {
+function highlightExample(block) {
   const label = block.querySelector('.lang b').textContent.split(' ')[0].toLowerCase()
   const language = ({vue:'markup', shell:'bash', dockerfile:'docker'})[label] || label
   const code = block.querySelector('pre code')
@@ -14,3 +14,5 @@ for (const block of document.querySelectorAll('#list .example')) {
     `<span class="line-number" aria-hidden="true" data-line="${index + 1}"></span>${line}`
   ).join('\n')
 }
+
+document.querySelectorAll('#list .example').forEach(highlightExample)

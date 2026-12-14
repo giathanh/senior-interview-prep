@@ -768,7 +768,8 @@ window.onafterprint=()=>closed.forEach(d=>d.open=false)
           { id: "cd4-5", text: "Ôn lại phần còn yếu, rồi đăng ký thi", kind: "learn" }
         ]}
       ]
-    }
+    },
+    ciCourse
   ];
 
   var LS_KEY = "senior-prep-progress-v1";
@@ -1227,7 +1228,7 @@ const guides = [
 ]
 const weekPick=$('#weekPick')
 let course=null, week=null
-const links=[$('#phpTab'),$('#sdTab'),$('#cdTab')]
+const links=all('.tracks a')
 const guideById={}
 let guideNumber=0
 for(const track of TRACKS){
@@ -1267,7 +1268,7 @@ function lesson(item){
   cb.setAttribute('aria-label','Đã học '+item.text)
   cb.onchange=()=>toggle(item.id,cb.checked)
   const guide=guideById[item.id]
-  const block=el(guide?'details':'div')
+  const block=el(guide||item.body?'details':'div')
   let content=block
   if(guide){
     const [question,answer,follow,number]=guide
@@ -1277,6 +1278,30 @@ function lesson(item){
     const related=el('a',null,'Câu '+number+' · '+$('#q'+number).question)
     related.href='#q'+number
     content.append(related)
+    block.append(content)
+  }else if(item.body){
+    block.append(el('summary',null,item.text))
+    content=el('div','lesson-copy')
+    for(const paragraph of item.body)content.append(rich(el('p'),paragraph))
+    for(const {label,code} of item.examples||[]){
+      const example=el('div','example'), bar=el('div','lang'), pre=el('pre')
+      const copy=el('button','copy','Sao chép')
+      copy.type='button'
+      copy.setAttribute('aria-label','Sao chép '+label)
+      bar.append(el('b',null,label),copy)
+      pre.append(el('code',null,code))
+      example.append(bar,pre)
+      highlightExample(example)
+      content.append(example)
+    }
+    content.append(rich(el('p'),item.exercise))
+    if(item.source){
+      const a=el('a',null,item.source[0]+' ↗')
+      a.href=item.source[1]
+      a.target='_blank'
+      a.rel='noopener'
+      content.append(a)
+    }
     block.append(content)
   }else{
     const label=el('label','plain',item.text)
@@ -1312,13 +1337,13 @@ function showCourse(note){
   }
   $('#chapter').textContent=course.name+'  /  '+week.label
   $('#heading').textContent=week.title
-  $('#subtitle').textContent=system?'Tự trình bày trước khi mở gợi ý. Dành 45 phút cho mỗi đề thiết kế.':course.sub
+  $('#subtitle').textContent=system?'Tự trình bày trước khi mở gợi ý. Dành 45 phút cho mỗi đề thiết kế.':week.sub||course.sub
   $('#lessons').className='lessonBlock'
   $('#lessons').replaceChildren(...week.items.map(lesson))
   $('#earlier').disabled=week===course.weeks[0]
   $('#later').disabled=week===course.weeks.at(-1)
   $('#references').hidden=!system
-  $('#weights').hidden=system
+  $('#weights').hidden=!course.weights
   sync()
 }
 function moveWeek(direction){
