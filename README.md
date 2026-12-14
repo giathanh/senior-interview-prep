@@ -10,7 +10,7 @@ Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể 
 
 Tiến độ lưu trong trình duyệt theo địa chỉ truy cập. Nếu đã học bằng file PHP cũ và chưa thấy dấu tích, mở [file cũ](on-phong-van-senior-php.html), bấm **Xuất tiến độ PHP**, sau đó vào **? → Nhập tiến độ PHP** ở trang chính. Dữ liệu nhập chỉ điền vào câu chưa học.
 
-Sau khi sửa CSS hoặc JS, chạy `python3 scripts/version-assets.py` trước khi commit và đưa cả `index.html` vào commit. Tham số `?v=` chỉ đổi với file có nội dung thay đổi.
+Mỗi lần push lên `main`, [GitHub Actions](.github/workflows/pages.yml) tự cập nhật `?v=` theo nội dung từng file CSS và JS trong bản xuất bản lên GitHub Pages. Bạn chỉ cần commit các file đã sửa. Workflow giữ nguyên mã nguồn trong Git. Để xem trước các version mới ở máy cá nhân, chạy `python3 scripts/version-assets.py`.
 
 ## Nội dung
 
