@@ -1976,136 +1976,268 @@ const quizData = {
     "Sửa trực tiếp công thức tính phí trên cụm canary đang chạy rồi cho mở rộng tiếp lên 100% lưu lượng",
     "HTTP 200 cho biết yêu cầu đã được xử lý thành công, nhưng số tiền thu trên ba đơn lại sai. Dừng mở rộng và cô lập luồng tính phí lỗi để tránh thu sai ở đơn mới. Đối chiếu phí đã thu với mức phí đã chốt cho từng đơn bị ảnh hưởng, xử lý khoản thu thừa và kiểm tra lại luồng thanh toán trước khi mở rộng."
   ],
-  // mb1
+  // Mobile · Tuần 1
   "mb1-1": [
-    "Trong màn hình giỏ hàng Flutter, khi người dùng bấm tăng số lượng từ 9 lên 10 qua setState, ba lớp Widget, Element và RenderObject phối hợp ra sao nếu kiểu widget và key không đổi?",
-    "Flutter cập nhật Element hiện có bằng widget mới. RenderObject tính lại bố cục và vẽ khi cần",
-    "Widget cũ tự biến đổi thuộc tính, Element bị hủy tạo mới hoàn toàn còn RenderObject chỉ vẽ lại màu chữ",
-    "Widget mới thay thế luôn Element cũ trong cây, còn RenderObject bị gỡ bỏ và khởi tạo lại từ đầu",
-    "Element tự gọi lại initState để dựng Widget mới, còn RenderObject giữ nguyên kích thước cũ không đổi",
-    "Widget là mô tả bất biến nên được tạo mới mỗi lần build, còn Element được tái sử dụng khi khớp kiểu và key để giữ State. Khi chuỗi ký tự đổi từ 9 sang 10 làm bề rộng thay đổi, RenderObject tương ứng tính lại bố cục và vẽ lại."
+    "Sau setState, số lượng đổi từ 9 thành 10, còn biểu tượng const giữ nguyên. Với cùng vị trí, kiểu và key, Flutter có thể làm gì?",
+    "Cập nhật Element của phần số, bố trí lại khi cần và dùng lại instance của biểu tượng",
+    "Tạo lại State của dòng vì độ dài chuỗi thay đổi, đồng thời giữ Element của phần số",
+    "Giữ nguyên thuộc tính của widget số và chỉ yêu cầu RenderObject vẽ lại chuỗi mới",
+    "Giữ Element của cả dòng nên có thể bỏ qua bố trí lại ngay cả khi kích thước chữ đổi",
+    "Widget bất biến vẫn có thể được dùng lại. Cùng kiểu và key cho phép cập nhật Element tại vị trí tương ứng. Chi phí bố trí và vẽ phụ thuộc phần thực sự thay đổi."
   ],
   "mb1-2": [
-    "Trong danh sách giỏ hàng Flutter có ô nhập số lượng bằng StatefulWidget, sau khi sắp xếp lại thứ tự, nội dung ô nhập của sản phẩm A lại xuất hiện ở dòng sản phẩm B. Cách khắc phục chuẩn xác là gì?",
-    "Gắn ValueKey theo mã định danh duy nhất của từng dòng giỏ hàng lên widget ngoài cùng của mỗi phần tử",
-    "Gắn ValueKey theo chỉ số vị trí index trong danh sách lên widget ngoài cùng của mỗi dòng hiển thị",
-    "Gắn ValueKey theo mã sản phẩm lên ô nhập liệu bên trong mỗi dòng để phân biệt các mặt hàng khác nhau",
-    "Thay ListView.builder bằng Column thông thường rồi gọi setState hai lần liên tiếp sau khi sắp xếp",
-    "Khi thiếu key ở widget ngoài cùng của từng dòng, Flutter ghép State theo vị trí nên bộ điều khiển ô nhập bị giữ lại cho sản phẩm khác sau khi đổi chỗ. Gắn ValueKey bằng mã dòng ổn định lên widget ngoài cùng giúp phân biệt cả các biến thể cùng mã sản phẩm."
+    "ListView.builder chứa hai biến thể cùng mã sản phẩm. Cần giữ State của các dòng đang hiển thị khi đổi thứ tự. Cách nào phù hợp?",
+    "Gắn key theo mã dòng ở lớp ngoài cùng và ánh xạ key tới chỉ số mới sau mỗi lần sắp xếp",
+    "Gắn key theo chỉ số ở lớp ngoài cùng và ánh xạ chỉ số đó tới vị trí trước khi sắp xếp",
+    "Gắn key theo mã sản phẩm ở lớp ngoài cùng và tìm dòng đầu tiên khớp mã trong danh sách mới",
+    "Gắn key theo mã dòng bên trong Padding không có key và bật giữ sống cho các dòng đang nhập",
+    "Key theo mã dòng phân biệt cả các biến thể. findChildIndexCallback giúp danh sách dựng lười tìm được vị trí mới. Giữ sống một dòng khi cuộn không giải quyết việc ghép dòng theo vị trí."
   ],
   "mb1-3": [
-    "Widget cha truyền đối tượng giỏ hàng mới vào cùng một StatefulWidget đang hiển thị, nhưng màn hình vẫn cập nhật theo sự kiện từ giỏ cũ. Cách xử lý đúng vòng đời State là gì?",
-    "Trong didUpdateWidget, đối chiếu nguồn cũ và mới để hủy đăng ký luồng cũ rồi đăng ký luồng mới khi khác nhau",
-    "Chuyển toàn bộ lệnh đăng ký lắng nghe sự kiện vào phương thức build để luôn nhận đối tượng giỏ mới nhất",
-    "Giữ việc đăng ký ở initState và gọi lại initState thủ công mỗi khi widget cha truyền tham số giỏ hàng khác",
-    "Tạo thêm một GlobalKey mới trong mỗi lần build để ép State tự hủy đăng ký cũ và gắn lại luồng dữ liệu mới",
-    "Phương thức initState chỉ chạy một lần lúc khởi tạo nên không tự chạy lại khi widget cha truyền đối tượng giỏ mới vào cùng State. Cần so sánh nguồn cũ và mới trong didUpdateWidget để hủy luồng cũ, nghe luồng mới và dọn nốt trong dispose."
+    "Cha thay Stream A bằng Stream B nhưng giữ nguyên kiểu và key của CartRow. Ai nên xử lý việc đổi nguồn nếu State tự quản lý subscription?",
+    "Đổi đăng ký từ A sang B trong didUpdateWidget và hủy đăng ký còn lại trong dispose",
+    "Trong build, nghe B nếu nó khác A và giữ cả hai đăng ký đến lúc dòng bị gỡ khỏi màn hình",
+    "Trong didChangeDependencies, đổi nguồn khi InheritedWidget gần nhất thông báo thay đổi",
+    "Trong deactivate, hủy A rồi đợi initState chạy lại khi cha truyền cấu hình B vào dòng",
+    "Cấu hình widget thay đổi trên cùng State sẽ đi qua didUpdateWidget. initState chỉ chạy một lần và thay tham số từ cha không nhất thiết làm thay đổi InheritedWidget."
   ],
   "mb1-4": [
-    "Trong màn hình chỉnh sửa Flutter, người dùng bấm lưu rồi ngay lập tức chuyển sang màn hình khác trước khi lệnh await hoàn tất. Cần kiểm tra điều kiện gì trước khi gọi Navigator để đóng trang vừa gửi yêu cầu?",
-    "Kiểm tra context.mounted còn đúng và xác nhận route của trang này vẫn đang nằm trên cùng",
-    "Chỉ cần kiểm tra hàm lưu có trả về thành công hay không trước khi gọi pop trên context cũ",
-    "Lưu sẵn biến Navigator.of(context) trước lệnh await rồi gọi pop ngay sau khi hoàn tất lưu",
-    "Chỉ kiểm tra mounted ở đầu hàm trước lệnh await vì State không thể bị hủy khi tác vụ đang chạy",
-    "Sau khi chờ bất đồng bộ, widget có thể đã bị gỡ khỏi cây nên phải kiểm tra context.mounted trước khi dùng lại chính context đó. Vì màn hình còn mounted vẫn có thể bị màn hình khác che lên, cần kiểm tra route của trang vẫn ở trên cùng trước khi pop."
+    "Trong cùng một Navigator, người dùng mở hộp thoại khi trang đang lưu. Chỉ được đóng trang chỉnh sửa nếu nó còn đứng đầu sau khi lưu. Nên làm gì?",
+    "Sau await, kiểm tra context.mounted và route của trang còn isCurrent trước khi pop",
+    "Sau await, kiểm tra context.mounted và Navigator.canPop trước khi gọi pop trên trang",
+    "Lưu NavigatorState trước await, kiểm tra nó còn mounted rồi gọi pop khi lưu thành công",
+    "Sau await, kiểm tra route của trang còn isActive rồi đóng route trên cùng của Navigator",
+    "Trang dưới hộp thoại vẫn có thể mounted và active. canPop chỉ cho biết có thể lấy route ra khỏi ngăn xếp. isCurrent kiểm tra đúng route đang đứng đầu Navigator đó."
   ],
-  // mb2
+  // Mobile · Tuần 2
   "mb2-1": [
-    "Màn hình danh sách sản phẩm vừa hiển thị dữ liệu từ bộ nhớ đệm cục bộ vừa cho kéo để làm mới từ máy chủ. Thiết kế giao diện lập trình nào giữa Future và Stream là phù hợp nhất?",
-    "Dùng Stream để lắng nghe thay đổi của dữ liệu cục bộ và dùng Future để báo kết quả của lần làm mới",
-    "Dùng Future cho cả việc theo dõi kho dữ liệu cục bộ và lần gọi mạng vì chỉ cần một kết quả duy nhất",
-    "Dùng một Stream định kỳ phát lại danh sách mỗi giây bất kể kho cục bộ hay máy chủ có dữ liệu mới không",
-    "Xóa dữ liệu cục bộ trước khi gọi Future làm mới để bảo đảm không hiển thị dữ liệu cũ nếu mạng bị lỗi",
-    "Stream phù hợp cho chuỗi cập nhật theo thời gian từ kho dữ liệu cục bộ, còn Future phù hợp để báo một kết quả hoặc lỗi cho thao tác làm mới qua mạng. Cách tách này giúp giữ danh sách đang xem khi mạng lỗi và cho phép người dùng thử lại."
+    "Hai tab cần hiển thị ngay danh sách hiện tại và theo dõi thay đổi sau đó. Nguồn nào đáp ứng cả hai yêu cầu?",
+    "Kho cung cấp cho mỗi tab một luồng phát trạng thái hiện tại lúc đăng ký rồi phát các thay đổi",
+    "Hai tab gọi listen lần lượt trên cùng một stream single-subscription để nhận dữ liệu giống nhau",
+    "Cả hai nghe một broadcast stream chỉ phát khi ghi, kể cả khi lần ghi cuối xảy ra trước lúc mở tab",
+    "Mỗi tab giữ một Future đã hoàn tất và chờ lại Future đó khi tab kia ghi dữ liệu vào kho",
+    "Broadcast cho phép nhiều người nghe nhưng không tự phát lại giá trị cũ. Mỗi tab cần nhận cả trạng thái ban đầu và các cập nhật tiếp theo từ kho."
+  ],
+  "mb2-5": [
+    "Trong một lần gọi đồng bộ, chương trình in A, đặt Timer.run in D, đặt scheduleMicrotask in C rồi in B. Thứ tự nào đúng?",
+    "A B C D",
+    "A C B D",
+    "A B D C",
+    "A D C B",
+    "Đoạn đồng bộ in A và B trước. Dart xử lý microtask C trước khi chuyển sang sự kiện timer D dù timer được đăng ký trước."
   ],
   "mb2-2": [
-    "Người dùng gõ nhanh từ khóa tìm kiếm rồi xóa sạch ô nhập, nhưng phản hồi mạng chậm của từ khóa trước đó vẫn quay về ghi đè danh sách trống. Cơ chế nào giải quyết triệt để tình huống này?",
-    "Tăng số phiên mỗi khi từ khóa thay đổi và chỉ cập nhật giao diện khi phản hồi khớp với phiên hiện tại",
-    "Chỉ áp dụng debounce khoảng 300 mili-giây trước khi gọi API để bảo đảm không có phản hồi nào trả về trễ",
-    "Khóa ô tìm kiếm ở chế độ chỉ đọc cho đến khi yêu cầu mạng trước đó trả về kết quả hoặc báo lỗi xong",
-    "Kiểm tra kết quả trả về khác rỗng rồi bỏ qua cập nhật khi người dùng vừa xóa sạch ô tìm kiếm",
-    "Debounce chỉ giảm tần suất gửi chứ không ngăn được yêu cầu đã gửi đi quay về muộn hơn thao tác mới. Gắn số phiên tăng ngay khi từ khóa đổi hoặc bị xóa giúp mọi phản hồi lỗi thời bị loại bỏ trước khi ghi dữ liệu, lỗi hay trạng thái tải."
+    "Người dùng gõ “ca”, xóa ô rồi gõ lại “ca”. Yêu cầu đầu hoàn tất trong lúc lần cuối đang debounce. Cách nào loại được cả dữ liệu và lỗi cũ?",
+    "Tăng phiên mỗi khi đầu vào đổi và so phiên trước mọi lần cập nhật dữ liệu, lỗi hoặc trạng thái tải",
+    "So chuỗi đã gửi với chuỗi trong ô nhập ngay khi nhận phản hồi rồi cập nhật nếu hai chuỗi khớp",
+    "Tăng phiên khi bắt đầu gửi HTTP và giữ nguyên phiên trong thời gian chờ debounce của từ khóa mới",
+    "Hủy timer debounce khi từ khóa đổi và xóa danh sách ngay khi người dùng xóa nội dung ô nhập",
+    "Hai lượt có thể cùng từ khóa. Tăng phiên ngay khi nhập làm phản hồi cũ mất hiệu lực cả trong lúc chờ debounce. Hủy timer không hủy yêu cầu đã gửi."
   ],
   "mb2-3": [
-    "Ứng dụng Flutter đã dùng từ khóa await khi gọi API nhưng khung hình vẫn bị đứng vài trăm mili-giây ngay lúc nhận tệp JSON lớn. Nguyên nhân cốt lõi và hướng xử lý đúng là gì?",
-    "Việc giải mã JSON và tạo đối tượng chạy đồng bộ trên isolate giao diện nên cần đo tách biệt rồi thử đẩy sang Isolate.run",
-    "Từ khóa await chặn toàn bộ luồng giao diện trong suốt thời gian chờ mạng nên cần đổi sang hàm gọi đồng bộ",
-    "Bộ thu gom rác tự động đóng băng ứng dụng mỗi khi dùng async nên phải bọc toàn bộ màn hình trong FutureBuilder",
-    "Giao thức HTTP trên Dart giải mã văn bản tuần tự từng ký tự ở tầng hệ điều hành nên không thể tối ưu thêm",
-    "Trong lúc chờ mạng Dart xử lý được sự kiện khác, nhưng khi phản hồi tới thì giải mã JSON và dựng hàng nghìn đối tượng vẫn chạy đồng bộ trên isolate giao diện. Đo riêng từng bước và chuyển phần giải mã nặng sang Isolate.run giúp tránh khựng hình."
+    "Đo trên Android cho thấy giải mã và tạo mô hình chiếm 180 ms trên UI isolate. Thử nghiệm nào trực tiếp tách phần CPU này khỏi UI?",
+    "Đưa cả giải mã và tạo mô hình vào Isolate.run rồi đo lại thời gian khung hình và bộ nhớ",
+    "Đưa cả giải mã và tạo mô hình vào Future.microtask rồi chờ kết quả bằng await trong State",
+    "Đổi hàm giải mã thành async và gọi sau khi Future tải dữ liệu mạng đã hoàn tất",
+    "Dùng FutureBuilder để hiển thị vòng quay rồi giải mã trong builder khi snapshot có dữ liệu",
+    "async, microtask và FutureBuilder đều có thể chạy phần tính toán trên UI isolate. Isolate.run chạy callback ở isolate khác trên Android và iOS. Vẫn cần đo chi phí phát sinh."
+  ],
+  // Mobile · Tuần 3
+  "mb3-5": [
+    "Cả giỏ và thanh toán phải báo cùng phí ngay cả khi ngoại tuyến. Quy tắc có nhiều ngoại lệ theo khu vực. Nên đặt logic ở đâu?",
+    "Dùng một hàm nghiệp vụ chung nhận giỏ và bảng phí đã lưu, kiểm thử độc lập với giao diện",
+    "Cho mỗi ViewModel tính phí riêng dựa vào các trường từ API rồi so ảnh chụp hai màn hình",
+    "Cho trang thanh toán lấy kết quả cuối từ State của trang giỏ qua GlobalKey mỗi khi mở",
+    "Tính phí trong bộ giải mã phản hồi mạng và lưu kết quả cố định đến lần tải thành công kế tiếp",
+    "Quy tắc chung có thể tính lại khi giỏ đổi ngoại tuyến và kiểm thử bằng dữ liệu mẫu. Repository cung cấp dữ liệu, còn máy chủ vẫn cần xác nhận giá cuối khi nhận đơn."
+  ],
+  "mb3-6": [
+    "Ứng dụng đã dùng Provider. Khi sửa một dòng, mọi ảnh sản phẩm đều build lại do cả trang nghe giỏ hàng. Bước thử nào ít xáo trộn nhất?",
+    "Thu hẹp vùng lắng nghe, chọn dữ liệu từng dòng và đo số lần build cùng thời gian khung hình",
+    "Đổi sang một BLoC phát cả giỏ hàng và để widget gốc tiếp tục dựng lại tất cả các dòng",
+    "Đặt một bản sao giỏ vào State từng dòng rồi đồng bộ các bản sao mỗi khi chuyển màn hình",
+    "Thêm RepaintBoundary quanh ảnh nhưng giữ nguyên nơi đăng ký lắng nghe của toàn trang",
+    "Vùng lắng nghe quyết định phần giao diện nhận cập nhật. RepaintBoundary có thể cô lập chi phí vẽ nhưng không chặn build do widget cha. Chuyển thư viện cũng không tự thu hẹp vùng nghe."
+  ],
+  "mb3-7": [
+    "Một người đăng xuất rồi đăng nhập lại cùng tài khoản khi lần tải giỏ trước chưa xong. Cách nào ngăn dữ liệu cũ ghi vào phiên mới?",
+    "Tạo repository theo phiên, kiểm tra mã phiên tại lúc ghi và bỏ kết quả từ phiên đã đóng",
+    "Dùng một repository toàn ứng dụng và so mã tài khoản trong phản hồi với tài khoản hiện tại",
+    "Tạo ViewModel mới cho màn hình rồi cho cả hai yêu cầu ghi vào cùng cache theo mã tài khoản",
+    "Xóa cache khi đăng xuất và cho các yêu cầu đang chạy hoàn tất để làm nóng cache đăng nhập",
+    "Mã tài khoản giống nhau ở hai lần đăng nhập. Tách phạm vi và kiểm tra mã phiên ngay tại nơi ghi giúp chặn cả phản hồi về muộn sau khi giao diện cũ đã được gỡ."
   ],
   "mb2-4": [
-    "Một ứng dụng thương mại điện tử cho phép bấm yêu thích sản phẩm trên nhiều màn hình với cơ chế cập nhật giao diện ngay trước khi API phản hồi. Khi lần gọi lưu đầu tiên thất bại nhưng người dùng đã kịp bấm đổi trạng thái lần hai, hệ thống nên xử lý thế nào?",
-    "Dùng trạng thái chung theo sản phẩm và chỉ hoàn tác nếu thao tác lỗi vẫn là thay đổi mới nhất",
-    "Luôn hoàn tác về trạng thái ban đầu ngay khi có bất kỳ lỗi mạng nào trả về để giữ đồng bộ với máy chủ",
-    "Giữ trạng thái yêu thích cục bộ trong State riêng của từng thẻ sản phẩm để các màn hình không ảnh hưởng nhau",
-    "Chặn người dùng bấm lại nút yêu thích trên mọi màn hình cho tới khi tất cả yêu cầu trước đó hoàn tất hẳn",
-    "Nếu hoàn tác mọi lỗi bất kể thứ tự, phản hồi lỗi của thao tác cũ sẽ ghi đè nhầm lựa chọn mới nhất của người dùng. Theo dõi thao tác đang chờ theo từng sản phẩm trong nguồn dữ liệu chung giúp chỉ hoàn tác khi lỗi thuộc về thay đổi sau cùng."
+    "API cho đặt isFavorite nhưng không kiểm tra phiên bản. Mạng có thể đảo thứ tự hai lần ghi thành công từ cùng thiết bị. Cách nào giữ phản hồi UI tức thì và giá trị cuối trên server?",
+    "Hiện ý định mới nhất, gửi tuần tự theo sản phẩm và gửi tiếp nếu giá trị đã xác nhận còn khác",
+    "Gửi song song, đánh số từng lần bấm rồi chỉ áp dụng phản hồi có số lớn nhất lên giao diện",
+    "Gửi song song, hủy chờ Future cũ ở máy khách mỗi khi người dùng chọn trạng thái mới",
+    "Debounce các lần bấm trong 300 ms rồi gửi ngay cả khi yêu cầu trước vẫn đang được xử lý",
+    "Bỏ qua phản hồi cũ chỉ bảo vệ UI. Nếu máy chủ áp dụng lần ghi cũ sau lần mới, dữ liệu vẫn sai. Tuần tự hóa các lần ghi thành công và gửi giá trị mong muốn cuối cùng giải quyết tình huống này."
   ],
-  // mb3
-  "mb3-1": [
-    "Để tránh mất dữ liệu biểu mẫu nhiều bước khi hệ điều hành bất ngờ chấm dứt tiến trình ứng dụng chạy nền, chiến lược lưu và khôi phục bản nháp nào đáng tin cậy nhất?",
-    "Lưu nháp vào bộ nhớ bền vững theo tài khoản và mã biểu mẫu khi gõ có gom nhóm và lúc chuyển bước, rồi so phiên bản khi mở lại",
-    "Chỉ ghi bản nháp trong sự kiện vòng đời khi ứng dụng sắp thoát hoàn toàn để tránh ghi nhiều lần xuống bộ nhớ",
-    "Giữ bản nháp trong biến toàn cục trên RAM và tự động xóa ngay khi người dùng bấm nút gửi biểu mẫu lên máy chủ",
-    "Lưu chung một bản nháp không gắn mã tài khoản để người dùng đăng nhập tài khoản khác vẫn tiếp tục nhập được",
-    "Hệ điều hành có thể dừng tiến trình chạy nền trước khi kịp phát sự kiện vòng đời, nên cần lưu bền vững theo nhịp thay đổi nội dung và tại các mốc chuyển bước. Khi mở lại, đối chiếu theo tài khoản, mã biểu mẫu và phiên bản máy chủ giúp khôi phục an toàn."
+  // Mobile · Tuần 4
+  "mb4-5": [
+    "Máy chủ thay refresh token sau mỗi lần dùng. Nhiều GET cùng phiên nhận 401 do token hết hạn, một phản hồi đến sau khi refresh thành công. Nên làm gì?",
+    "So phiên bản, dùng token mới hoặc chờ chung một lần refresh rồi thử lại GET một lần",
+    "Đưa từng 401 vào hàng đợi, mỗi lượt dùng refresh token hiện tại để xin một cặp mới rồi gửi lại GET",
+    "Chờ chung một Future khi có refresh đang chạy và luôn refresh mới nếu Future vừa được dọn",
+    "Hủy các GET đang chờ khi gặp 401 đầu tiên rồi đăng xuất nếu có thêm một 401 từ cùng token cũ",
+    "Chia sẻ Future xử lý được các lượt trùng thời gian. So phiên bản token còn xử lý được 401 đến muộn khi Future cũ đã kết thúc. Cần giới hạn số lần thử lại."
   ],
-  "mb3-2": [
-    "Ứng dụng ghi chú ngoại tuyến gửi yêu cầu tạo ghi chú mới nhưng mất mạng trước khi nhận phản hồi, khiến máy khách gửi lại yêu cầu đó khi có mạng. Thiết kế nào ngăn tạo hai ghi chú trùng lặp trên máy chủ?",
-    "Gắn mỗi thao tác một mã duy nhất lưu bền vững và máy chủ lưu nguyên tử mã đó cùng kết quả để trả lại kết quả cũ khi nhận trùng",
-    "Kiểm tra trùng tiêu đề và nội dung ghi chú trên máy chủ trong khoảng năm phút gần nhất để từ chối bản thứ hai",
-    "Tạo lại một mã ngẫu nhiên mới mỗi lần thử lại để máy chủ phân biệt được lần gửi đầu tiên với các lần gửi bù sau đó",
-    "Lưu hàng đợi gửi lại trong bộ nhớ tạm RAM và xóa thao tác khỏi hàng đợi ngay trước khi gọi API lên máy chủ",
-    "Lưu thao tác kèm mã duy nhất trong cùng giao dịch cục bộ bảo đảm mọi lần gửi lại đều dùng chung định danh. Khi máy chủ lưu mã đó cùng kết quả một cách nguyên tử, yêu cầu lặp chỉ trả lại kết quả cũ thay vì tạo bản ghi trùng."
+  "mb4-6": [
+    "Android cần giữ refresh token qua lần khởi động sau. Thiết kế nào bảo vệ cả dữ liệu lưu trữ lẫn báo cáo lỗi?",
+    "Lưu bản mã trong vùng riêng, quản lý khóa bằng Keystore và lọc thông tin xác thực khỏi log",
+    "Lưu token trong preferences riêng, tắt sao lưu và chỉ ghi header vào báo cáo khi gặp lỗi 401",
+    "Mã hóa token bằng khóa chung đặt trong cấu hình build, xóa thông tin xác thực khỏi log mạng",
+    "Giữ token trong cơ sở dữ liệu đã mã hóa rồi gửi toàn bộ HTTP request cho dịch vụ phân tích lỗi",
+    "Keystore bảo vệ khóa mật mã. Ứng dụng có thể dùng khóa đó để bảo vệ token. Bản sao trong log hoặc báo cáo sự cố vẫn có thể làm lộ dữ liệu dù tệp cục bộ đã được mã hóa."
+  ],
+  "mb4-7": [
+    "POST đặt hàng timeout. API không hỗ trợ chống trùng khi POST nhưng có thể tra cứu bằng mã giao dịch phía khách. Nên làm gì trước?",
+    "Tra cứu theo mã giao dịch và tiếp tục đối soát nếu chưa rõ kết quả",
+    "Đợi theo cấp số nhân rồi gửi lại cùng POST với mã giao dịch cũ để tránh hai đơn cùng lúc",
+    "Đổi mã giao dịch và gửi lại POST sau khi thiết bị báo kết nối Internet đã hoạt động",
+    "Hủy Future đang chờ, trả giỏ về trạng thái ban đầu rồi cho người dùng bấm đặt lại ngay",
+    "Timeout không xác nhận máy chủ đã hủy thao tác. Khi API không cam kết chống trùng, đổi mã hay tăng thời gian nghỉ vẫn có nguy cơ tạo thêm đơn."
+  ],
+  "mb4-8": [
+    "Đang chờ trang hai của bộ lọc A thì người dùng đổi sang B rồi quay lại A. Con trỏ cũ vẫn hợp lệ. Điều kiện nào bảo vệ danh sách hiện tại?",
+    "Chỉ nối trang khi phiên truy vấn và con trỏ khớp với lượt tải đang chờ",
+    "Chỉ ghép trang nếu chuỗi bộ lọc A và thứ tự sắp xếp trùng với lựa chọn trên màn hình",
+    "Ghép mọi kết quả theo ID rồi sắp xếp lại phía ứng dụng theo thứ tự của bộ lọc mới nhất",
+    "Dùng con trỏ của phản hồi về sau cùng vì máy chủ đã xác nhận con trỏ đó vẫn còn hiệu lực",
+    "Hai lần chọn A là hai phiên dữ liệu có thể khác nhau. So cả phiên và con trỏ ngăn phản hồi cũ nối sai trang hoặc thay con trỏ của phiên mới."
+  ],
+  // Mobile · Tuần 5
+  "mb5-1": [
+    "Trang quét vẫn mounted bên dưới trang chi tiết. Khi ứng dụng trở lại resumed, điều kiện nào phù hợp để mở camera dành riêng cho trang quét?",
+    "Kiểm tra ứng dụng, route và tab đều đang hoạt động, quyền còn hiệu lực và phiên cũ đã đóng",
+    "Kiểm tra State của trang vẫn mounted và quyền đã được cấp lúc mở màn hình lần đầu",
+    "Kiểm tra trang quét còn isActive trong Navigator và SDK đã trả kết quả của lần quét trước",
+    "Chờ khung hình đầu tiên sau resumed rồi mở camera nếu trang chưa nhận sự kiện dispose",
+    "Mounted và isActive có thể vẫn đúng cho trang bị che. Cần biết trang nào thực sự hiện ra, quyền hiện tại và trạng thái tài nguyên của SDK."
   ],
   "mb3-3": [
-    "Khi người dùng chạm vào thông báo đẩy lúc ứng dụng đang tắt hoàn toàn, ứng dụng cần mở đúng trang chi tiết đơn hàng an toàn. Thiết kế điều hướng nào xử lý đầy đủ tình huống thực tế?",
-    "Gom về một hàm xử lý chung đợi khôi phục phiên và bộ điều hướng sẵn sàng, kiểm tra quyền truy cập và chống mở trùng bằng mã sự kiện",
-    "Gọi lệnh mở trang chi tiết đơn hàng ngay trong hàm main trước runApp để màn hình đích hiển thị tức thì không cần chờ",
-    "Chỉ xử lý thông báo khi ứng dụng đang chạy nền vì hệ điều hành không truyền dữ liệu thông báo lúc khởi động nguội",
-    "Mở thẳng trang chi tiết bằng mã đơn trong thông báo mà không cần kiểm tra tài khoản đang đăng nhập nhằm giảm thời gian chờ",
-    "Ở trạng thái khởi động nguội, phiên đăng nhập và bộ điều hướng chưa sẵn sàng ngay, đồng thời một lần chạm có thể đi qua hai luồng nhận. Gom về một hàm chung đợi sẵn sàng, giữ đích đến nếu cần đăng nhập và lọc trùng theo mã sự kiện giúp điều hướng chính xác."
+    "Ứng dụng đã xử lý chạm thông báo FCM từ nền bằng onMessageOpenedApp. Khi mở từ trạng thái tiến trình đã dừng, người dùng lại vào trang chủ. Nên bổ sung gì?",
+    "Đọc getInitialMessage một lần và chuyển đích đến vào cùng bộ xử lý chờ phiên và điều hướng",
+    "Đăng ký thêm onMessage trong trang chủ để phát lại lần chạm trước khi trang được dựng",
+    "Dùng onBackgroundMessage để chuyển trang ngay khi thông báo được nhận trên thiết bị",
+    "Đọc thông báo đến gần nhất trong cache mỗi lần resumed rồi mở đơn hàng được ghi trong đó",
+    "Nhận thông báo và chạm thông báo là hai sự kiện khác nhau. getInitialMessage cung cấp thông báo đã mở ứng dụng từ trạng thái kết thúc. onMessageOpenedApp xử lý lần mở từ nền."
+  ],
+  "mb5-2": [
+    "Yêu cầu sản phẩm là mở link chi tiết sau đăng nhập và bấm Quay lại phải thấy danh sách đơn của đúng tab. Cách nào đáp ứng?",
+    "Lưu mã đơn đã kiểm tra, sau đăng nhập chọn đúng tab và dựng danh sách cùng trang chi tiết được phép xem",
+    "Lưu URI gốc, sau đăng nhập đẩy chi tiết lên Navigator gốc phía trên màn hình đăng nhập hiện tại",
+    "Chọn tab đang hoạt động trước đăng nhập, thay route hiện tại bằng chi tiết sau khi máy chủ xác nhận quyền",
+    "Lưu mã đơn trong biến toàn cục rồi đẩy trang chi tiết mỗi lần tab Tài khoản được dựng lại",
+    "Đích đến quyết định cả tab lẫn lịch sử điều hướng. Dựng đúng ngăn xếp tránh quay lại màn hình đăng nhập. Quyền xem đơn phải được xác minh khi phiên đã sẵn sàng."
   ],
   "mb3-4": [
-    "Cần tích hợp SDK quét mã chỉ có bản Kotlin và Swift vào Flutter cho chế độ quét liên tục nhiều mã cùng với khả năng viết widget test dễ dàng. Phương án kiến trúc nào phù hợp nhất?",
-    "Định nghĩa giao diện Dart tách biệt để dễ giả lập, dùng EventChannel nhận chuỗi mã liên tục và dừng camera khi ngừng nghe",
-    "Dùng MethodChannel cho cả luồng quét liên tục bằng cách cho mã native gọi trả về nhiều lần từ một phương thức duy nhất",
-    "Gọi thẳng kênh nền tảng bên trong hàm build của màn hình quét và truyền nguyên mã lỗi riêng của Kotlin hoặc Swift lên UI",
-    "Ép toàn bộ quá trình nhận dữ liệu quét liên tục chạy qua Isolate riêng của Dart mà không cần cầu nối kênh nền tảng",
-    "EventChannel phù hợp với chuỗi kết quả liên tục và cho phép dừng camera khi người nghe hủy đăng ký. Việc tách lớp giao diện Dart và chuẩn hóa lỗi hay trạng thái từ chối quyền giúp che giấu khác biệt nền tảng và dễ giả lập trong widget test."
+    "SDK quét liên tục cần giải phóng camera khi người nghe cuối cùng rời đi. Thiết kế nào tạo ranh giới rõ để kiểm thử widget?",
+    "Bọc EventChannel sau giao diện Dart và nối việc bắt đầu, hủy nghe ở native với vòng đời camera",
+    "Bọc MethodChannel sau giao diện Dart rồi trả nhiều kết quả trên cùng callback của một lần gọi",
+    "Đưa EventChannel vào widget và chỉ xóa StreamSubscription phía Dart khi SDK báo đã quét xong",
+    "Cho widget gọi SDK qua kênh trong build, lưu camera dùng chung đến khi toàn ứng dụng thoát",
+    "EventChannel phù hợp với chuỗi sự kiện. Mã native phải thực sự đóng camera khi hủy nghe. Giao diện Dart cho phép thay nguồn khi kiểm thử. Một lần gọi MethodChannel chỉ trả một kết quả."
   ],
-  // mb4
+  // Mobile · Tuần 6
+  "mb3-1": [
+    "Biểu mẫu chỉ lưu sau khi người dùng ngừng gõ 500 ms. Người dùng gõ liên tục 8 giây rồi tiến trình dừng. Nhận định nào đúng?",
+    "Có thể mất cả 8 giây nếu timer liên tục bị đặt lại và chưa có mốc ghi nào khác",
+    "Chỉ mất tối đa 500 ms vì debounce buộc lưu một lần sau mỗi khoảng thời gian đó",
+    "Chỉ mất ký tự cuối vì sự kiện chuyển nền luôn cho phép hoàn tất lần ghi đang đợi",
+    "Có thể lấy lại toàn bộ từ State cũ khi hệ điều hành dựng lại widget cùng kiểu và key",
+    "Debounce chờ một khoảng yên lặng. Gõ liên tục có thể trì hoãn lần ghi đầu tiên. Cần thêm mốc ghi theo bước hoặc định kỳ, đồng thời phân biệt lúc lên lịch với lúc dữ liệu thực sự được lưu."
+  ],
+  "mb3-2": [
+    "Máy chủ ghi xong ghi chú rồi gặp sự cố trước khi lưu kết quả chống trùng. Hai lần gửi lại cùng mã đến đồng thời. Thay đổi nào loại bỏ khoảng hở này cho các lần tạo sau?",
+    "Đặt khóa duy nhất theo tài khoản và mã thao tác, ghi mã, ghi chú và kết quả trong một giao dịch",
+    "Kiểm tra sự tồn tại của mã trước khi tạo, sau đó lưu mã và kết quả trong giao dịch riêng",
+    "Lưu mã chống trùng trong cache trước khi tạo, coi mọi mã đã có là bằng chứng tạo thành công",
+    "Giới hạn mỗi thiết bị chỉ có một luồng gửi và xóa thao tác cục bộ ngay khi nhận kết nối HTTP",
+    "Ràng buộc duy nhất xử lý cạnh tranh. Một giao dịch bao trùm cả thay đổi nghiệp vụ và kết quả loại bỏ tình huống ghi chú đã tồn tại nhưng máy chủ chưa biết mã thao tác. Dữ liệu cũ đã gặp sự cố cần được đối soát riêng."
+  ],
+  "mb6-1": [
+    "A xóa ghi chú phiên bản 7. B gửi sửa dựa trên phiên bản 7 và máy chủ báo xung đột do đã xóa. B vẫn được phép lưu nội dung riêng. Nên làm gì?",
+    "Giữ bản sửa cục bộ, báo xung đột và cho người dùng chọn tạo bản sao với mã mới",
+    "Gửi lại dưới dạng upsert cùng mã nếu thời gian sửa trên thiết bị B mới hơn lúc xóa",
+    "Bỏ điều kiện phiên bản rồi gửi lại bản sửa vì máy chủ đã xác nhận không còn bản gốc",
+    "Áp dụng dấu xóa ngay cho cả dữ liệu máy chủ lẫn mọi chỉnh sửa chưa gửi trên B",
+    "Bản sửa được tạo trên dữ liệu cũ. Tự ghi lại cùng mã có thể đảo quyết định xóa của A. Tách bản sửa thành bản nháp cho phép người dùng quyết định mà vẫn bảo toàn lịch sử."
+  ],
+  "mb6-2": [
+    "Một lô có 50 thao tác. Sau 17 xác nhận, hệ điều hành kết thúc lượt chạy nền. Cách nào giúp lượt sau tiếp tục an toàn?",
+    "Lưu xác nhận từng thao tác và gửi lại mục chưa xác nhận với mã cũ khi có cơ hội chạy tiếp",
+    "Lưu chỉ số phần tử cuối đã gửi qua mạng rồi tiếp tục từ vị trí kế tiếp dù chưa nhận kết quả",
+    "Xóa cả lô khỏi đĩa trước khi gửi và giữ các mục chưa hoàn tất trong một isolate dài hạn",
+    "Tạo mới mã cho phần còn lại của lô và đợi đúng mốc 15 phút kế tiếp để gửi bù",
+    "Gửi đi chưa đồng nghĩa với được xác nhận. Tiến độ bền vững cùng mã thao tác ổn định cho phép tiếp tục sau gián đoạn, kể cả khi lần ghi cuối đã thành công nhưng mất phản hồi."
+  ],
+  // Mobile · Tuần 7
   "mb4-1": [
-    "Một danh sách sản phẩm cuộn bị giật trên thiết bị Android tầm trung. Quy trình chẩn đoán hiệu năng nào giúp xác định đúng nguyên nhân trước khi tối ưu?",
-    "Chạy bản dựng profile trên máy thật, lặp lại thao tác cuộn và mở DevTools xem khung hình vượt ngưỡng bị chậm ở pha UI hay raster",
-    "Chạy ở chế độ debug trên trình giả lập máy tính rồi đoán xem hiệu ứng đổ bóng hay vòng lặp nào tốn tài nguyên nhất",
-    "Tắt đồng loạt toàn bộ ảnh sản phẩm, hiệu ứng đổ bóng và hoạt ảnh trong chế độ release rồi kiểm tra bằng mắt thường",
-    "Gắn bộ đếm FPS trực tiếp trong chế độ debug vì thời gian dựng khung hình ở debug và release hoàn toàn giống hệt nhau",
-    "Chế độ debug chưa tối ưu biên dịch nên không phản ánh tốc độ khung hình thực tế. Chạy chế độ profile trên thiết bị thật và theo dõi DevTools giúp phân biệt chậm ở pha dựng UI hay pha vẽ raster để chỉnh từng yếu tố rồi so sánh lại."
+    "Trên máy 60 Hz, nhiều khung hình chậm có UI 5 ms và raster 24 ms. Thử nghiệm nào nên ưu tiên?",
+    "Giữ dữ liệu và bố cục, giảm từng hiệu ứng vẽ phức tạp rồi đo lại raster trên cùng đoạn cuộn",
+    "Chuyển giải mã JSON sang isolate mới và so thời gian tải API trước và sau khi thay đổi",
+    "Tách nhỏ các widget nhận setState rồi dùng số lần build làm tiêu chí duy nhất để kết luận",
+    "Chuyển sang máy 120 Hz và so số FPS trung bình giữa hai máy khi chạy cùng danh sách",
+    "Raster vượt khoảng thời gian một nhịp màn hình trong mẫu đo, còn UI tương đối thấp. Thay từng yếu tố ảnh hưởng tới vẽ giúp kiểm tra giả thuyết mà không đổi điều kiện đo."
   ],
   "mb4-2": [
-    "Một danh sách hiển thị nhiều ô ảnh vuông rộng 100 điểm logic trên màn hình có tỉ lệ điểm ảnh 3, nhưng tải ảnh JPEG gốc kích thước 4000 × 3000 (chỉ nặng 300 KB) khiến ứng dụng tràn RAM. Vì sao và xử lý ra sao?",
-    "Ảnh giải mã ra bộ nhớ theo số điểm ảnh thô khoảng 48 MB mỗi tấm nên cần lấy ảnh thu nhỏ hoặc đặt cacheWidth khoảng 300 pixel",
-    "Định dạng JPEG chiếm gấp đôi bộ nhớ tệp nén khi lưu trong cache đĩa nên chỉ cần đổi đuôi tệp sang PNG để giảm RAM",
-    "Kích thước tệp 300 KB tương đương 300 KB RAM nên nguyên nhân tràn bộ nhớ chắc chắn do lỗi rò rỉ trong widget danh sách",
-    "Đặt cacheWidth bằng đúng 100 pixel theo kích thước logic rồi để hệ thống tự phóng to lên gấp ba nhằm tiết kiệm bộ nhớ",
-    "Dung lượng tệp là kích thước đã nén, còn khi hiển thị ảnh phải giải mã toàn bộ điểm ảnh (4000 × 3000 × 4 byte khoảng 48 MB). Lấy ảnh thu nhỏ từ máy chủ hoặc đặt cacheWidth theo bề rộng logic nhân tỉ lệ điểm ảnh (300 pixel) giúp giảm RAM mà vẫn giữ độ nét."
+    "Ảnh ngang 4000 × 3000 phải phủ kín ô 100 × 100 điểm logic ở tỉ lệ 3 bằng BoxFit.cover. Chỉ đặt một chiều giải mã. Chọn kích thước nhỏ nhất trong các phương án vẫn tránh phóng lớn?",
+    "cacheHeight bằng 300 pixel để ảnh giải mã có kích thước 400 × 300",
+    "cacheWidth bằng 300 pixel để ảnh giải mã có kích thước 300 × 225",
+    "cacheHeight bằng 400 pixel để ảnh giải mã có kích thước khoảng 533 × 400",
+    "cacheWidth bằng 360 pixel để ảnh giải mã có kích thước 360 × 270",
+    "Mỗi chiều phải đạt ít nhất 300 pixel khi phủ kín ô vuông. Chiều cao 300 là đủ với nguồn 4:3. Chiều cao 400 cũng đủ nhưng tốn thêm bộ nhớ. Ảnh gốc ở 4 byte mỗi điểm ảnh tốn khoảng 48 MB."
+  ],
+  "mb7-1": [
+    "Sau 20 lần mở rồi đóng trang, 20 DetailState vẫn sống sau GC. Đường tham chiếu dẫn từ nguồn sự kiện toàn ứng dụng qua callback tới từng State. Sửa ở đâu?",
+    "Hủy đăng ký của trang khi dispose và kiểm tra lại số State còn sống sau cùng kịch bản",
+    "Bổ sung kiểm tra mounted trong callback để sự kiện không còn gọi setState sau khi đóng",
+    "Đặt giới hạn bộ nhớ đệm ảnh thấp hơn để giảm tổng bộ nhớ tiến trình sau mỗi lần mở",
+    "Gán UniqueKey mới cho trang mỗi lần mở để Flutter tạo State khác với lần mở trước",
+    "Kiểm tra mounted ngăn cập nhật giao diện sau dispose nhưng callback vẫn có thể giữ State. Hủy đăng ký cắt đường tham chiếu từ nguồn sống lâu tới màn hình."
   ],
   "mb4-3": [
-    "Trong tháp kiểm thử cho luồng đặt hàng Flutter, kịch bản nào là cách phân chia đúng vai trò của widget test so với unit test và integration test?",
-    "Giả lập kho dữ liệu giữ yêu cầu đang chờ, bấm nút đặt hàng hai lần liên tiếp và kiểm tra chỉ có một lần gọi gửi đơn",
-    "Kiểm tra công thức tính tổng tiền, áp mã giảm giá và làm tròn thuế mà không cần dựng bất kỳ cây widget giao diện nào",
-    "Chạy quy trình từ giỏ hàng qua mạng tới máy chủ thử nghiệm trên thiết bị thật rồi đối chiếu số đơn lưu trong cơ sở dữ liệu",
-    "Chỉ viết integration test cho toàn bộ quy tắc tính tiền lẫn hành vi bấm nút để tránh phải viết unit test và widget test",
-    "Widget test dùng để kiểm tra hành vi giao diện với phụ thuộc giả lập, chẳng hạn chặn bấm đúp khi trạng thái đang chờ gửi. Logic tính tiền thuần túy thuộc về unit test, còn luồng đầu-cuối qua máy chủ thử nghiệm trên thiết bị thuộc về integration test."
+    "Nhóm cần xác minh hai lần chạm rất nhanh chỉ gọi repository một lần khi yêu cầu đầu còn treo. Bài kiểm thử nhỏ nhất đi qua đúng tương tác này là gì?",
+    "Dựng trang bằng widget test, giữ Future của kho giả chưa hoàn tất, chạm hai lần và đếm lời gọi",
+    "Gọi trực tiếp hàm gửi trong ViewModel hai lần bằng unit test rồi đếm số lần kho giả phản hồi",
+    "Chạy luồng đặt đơn qua máy chủ thử nghiệm, mô phỏng timeout và đếm số đơn tạo trong cơ sở dữ liệu",
+    "Dựng trang bằng widget test, chạm một lần rồi đối chiếu ảnh nút trước và sau khi bị vô hiệu hóa",
+    "Widget test có thể tạo đúng hai lần chạm và quan sát số lần gọi ở ranh giới repository. Unit test bỏ qua liên kết nút. Đếm đơn phía máy chủ có thể che việc giao diện gọi hai lần nếu server đã chống trùng."
+  ],
+  // Mobile · Tuần 8
+  "mb8-1": [
+    "CI chọn đúng nhánh và tên tệp có chữ production nhưng bản cài vẫn gọi staging. Bước nào phát hiện trực tiếp lỗi này trước khi phát hành rộng?",
+    "Cài bản từ kênh nội bộ, xác minh mã ứng dụng và kiểm tra máy chủ thực tế nhận yêu cầu thử",
+    "Kiểm tra tên nhánh, tên workflow và giá trị biến môi trường trước khi chạy lệnh dựng ứng dụng",
+    "Xác minh chữ ký, số bản dựng và mã băm khớp với tệp đã tải lên kho phân phối nội bộ",
+    "Chạy unit test kiểm tra URL mặc định trong mã Dart bằng cấu hình giả lập của môi trường production",
+    "Tên tệp và chữ ký không chứng minh cấu hình lúc chạy. Kiểm tra bản phân phối thực tế phát hiện cả trường hợp chọn sai cấu hình dịch vụ hoặc ghi đè URL sau khi dựng."
+  ],
+  "mb8-2": [
+    "Sau cập nhật, thời gian đến khung hình đầu giữ nguyên nhưng người dùng phải chờ lâu mới bấm được. Phép đo nào sát triệu chứng nhất?",
+    "Đo p95 đến lúc dùng được màn hình và xem dấu vết khởi tạo sau khung hình đầu",
+    "So số phiên không crash và thời gian trung bình tới khung hình đầu của toàn bộ người dùng",
+    "So tốc độ khung hình trung bình khi cuộn danh sách sau khi màn hình đã tương tác được",
+    "Đo độ trễ API ở máy chủ theo ngày và so số lần khởi động của tất cả phiên bản đang chạy",
+    "Khung hình đầu có thể chỉ là màn hình chờ. Đo đến khi tương tác được phản ánh cả công việc khởi tạo tiếp theo. Phân nhóm và dấu vết xử lý giúp xác định điểm chậm."
   ],
   "mb4-4": [
-    "Sau khi tung bản cập nhật mới, người dùng cài mới hoạt động bình thường nhưng nhóm nâng cấp từ bản cũ liên tục bị văng lúc mở ứng dụng. Hành động đầu tiên và cách tái hiện đúng là gì?",
-    "Tạm dừng mở rộng phát hành, phân nhóm dấu vết lỗi theo cặp phiên bản rồi cài bản cũ tạo dữ liệu thật để nâng cấp đè trên máy",
-    "Xóa sạch dữ liệu cục bộ của người dùng cũ ngay khi khởi động bản mới để ứng dụng trở về trạng thái giống hệt người cài mới",
-    "Tiếp tục đẩy bản phát hành lên 100% người dùng vì người cài mới không gặp lỗi nên sự cố chỉ mang tính cá biệt ở vài thiết bị",
-    "Chỉ cài bản mới trực tiếp lên máy kiểm thử rồi tự tạo vài bản ghi mẫu trong mã nguồn để kiểm tra đường dẫn di trú dữ liệu",
-    "Lỗi chỉ xảy ra ở nhóm nâng cấp thường do quá trình chuyển đổi cơ sở dữ liệu cũ, kể cả khi nhảy qua nhiều phiên bản hoặc bị gián đoạn. Tạm dừng mở rộng để khoanh vùng sự cố và nâng cấp đè từ dữ liệu bản cũ giúp tái hiện đúng lỗi và giữ an toàn dữ liệu chưa đồng bộ."
+    "Sau khi dừng mở rộng phát hành, bạn thấy crash trong bước nâng cấp cơ sở dữ liệu từ v3 lên v6. Thử nghiệm nào có giá trị nhất?",
+    "Tạo dữ liệu và thao tác chờ bằng v3, cài đè v6, ngắt khi chuyển đổi rồi thử mở lại với bản sửa",
+    "Cài sạch v6, tạo cùng số bản ghi bằng API mới rồi kiểm tra khả năng khởi động khi mất mạng",
+    "Chỉ nâng từ v5 lên v6 vì bước thay đổi lược đồ mới nhất là nơi xuất hiện dấu vết lỗi",
+    "Tạo cơ sở dữ liệu bằng v6, hạ số phiên bản trong metadata xuống v3 rồi chạy lại ứng dụng",
+    "Dữ liệu tạo bằng v3 mới tái hiện được lược đồ và các giả định cũ. Chỉ hạ số phiên bản không tái tạo cấu trúc cũ. Cần thử cả khả năng phục hồi và bảo toàn thao tác chưa gửi."
+  ],
+  "mb8-3": [
+    "Bản mới đang phát hành từng phần tạo đơn trùng, dù crash không tăng. Có cờ tắt luồng mới và đường đặt hàng cũ vẫn an toàn. Ưu tiên gì?",
+    "Dừng mở rộng, tắt luồng lỗi, đối soát đơn trùng và xác minh bản sửa trước khi tăng tiếp",
+    "Tạm dừng cập nhật tự động và chờ thiết bị đã cài quay lại bản trước rồi mới đối soát đơn",
+    "Giữ tỉ lệ phát hành hiện tại, tăng thời gian quan sát crash để có đủ dữ liệu trước khi tắt tính năng",
+    "Phát hành bản sửa cho toàn bộ người dùng ngay khi unit test đạt rồi kiểm tra số đơn trùng sau",
+    "Đơn trùng là lỗi nghiệp vụ có tác động thực dù ứng dụng không văng. Dừng mở rộng chỉ giới hạn một phần phạm vi. Cần xử lý thiết bị đã cài và những giao dịch đã bị ảnh hưởng."
   ],
 }

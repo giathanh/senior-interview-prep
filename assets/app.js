@@ -1295,7 +1295,15 @@ function lesson(item){
       highlightExample(example)
       content.append(example)
     }
-    content.append(rich(el('p'),item.exercise))
+    if(item.hint){
+      const followUp=el('details')
+      const question=el('summary')
+      question.append(rich(el('span'),item.exercise))
+      followUp.append(question,rich(el('p'),item.hint))
+      content.append(followUp)
+    }else{
+      content.append(rich(el('p'),item.exercise))
+    }
     if(item.source){
       const a=el('a',null,item.source[0]+' ↗')
       a.href=item.source[1]

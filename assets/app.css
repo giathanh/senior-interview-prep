@@ -101,8 +101,9 @@ article .tier{width:30px;margin-right:-5px;cursor:help}
 .rationale span{display:block;margin-top:4px}
 article summary small{flex:none;min-width:37px;font-size:13px;letter-spacing:.3px}
 article summary:after,.lesson summary:after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg) translateY(-3px);margin-left:auto;align-self:center;margin-right:5px}
-article details[open] summary:after,.lesson details[open] summary:after{transform:rotate(225deg)}
-article details[open] summary,.lesson details[open] summary{font-weight:670;color:var(--link)}
+article details[open] summary:after,.lesson details[open]>summary:after{transform:rotate(225deg)}
+article details[open] summary,.lesson details[open]>summary{font-weight:670;color:var(--link)}
+.lesson-copy details>summary{padding-block:12px;border-top:1px solid var(--line);font-size:15px}
 article[data-state=review] small{color:var(--amber)}
 article[data-state=done] small{color:var(--good)}
 article .solution,.actions{margin:0 14px 22px 56px}

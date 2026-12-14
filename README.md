@@ -8,9 +8,16 @@ Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể 
 2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
 3. [Claude Developer](index.html#claude-dev) giữ lại lộ trình chuẩn bị và 4 tuần học.
 4. [CI/CD](index.html#ci-cd) gồm 20 bài trong 5 tuần. Thực hành với PHP 8.3 và Laravel 12, từ tích hợp liên tục đến viết workflow GitHub Actions, quản lý bản dựng, triển khai an toàn và xử lý sự cố. Mã mẫu nằm trong [assets/ci-cd.js](assets/ci-cd.js).
-5. [Mobile](index.html#mobile) gồm 16 câu phỏng vấn trong 4 tuần về Flutter, Dart và các tình huống trên Android, iOS. Mỗi câu có gợi ý trả lời và câu hỏi đào sâu.
+5. [Mobile](index.html#mobile) gồm 32 câu phỏng vấn trong 8 tuần. Mỗi tuần có 4 câu kèm lời giải, tài liệu tham khảo và trắc nghiệm. Mở **Hỏi thêm** để xem gợi ý sau khi tự trả lời. Các câu được chuyển tuần vẫn giữ tiến độ đã học.
 
-**Trắc nghiệm** có 259 câu. Mỗi câu hỏi hoặc bài học trong danh sách có một câu trắc nghiệm tương ứng, gồm 166 câu PHP & Web, 38 câu System Design, 19 câu Claude Developer, 20 câu CI/CD và 16 câu Mobile. Chọn **Bắt đầu**, chọn một đáp án A–D rồi bấm **Câu tiếp**. Bạn có thể quay lại sửa trước khi bấm **Xem kết quả**. Mỗi câu sai đều có đáp án bạn chọn, đáp án đúng và lời giải. Có thể luyện riêng các câu sai hoặc làm lại toàn bộ. Nút **Xem lại** ở câu sai mở bài gốc. Bài trắc nghiệm bao quát cả mục đang chọn, độc lập với bộ lọc. Ở **Tất cả chủ đề**, bài tổng hợp gồm đủ 166 câu PHP & Web.
+   | Tuần | Nội dung | Tuần | Nội dung |
+   |---|---|---|---|
+   | [1](index.html#mb1) | Flutter và vòng đời widget | [5](index.html#mb5) | Android, iOS và tích hợp Flutter |
+   | [2](index.html#mb2) | Dart và xử lý bất đồng bộ | [6](index.html#mb6) | Dữ liệu ngoại tuyến và đồng bộ |
+   | [3](index.html#mb3) | Kiến trúc và quản lý trạng thái | [7](index.html#mb7) | Hiệu năng, bộ nhớ và kiểm thử |
+   | [4](index.html#mb4) | Mạng, xác thực và bảo mật | [8](index.html#mb8) | CI/CD, phát hành và sự cố thực tế |
+
+**Trắc nghiệm** có 275 câu. Mỗi câu hỏi hoặc bài học trong danh sách có một câu trắc nghiệm tương ứng, gồm 166 câu PHP & Web, 38 câu System Design, 19 câu Claude Developer, 20 câu CI/CD và 32 câu Mobile. Chọn **Bắt đầu**, chọn một đáp án A–D rồi bấm **Câu tiếp**. Bạn có thể quay lại sửa trước khi bấm **Xem kết quả**. Mỗi câu sai đều có đáp án bạn chọn, đáp án đúng và lời giải. Có thể luyện riêng các câu sai hoặc làm lại toàn bộ. Nút **Xem lại** ở câu sai mở bài gốc. Bài trắc nghiệm bao quát cả mục đang chọn, độc lập với bộ lọc. Ở **Tất cả chủ đề**, bài tổng hợp gồm đủ 166 câu PHP & Web.
 
 Đóng hộp thoại vẫn giữ lượt làm bài cho đến khi bạn chuyển mục hoặc tải lại trang. Điểm trắc nghiệm độc lập với tiến độ tự đánh dấu.
 
@@ -23,7 +30,8 @@ Mỗi lần push lên `main`, [GitHub Actions](.github/workflows/pages.yml) tự
 | File | Nội dung |
 |---|---|
 | [`index.html`](index.html) | Bản chính dùng để học và cập nhật nội dung (câu hỏi, lời giải, ví dụ). |
-| [`assets/quiz-data.js`](assets/quiz-data.js) | 259 câu trắc nghiệm và lời giải theo mã câu gốc. Chạy `node scripts/check-quiz.js` sau khi sửa để kiểm tra độ phủ và cấu trúc. |
+| [`assets/mobile.js`](assets/mobile.js) | Câu hỏi, lời giải, ví dụ và gợi ý đào sâu của lộ trình Mobile. Giữ nguyên mã câu khi chuyển tuần vì tiến độ học và trắc nghiệm dùng chung mã này. |
+| [`assets/quiz-data.js`](assets/quiz-data.js) | 275 câu trắc nghiệm và lời giải theo mã câu gốc. Chạy `node scripts/check-quiz.js` sau khi sửa để kiểm tra độ phủ và cấu trúc. |
 | [`assets/app.css`](assets/app.css) | Toàn bộ giao diện: theme sáng/tối, hiệu ứng kính và dải màu khi hover. |
 | [`assets/app.js`](assets/app.js) | Mã chạy trang: lọc, tìm kiếm, luyện từng câu, lưu và chuyển tiến độ. |
 | [`assets/prism.js`](assets/prism.js), [`assets/highlight.js`](assets/highlight.js) | PrismJS 1.30.0 (MIT, đóng gói sẵn để dùng offline) và đoạn tô màu mã, đánh số dòng trong ví dụ. |
