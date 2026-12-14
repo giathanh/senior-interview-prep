@@ -49,6 +49,10 @@ h1,.note-head h2{font:600 clamp(38px,3.6vw,55px)/1.12 var(--serif);letter-spacin
 #subtitle,.note-meta,.note-basis{font-size:15px;color:var(--sub)}
 .drawing{width:clamp(155px,18vw,230px);flex:none;color:var(--ink)}
 .tools{margin-top:7px}
+@media(min-width:741px) and (max-width:820px),(min-width:971px) and (max-width:1220px){
+  .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  .tools .find{grid-column:1/-1}
+}
 .find{flex:1;color:var(--sub);gap:9px;min-width:0}
 .find input{background:none;width:100%;min-width:0;border:0;outline:none;padding:0;color:var(--ink)}
 .find:focus-within{outline:2px solid var(--accent)}
@@ -65,7 +69,36 @@ h2{font:600 26px/1.35 var(--serif);color:var(--ink)}
 article,.lesson{border-top:1px solid var(--line);overflow-wrap:anywhere;scroll-margin-top:100px}
 article summary,.lesson summary{padding:20px 6px 20px 2px;display:flex;align-items:baseline;gap:17px;list-style:none;font-weight:540;font-size:16px;line-height:1.55}
 summary::-webkit-details-marker{display:none}
-article.priority summary small::before{content:"★ ";color:var(--amber)}
+article[data-tier=p0]{--tier-text:var(--link);--tier-fill:var(--wash)}
+article[data-tier=p1]{--tier-text:var(--good);--tier-fill:var(--mint)}
+article[data-tier=p2]{--tier-text:var(--sub);--tier-fill:var(--faint)}
+article .tier{flex:none;font:700 12px/22px var(--mono);text-align:center;background:var(--tier-fill);color:var(--tier-text);border-radius:7px}
+article .tier{width:30px;margin-right:-5px;cursor:help}
+.tier-hint{position:fixed;z-index:10;width:min(280px,calc(100vw - 24px));margin:0;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;box-shadow:0 8px 26px #13132426}
+.tier-hint b{display:block;margin-bottom:4px}
+@media screen and (prefers-contrast:no-preference){
+  :root.glass article .tier{
+    --tint:color-mix(in srgb,var(--tier-text) 18%,var(--tier-fill));
+    border-radius:999px;line-height:24px;
+    background:radial-gradient(ellipse at 28% 8%,var(--glass-rim),transparent 44%),
+      linear-gradient(120deg,transparent 30%,var(--glass-rim) 50%,transparent 70%) 120% 0/240% 100% no-repeat,
+      linear-gradient(165deg,var(--tier-fill),color-mix(in srgb,var(--tint) 72%,transparent) 70%,var(--tier-fill));
+    box-shadow:inset 0 1px 1px var(--glass-rim),inset 0 -2px 3px var(--tier-fill),0 0 0 1px color-mix(in srgb,var(--tier-text) 20%,transparent),0 3px 7px color-mix(in srgb,var(--tier-text) 15%,transparent);
+    -webkit-backdrop-filter:blur(8px) saturate(165%);backdrop-filter:blur(8px) saturate(165%)
+  }
+  :root.glass .tier-hint{background:var(--glass-thick);border-color:var(--glass-rim);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px var(--glass-rim),0 10px 32px #16122630}
+  @media(prefers-reduced-motion:no-preference){
+    :root.glass article .tier{transition:transform .3s var(--spring),background-position .55s}
+    :root.glass article .tier.hint-open{transform:scale(1.09);background-position:0 0,-20% 0,0 0}
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  :root.glass article .tier{background:var(--tier-fill)}
+  :root.glass .tier-hint{background:var(--paper)}
+}
+@media print{.tier-hint{display:none}}
+.solution .rationale{font-size:14px;border-top:1px solid var(--line);padding-top:12px;color:var(--sub)}
+.rationale span{display:block;margin-top:4px}
 article summary small{flex:none;min-width:37px;font-size:13px;letter-spacing:.3px}
 article summary:after,.lesson summary:after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg) translateY(-3px);margin-left:auto;align-self:center;margin-right:5px}
 article details[open] summary:after,.lesson details[open] summary:after{transform:rotate(225deg)}
@@ -145,6 +178,7 @@ h1,.note-head h2{font-size:32px;letter-spacing:-1px}
 #subtitle{font-size:13px}
 .tools{display:grid;grid-template-columns:1fr 1.12fr;gap:8px}
 .find{grid-column:1/-1;font-size:16px}
+#levels{grid-column:1/-1}
 .tools button,.tools select{padding:9px 6px;font-size:13px;min-width:0}
 .line{margin-top:4px;font-size:13px}.line button{font-size:13px}
 article summary,.lesson summary{gap:9px;padding:16px 4px;font-size:15px}
@@ -434,31 +468,6 @@ pre{font-size:9pt}
 /* Dải rộng 2 lần phần tử: dịch 200% là đúng một chu kỳ, nên khung cuối trùng khung đầu. */
 @keyframes flow-loop{to{background-position:0 0,200% 50%}}
 @keyframes flow-pick{to{background-position:200% 50%,0 0}}
-/* Ngôi sao "70 câu trọng tâm": sao tô bằng dải màu chạy liên tục (không cần hover), có lớp bóng kính phía trên
-   và quầng sáng. Ở sidebar, sao nằm trong một bong bóng kính tròn. Ký tự ★ gốc giữ nguyên cho trình đọc màn hình,
-   bản vẽ lại dùng content "★"/"" để không bị đọc hai lần. */
-:root.glass:not(.dark){--star-band:linear-gradient(90deg,#f59e0b,#f0527f 25%,#8b5cf6 50%,#0ea5e9 75%,#f59e0b);--star-glow:rgb(240 82 127/.45)}
-:root.glass.dark{--star-band:linear-gradient(90deg,#ffc861,#ff8fb8 25%,#b9a4ff 50%,#7dd3fc 75%,#ffc861);--star-glow:rgb(255 143 184/.5)}
-:root.glass #phpNav a[href="#priority"] span::after,:root.glass article.priority summary small::before{
-  background:linear-gradient(rgb(255 255 255/.32),rgb(255 255 255/0) 50%) 0 0/100% 100% no-repeat,var(--star-band) 0% 50%/200% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px var(--star-glow)) drop-shadow(0 1px 1px rgb(0 0 0/.12))}
-:root.glass #phpNav a[href="#priority"] span{position:relative;isolation:isolate;display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px -3px;color:transparent}
-/* Trong danh sách câu hỏi: sao (::before) và bong bóng kính (::after) cùng đặt tuyệt đối ở một chỗ, căn giữa theo số thứ tự.
-   Mọi câu đều chừa một cột 36px bên trái (câu không trọng tâm để trống), nên số thứ tự và tiêu đề luôn thẳng cột. */
-:root.glass #list article summary small{position:relative;isolation:isolate;padding-left:36px}
-:root.glass article.priority summary small::before,:root.glass article.priority summary small::after{position:absolute;left:0;top:50%;width:28px;height:28px;margin-top:-14px;box-sizing:border-box}
-:root.glass article.priority summary small::before{content:"★"/"";display:grid;place-items:center;font-size:23px;line-height:1;padding-bottom:2px}
-:root.glass #phpNav a[href="#priority"] span::before,:root.glass article.priority summary small::after{content:"";z-index:-1;border-radius:50%;border:1px solid rgb(255 255 255/.75);
-  background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.95),rgb(255 255 255/.35) 45%,rgb(255 230 240/.25) 70%,rgb(220 210 255/.35));
-  -webkit-backdrop-filter:blur(6px) saturate(180%);backdrop-filter:blur(6px) saturate(180%);
-  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgb(150 110 210/.28),0 3px 8px -3px var(--star-glow)}
-:root.glass #phpNav a[href="#priority"] span::before{position:absolute;inset:0}
-:root.glass.dark #phpNav a[href="#priority"] span::before,:root.glass.dark article.priority summary small::after{border-color:rgb(255 255 255/.22);background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.35),rgb(255 255 255/.08) 50%,rgb(185 164 255/.14));box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -2px 4px rgb(0 0 0/.3),0 3px 10px -3px var(--star-glow)}
-:root.glass #phpNav a[href="#priority"] span::after{content:"★"/"";position:absolute;inset:0;display:grid;place-items:center;font-size:23px;line-height:1;padding-bottom:2px}
-@media(prefers-reduced-motion:no-preference){
-:root.glass #phpNav a[href="#priority"] span::after,:root.glass article.priority summary small::before{animation:star-flow 3s linear infinite}
-}
-@keyframes star-flow{to{background-position:0 0,200% 50%}}
 /* Hover cho tab lộ trình và mục sidebar: hiện một tấm nền kính, chữ chuyển màu nhấn.
    Mục sidebar đứng yên, thẳng hàng với mục đang chọn. Mục đang chọn giữ nguyên kiểu nổi bật riêng. */
 @media(hover:hover){

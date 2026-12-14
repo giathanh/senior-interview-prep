@@ -3,18 +3,79 @@ const rows=all('#list article'), sections=all('#list section'), topics=$('#topic
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
 const dialog=$('dialog')
 const key='senior-php-v1-'
-const priorityIds=new Set([
-  1,2,4,5,7,8,11,
-  13,14,15,16,17,
-  19,20,21,22,23,24,25,26,27,28,29,
-  43,44,45,46,47,48,49,50,51,52,53,54,
-  55,56,57,58,59,60,61,62,63,
-  81,82,83,
-  88,89,90,91,92,93,94,95,96,98,
-  104,107,109,
-  125,126,127,129,
-  130,132,133,134,135,136
-])
+const tiers=['p0','p1','p2']
+const tierRows=new Map(tiers.map(t=>[t,rows.filter(r=>r.dataset.tier===t)]))
+const levels=$('#levels')
+function setupTierHints(){
+  let active, timer
+  function close(){
+    clearTimeout(timer)
+    if(!active)return
+    active.tip.hidden=true
+    active.badge.classList.remove('hint-open')
+    active=null
+  }
+  function leave(){
+    clearTimeout(timer)
+    timer=setTimeout(close,160)
+  }
+  function show(badge,tip,keyboard=false){
+    close()
+    active={badge,tip,keyboard}
+    badge.classList.add('hint-open')
+    tip.hidden=false
+    const rect=badge.getBoundingClientRect()
+    const left=Math.min(rect.left-10,innerWidth-tip.offsetWidth-12)
+    const above=rect.top-tip.offsetHeight-8
+    tip.style.left=Math.max(12,left)+'px'
+    tip.style.top=(above>=10?above:rect.bottom+8)+'px'
+  }
+  for(const tier of tiers){
+    const tip=$('#legend-'+tier).cloneNode(true)
+    tip.id='hint-'+tier
+    tip.className='tier-hint'
+    tip.hidden=true
+    tip.setAttribute('role','tooltip')
+    tip.onpointerenter=()=>clearTimeout(timer)
+    tip.onpointerleave=leave
+    document.body.append(tip)
+    for(const row of tierRows.get(tier)){
+      const badge=row.querySelector('.tier')
+      const control=badge.parentElement
+      control.setAttribute('aria-describedby',tip.id)
+      control.addEventListener('focus',()=>{
+        requestAnimationFrame(()=>{
+          if(control.matches(':focus-visible'))show(badge,tip,true)
+        })
+      })
+      control.addEventListener('blur',close)
+      badge.onpointerenter=e=>{
+        if(e.pointerType!=='touch')show(badge,tip)
+      }
+      badge.onpointerleave=e=>{
+        if(e.pointerType!=='touch'&&active?.badge===badge&&!active.keyboard)leave()
+      }
+      badge.onclick=e=>{
+        e.preventDefault()
+        show(badge,tip)
+      }
+    }
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(active&&!active.badge.contains(e.target)&&!active.tip.contains(e.target))close()
+  })
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+  document.addEventListener('scroll',()=>{
+    if(!active?.keyboard)return close()
+    const {badge,tip}=active
+    const rect=badge.getBoundingClientRect()
+    if(rect.top<0||rect.bottom>innerHeight)return close()
+    show(badge,tip,true)
+  },true)
+  window.addEventListener('resize',close)
+  window.addEventListener('hashchange',()=>{if(!active?.keyboard)close()})
+}
+setupTierHints()
 let visible=[], deck=[], index=0
 function mark(row,state){
   row.dataset.state=state
@@ -33,12 +94,8 @@ for(const r of rows){
   box.remove()
   r.num=r.querySelector('small').textContent
   r.question=r.querySelector('summary').lastChild.textContent
-  if(priorityIds.has(Number(r.num))){
-    r.classList.add('priority')
-    r.querySelector('small').title='Câu trọng tâm'
-  }
   r.words=norm([r.closest('section').querySelector('h2').textContent,r.question,
-    ...Array.from(r.querySelectorAll('p,code,.lang b'),el=>el.textContent)].join(' '))
+    ...Array.from(r.querySelectorAll('p:not(.rationale),code,.lang b'),el=>el.textContent)].join(' '))
   const actions=document.createElement('div')
   actions.className='actions'
   actions.innerHTML='<button value="review">↻ Cần ôn lại</button><button value="done">✓ Đã nắm</button>'
@@ -51,41 +108,44 @@ for(const r of rows){
   try{state=localStorage.getItem(key+r.id)}catch{$('#storage').hidden=false}
   mark(r,state==='1'?'done':state==='review'?'review':'new')
 }
-const priorityRows=rows.filter(r=>r.classList.contains('priority'))
+const scoreOf=list=>list.filter(r=>r.dataset.state==='done').length+'/'+list.length
 function expandLabel(){
   $('#expand').textContent=visible.length && visible.every(r=>r.querySelector('details').open)?'Thu gọn':'Mở mọi lời giải'
 }
 function render(){
   const words=norm(search.value.trim()).split(/\s+/)
-  const priority=topics.value==='priority'
-  const pool=priority?priorityRows:rows
+  const level=levels.value
+  const pool=tierRows.get(level)??rows
   const done=pool.filter(r=>r.dataset.state==='done').length
-  $('#count').textContent=done+' / '+pool.length+' đã nắm'
+  $('#count').textContent=(level==='all'?'':level.toUpperCase()+' · ')+done+' / '+pool.length+' đã nắm'
   $('#percent').textContent=Math.round(done/pool.length*100)+'%'
   $('progress').max=pool.length
   $('progress').value=done
   visible=[]
   for(const r of rows){
-    r.hidden=(priority?!r.classList.contains('priority'):topics.value!=='all'&&r.parentElement.dataset.topic!==topics.value)||
+    r.hidden=(level!=='all'&&r.dataset.tier!==level)||
+      (topics.value!=='all'&&r.parentElement.dataset.topic!==topics.value)||
       (filter.value!=='all'&&filter.value!==r.dataset.state)||!words.every(w=>r.words.includes(w))
     if(!r.hidden)visible.push(r)
   }
   for(const s of sections){
     s.hidden=!s.querySelector('article:not([hidden])')
-    const score=s.querySelectorAll('[data-state=done]').length+'/'+s.querySelectorAll('article').length
-    $('#phpNav a[href="#'+s.dataset.topic+'"] small').textContent=score
-    const group=Array.from(s.querySelectorAll(priority?'article.priority':'article'))
-    s.querySelector('strong').textContent=group.filter(r=>r.dataset.state==='done').length+'/'+group.length+' đã nắm'
+    const group=pool.filter(r=>r.parentElement===s)
+    const score=scoreOf(group)
+    $('#phpNav a[href="#'+s.dataset.topic+'"] small').textContent=group.length?score:'—'
+    s.querySelector('strong').textContent=score+' đã nắm'
   }
-  $('#phpNav a[href="#priority"] small').textContent=priorityRows.filter(r=>r.dataset.state==='done').length+'/'+priorityRows.length
+  const allTopics=$('#allTopics')
+  allTopics.href='#'+level
+  allTopics.querySelector('small').textContent=pool.length
   for(const a of all('#phpNav a')){
-    if(a.hash==='#'+topics.value)a.setAttribute('aria-current','page')
+    if(a===allTopics?topics.value==='all':a.hash==='#'+topics.value)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   }
   $('output').textContent=visible.length+' câu hỏi · '+visible.filter(r=>r.dataset.state==='done').length+' đã nắm'
   $('#empty').hidden=!!visible.length
   $('#start').disabled=$('#expand').disabled=!visible.length
-  $('#nextTopic').hidden=priority||topics.value==='all'
+  $('#nextTopic').hidden=topics.value==='all'
   $('#prev').disabled=topics.value===sections[0].dataset.topic
   $('#next').disabled=topics.value===sections.at(-1).dataset.topic
   expandLabel()
@@ -100,11 +160,25 @@ function reset(){
   refresh()
 }
 window.addEventListener('hashchange',route)
-topics.onchange=()=>location.hash=topics.value
+topics.onchange=()=>location.hash=topics.value==='all'?levels.value:topics.value
 $('#prev').onclick=()=>location.hash=topics.options[topics.selectedIndex-1].value
 $('#next').onclick=()=>location.hash=topics.options[topics.selectedIndex+1].value
 search.oninput=filter.onchange=refresh
-$('#reset').onclick=reset
+function syncLevelLink(){
+  if(topics.value!=='all')return
+  const hash='#'+levels.value
+  links[0].href=hash
+  if(location.hash!==hash)history.replaceState(null,'',hash)
+}
+levels.onchange=()=>{
+  syncLevelLink()
+  render()
+}
+$('#reset').onclick=()=>{
+  levels.value='all'
+  syncLevelLink()
+  reset()
+}
 $('#expand').onclick=()=>{
   const open=visible.some(r=>!r.querySelector('details').open)
   visible.forEach(r=>r.querySelector('details').open=open)
@@ -132,7 +206,7 @@ document.addEventListener('click', async event=>{
 function card(){
   const r=deck[index]
   $('#step').textContent='CÂU '+(index+1)+' / '+deck.length
-  $('#subject').textContent=r.parentElement.querySelector('h2').textContent+' · '+r.num
+  $('#subject').textContent=r.parentElement.querySelector('h2').textContent+' · '+r.dataset.tier.toUpperCase()+' · '+r.num
   $('#prompt').textContent=r.question
   $('#answer').textContent='Hãy trả lời thành tiếng, sau đó đối chiếu với lời giải.'
   $('#rate').hidden=$('#finish').hidden=true
@@ -159,7 +233,7 @@ function rate(state){
   render()
   if(++index<deck.length)return card()
   $('#step').textContent='KẾT QUẢ'
-  $('#subject').textContent=topics.selectedOptions[0].textContent
+  $('#subject').textContent=topics.selectedOptions[0].textContent+(levels.value==='all'?'':' · '+levels.value.toUpperCase())
   $('#prompt').textContent='Đã luyện xong '+deck.length+' câu'
   $('#answer').textContent=(deck.length-missed().length)+' câu đã nắm · '+missed().length+' câu cần ôn lại'
   $('#rate').hidden=true
@@ -1255,7 +1329,7 @@ weekPick.onchange=()=>location.hash=weekPick.value
 $('#earlier').onclick=()=>moveWeek(-1)
 $('#later').onclick=()=>moveWeek(1)
 function route(){
-  const id=location.hash.slice(1)
+  const id=location.hash==='#priority'?'p0':location.hash.slice(1)
   if(id==='content')return
   const note=id.startsWith('note-') && Object.hasOwn(noteIndex,id.slice(5))?id.slice(5):null
   const focusQ=/^q[1-9]\d{0,2}$/.test(id)?document.getElementById(id):null
@@ -1290,19 +1364,22 @@ function route(){
     }
     return
   }
-  topics.value=focusQ?focusQ.closest('section').dataset.topic:id==='priority'||id==='all'||sections.some(s=>s.dataset.topic===id)?id:'s1'
-  links[0].href='#'+topics.value
+  if(tierRows.has(id)||id==='all')levels.value=id
+  if(focusQ)levels.value='all'
+  topics.value=focusQ?focusQ.closest('section').dataset.topic:
+    tierRows.has(id)||id==='all'?'all':sections.some(s=>s.dataset.topic===id)?id:'s1'
+  links[0].href='#'+(topics.value==='all'?levels.value:topics.value)
   const section=sections.find(s=>s.dataset.topic===topics.value)
   $('#list').classList.toggle('multi',!section)
   $('#chapter').textContent=section?'Chủ đề '+topics.value.slice(1).padStart(2,'0')+' / 13':'PHP & Web'
-  $('#heading').textContent=section?section.querySelector('h2').textContent:id==='priority'?'70 câu trọng tâm':'Tất cả chủ đề'
+  $('#heading').textContent=section?section.querySelector('h2').textContent:topics.selectedOptions[0].textContent
   const subtitle=$('#subtitle')
   if(section){
     const head=section.querySelector('header>div').cloneNode(true)
     head.querySelector('h2').remove()
     head.firstChild.textContent=head.firstChild.textContent.replace(/^\s*·\s*/,'')
     subtitle.replaceChildren(...head.childNodes)
-  }else subtitle.textContent=id==='priority'?'Ưu tiên cho vị trí Senior PHP/Laravel Backend. Chọn Chưa học để tiếp tục ôn.':'138 câu hỏi phỏng vấn từ nền tảng đến vận hành hệ thống.'
+  }else subtitle.textContent='138 câu hỏi phỏng vấn từ nền tảng đến vận hành hệ thống.'
   for(const r of rows)r.querySelector('details').open=r===focusQ
   reset()
   if(focusQ)focusQ.scrollIntoView({block:'start'})

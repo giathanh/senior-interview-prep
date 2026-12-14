@@ -2,7 +2,7 @@
 
 Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể chạy `open index.html` trong thư mục dự án. Không cần cài thư viện hay chạy server, nhưng cần giữ `index.html` cùng thư mục [`assets/`](assets/) vì giao diện và mã chạy nằm ở đó.
 
-Ôn gấp Senior PHP/Laravel Backend với [★ 70 câu trọng tâm](index.html#priority). Chọn **Chưa học** hoặc **Cần ôn lại** rồi bấm **Luyện từng câu**. Tiến độ dùng chung với bộ 138 câu.
+Ôn Senior PHP/Laravel Backend theo ba mức [P0 · Bắt buộc nắm vững (52)](index.html#p0), [P1 · Nên nắm vững (50)](index.html#p1) và [P2 · Tùy vị trí (36)](index.html#p2). Xem [tiêu chí, nguồn và bảng tra cứu 138 câu](docs/muc-uu-tien.md). Chọn **Chưa học** hoặc **Cần ôn lại** rồi bấm **Luyện từng câu**. Tiến độ dùng chung với bộ 138 câu.
 
 1. [PHP & Web](index.html#s1) gồm 138 câu trong 13 chủ đề. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
 2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
