@@ -1578,7 +1578,8 @@ function setupQuiz(id){
       if(choice===correct)return
       const review=el('div','quizReview')
       review.append(
-        el('strong',null,'Câu '+(i+1)+' · Sai — '+item[0]),
+        el('span','quizStatus','Câu '+(i+1)+' · Sai'),
+        el('h3',null,item[0]),
         el('p','quizWrong','Bạn chọn '+letters[choice]+'. '+options[choice]),
         el('p','quizRight','Đáp án đúng '+letters[correct]+'. '+options[correct]),
         el('p',null,item[5])
