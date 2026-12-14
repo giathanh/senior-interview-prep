@@ -543,6 +543,54 @@ pre{font-size:9pt}
   :root.glass .tracks{border-radius:22px}
 }
 
+/* Keep the select's intrinsic size and theme, but draw its popup outside the rail. */
+.rail .picker{width:48%}
+@media(min-width:971px){.rail .picker{display:none}}
+.picker{position:relative;display:block;min-width:0;cursor:pointer;border-radius:8px}
+.glass .picker{border-radius:999px}
+.picker:has(select[hidden]){display:none}
+.picker select{
+  appearance:none;display:block;width:100%;pointer-events:none;text-overflow:ellipsis;
+  padding-inline:14px 32px
+}
+.picker::after{
+  content:"";position:absolute;top:50%;right:14px;width:8px;height:8px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)
+}
+.picker[aria-expanded=true]::after{transform:translateY(-30%) rotate(225deg)}
+.picker span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){
+  .picker select{padding-inline:10px 24px}
+  .picker::after{right:10px}
+}
+:root.glass .picker:is(:hover,[aria-expanded=true]) select{--pick-a:1;animation-play-state:running}
+@media print{.pick-list{display:none}}
+.pick-list{
+  position:fixed;z-index:100;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  width:max-content;max-width:min(24rem,100vw - 24px);padding:5px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 10px 30px rgb(0 0 0/.16);font-size:14px;line-height:1.4
+}
+.glass .pick-list{
+  border-radius:20px;border-color:var(--glass-line);
+  background:color-mix(in srgb,var(--glass-thick) 40%,var(--paper));
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 1px var(--glass-rim),inset 0 -1px var(--glass-rim-low),var(--glass-float)
+}
+.pick-list [role=option]{
+  display:flex;align-items:center;gap:12px;justify-content:space-between;
+  padding:9px 12px;min-height:40px;border-radius:8px;cursor:pointer;overflow-wrap:anywhere
+}
+.glass .pick-list [role=option]{border-radius:15px}
+.pick-list [role=option]::after{content:"";width:7px;flex:none}
+.pick-list [aria-selected=true]{color:var(--link);font-weight:600}
+.pick-list [aria-selected=true]::after{
+  height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)
+}
+.pick-list .active{background:var(--wash)}
+.glass .pick-list .active{background:var(--flow-gloss),var(--flow);color:var(--flow-ink)}
+@media(forced-colors:active){.pick-list .active{outline:2px solid Highlight;outline-offset:-2px}}
+
 /* Trắc nghiệm theo chủ đề và tuần */
 #quizBar,#quizActions{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #quizBar{margin:0 0 18px;padding:12px 16px;background:color-mix(in srgb,var(--wash) 60%,transparent);border:1px solid var(--line);border-radius:16px}
@@ -582,3 +630,14 @@ pre{font-size:9pt}
   .quizOptions b{width:26px;height:26px}
   #quizActions{margin-top:16px}
 }
+
+.jdMeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:14px 0}
+.jdMeta [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#jdTools{margin-bottom:12px;font-size:14px}
+#jdFilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#jdFilters select{flex:1 1 155px;min-width:0}
+#jdMock{background:var(--faint);border-radius:14px;padding:16px 20px;margin:10px 0}
+#jdMock p{margin:6px 0 12px}
+#jdMock output{display:block;color:var(--link);font-weight:600;margin-top:10px}
+.jdScore{max-width:100%;margin-bottom:10px}
+@media(max-width:640px){.jdMeta{gap:6px 12px;font-size:13px}}

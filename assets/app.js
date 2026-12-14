@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
-const rows=all('#list article'), sections=all('#list section'), topics=$('#topics'), filter=$('#filter'), search=$('input[type=search]')
+const rows=all('#list article'), sections=all('#list section'), topics=$('#topics'), filter=$('#filter'), search=$('#practice input[type=search]')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
 const dialog=$('dialog')
 const key='senior-php-v1-'
@@ -88,6 +88,9 @@ function save(row,state){
   try{localStorage.setItem(key+row.id,{new:'0',review:'review',done:'1'}[state])}
   catch{$('#storage').hidden=false}
 }
+// Read previous standalone JD marks only when no PHP mark exists yet.
+let previousJD={}
+try{previousJD=JSON.parse(localStorage.getItem('senior-prep-progress-v1'))||{}}catch{}
 for(const r of rows){
   const box=r.querySelector('input')
   r.id=box.id
@@ -96,6 +99,8 @@ for(const r of rows){
   r.question=r.querySelector('summary').lastChild.textContent
   r.words=norm([r.closest('section').querySelector('h2').textContent,r.question,
     ...Array.from(r.querySelectorAll('p:not(.rationale),code,.lang b'),el=>el.textContent)].join(' '))
+  const jd=jdItems.get(r.dataset.jd)
+  if(jd)r.words+=' '+norm(['JD','C'+jd.id.slice(2),r.num,...jd.tags].join(' '))
   const actions=document.createElement('div')
   actions.className='actions'
   actions.innerHTML='<button value="review">↻ Cần ôn lại</button><button value="done">✓ Đã nắm</button>'
@@ -106,13 +111,33 @@ for(const r of rows){
   }
   let state
   try{state=localStorage.getItem(key+r.id)}catch{$('#storage').hidden=false}
+  if(jd&&state==null&&(previousJD[jd.id]||previousJD['review-'+jd.id])){
+    save(r,previousJD[jd.id]?'done':'review')
+    continue
+  }
   mark(r,state==='1'?'done':state==='review'?'review':'new')
+}
+// Questions folded into an older duplicate keep their number: old marks and links lead to the kept one.
+const mergedInto={q168:'q15',q169:'q12',q170:'q14',q171:'q8',q172:'q22',q173:'q21',q174:'q23',q175:'q25',
+  q176:'q56',q177:'q65',q179:'q43',q180:'q47',q181:'q49',q182:'q51',q184:'q104',q186:'q92',q187:'q91',
+  q188:'q94',q191:'q90',q192:'q81',q193:'q86',q195:'q103',q196:'q111',q197:'q107',q200:'q71',q201:'q77'}
+const rowById=new Map(rows.map(r=>[r.id,r]))
+const rank={new:0,review:1,done:2}
+// Exports list every number up to the highest one, so gaps keep later positions stable.
+const lastNumber=Math.max(...rows.map(r=>Number(r.id.slice(1))))
+for(const [old,id] of Object.entries(mergedInto)){
+  let state
+  try{state=localStorage.getItem(key+old)}catch{}
+  const value=state==='1'?'done':state==='review'?'review':'new'
+  const row=rowById.get(id)
+  if(row&&rank[value]>rank[row.dataset.state])save(row,value)
 }
 const scoreOf=list=>list.filter(r=>r.dataset.state==='done').length+'/'+list.length
 function expandLabel(){
   $('#expand').textContent=visible.length && visible.every(r=>r.querySelector('details').open)?'Thu gọn':'Mở mọi lời giải'
 }
 function render(){
+  for(const field of [topics,levels,filter])syncPicker(field)
   const words=norm(search.value.trim()).split(/\s+/)
   const level=levels.value
   const pool=tierRows.get(level)??rows
@@ -123,10 +148,14 @@ function render(){
   $('progress').value=done
   visible=[]
   for(const r of rows){
-    r.hidden=(level!=='all'&&r.dataset.tier!==level)||
+    r.hidden=(jdView&&!matchesJD(r))||(level!=='all'&&r.dataset.tier!==level)||
       (topics.value!=='all'&&r.parentElement.dataset.topic!==topics.value)||
       (filter.value!=='all'&&filter.value!==r.dataset.state)||!words.every(w=>r.words.includes(w))
     if(!r.hidden)visible.push(r)
+  }
+  if(jdView){
+    visible.sort((a,b)=>jdView.ids.indexOf(a.dataset.jd)-jdView.ids.indexOf(b.dataset.jd))
+    setupQuiz('jd',visible)
   }
   for(const s of sections){
     s.hidden=!s.querySelector('article:not([hidden])')
@@ -142,7 +171,7 @@ function render(){
     if(a===allTopics?topics.value==='all':a.hash==='#'+topics.value)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   }
-  $('output').textContent=visible.length+' câu hỏi · '+visible.filter(r=>r.dataset.state==='done').length+' đã nắm'
+  $('#practice .line output').textContent=visible.length+' câu hỏi · '+visible.filter(r=>r.dataset.state==='done').length+' đã nắm'
   $('#empty').hidden=!!visible.length
   $('#start').disabled=$('#expand').disabled=!visible.length
   $('#nextTopic').hidden=topics.value==='all'
@@ -155,6 +184,7 @@ function refresh(){
   window.scrollTo(0,0)
 }
 function reset(){
+  $('#jdTech').value=''
   filter.value='all'
   search.value=''
   refresh()
@@ -165,7 +195,7 @@ $('#prev').onclick=()=>location.hash=topics.options[topics.selectedIndex-1].valu
 $('#next').onclick=()=>location.hash=topics.options[topics.selectedIndex+1].value
 search.oninput=filter.onchange=refresh
 function syncLevelLink(){
-  if(topics.value!=='all')return
+  if(jdView||topics.value!=='all')return
   const hash='#'+levels.value
   links[0].href=hash
   if(location.hash!==hash)history.replaceState(null,'',hash)
@@ -1356,6 +1386,7 @@ function showCourse(note){
     weekPick.add(new Option(w.label+' · '+w.title,w.id))
   }
   weekPick.value=week.id
+  syncPicker(weekPick)
   if(note){
     renderNote(note)
     sync()
@@ -1380,6 +1411,7 @@ weekPick.onchange=()=>location.hash=weekPick.value
 $('#earlier').onclick=()=>moveWeek(-1)
 $('#later').onclick=()=>moveWeek(1)
 function route(){
+  if(mergedInto[location.hash.slice(1)])history.replaceState(null,'','#'+mergedInto[location.hash.slice(1)])
   const id=location.hash==='#priority'?'p0':location.hash.slice(1)
   if(id==='content')return
   const note=id.startsWith('note-') && Object.hasOwn(noteIndex,id.slice(5))?id.slice(5):null
@@ -1418,18 +1450,23 @@ function route(){
     }
     return
   }
+  selectJD(id)
+  if(jdView)levels.value='all'
   if(tierRows.has(id)||id==='all')levels.value=id
   if(focusQ)levels.value='all'
   topics.value=focusQ?focusQ.closest('section').dataset.topic:
-    tierRows.has(id)||id==='all'?'all':sections.some(s=>s.dataset.topic===id)?id:'s1'
-  links[0].href='#'+(topics.value==='all'?levels.value:topics.value)
+    jdView||tierRows.has(id)||id==='all'?'all':sections.some(s=>s.dataset.topic===id)?id:'s1'
+  links[0].href='#'+(jdView?id:topics.value==='all'?levels.value:topics.value)
   const section=sections.find(s=>s.dataset.topic===topics.value)
   $('#list').classList.toggle('multi',!section)
   $('#chapter').textContent=section?'Chủ đề '+topics.value.slice(1).padStart(2,'0')+' / '+sections.length:'PHP & Web'
   $('#heading').textContent=section?section.querySelector('h2').textContent:topics.selectedOptions[0].textContent
-  setupQuiz(topics.value)
+  if(!jdView)setupQuiz(topics.value)
   const subtitle=$('#subtitle')
-  if(section){
+  if(jdView){
+    $('#heading').textContent=jdView.title
+    subtitle.textContent=jdView.sub||'Chọn công nghệ hoặc mức độ ưu tiên để luyện từng câu và làm trắc nghiệm theo danh sách đã lọc.'
+  }else if(section){
     const head=section.querySelector('header>div').cloneNode(true)
     head.querySelector('h2').remove()
     head.firstChild.textContent=head.firstChild.textContent.replace(/^\s*·\s*/,'')
@@ -1483,11 +1520,12 @@ $('#readFile').onchange=async e=>{
     if(file.size>50000)throw Error()
     const data=JSON.parse(await file.text())
     // Earlier exports follow the same question order, with fewer entries.
-    const supportedLengths=[138,150,158,rows.length]
-    if(!Array.isArray(data)||!supportedLengths.includes(data.length)||data.some(v=>!['new','review','done'].includes(v)))throw Error()
+    // Entry i is question i + 1. Older exports are shorter and numbered the same way.
+    if(!Array.isArray(data)||data.length<138||data.length>lastNumber||data.some(v=>!['new','review','done'].includes(v)))throw Error()
     let n=0
     data.forEach((v,i)=>{
-      if(v!=='new'&&rows[i].dataset.state==='new'){save(rows[i],v);n++}
+      const id='q'+(i+1), row=rowById.get(mergedInto[id]||id)
+      if(row&&v!=='new'&&row.dataset.state==='new'){save(row,v);n++}
     })
     if(!course)render()
     $('#notice').textContent='Đã nhập tiến độ của '+n+' câu.'
@@ -1496,7 +1534,7 @@ $('#readFile').onchange=async e=>{
 }
 
 function exportProgress(){
-  const states=rows.map(r=>r.dataset.state)
+  const states=Array.from({length:lastNumber},(_,i)=>rowById.get('q'+(i+1))?.dataset.state||'new')
   const url=URL.createObjectURL(new Blob([JSON.stringify(states)],{type:'application/json'}))
   const a=document.createElement('a')
   a.href=url
@@ -1505,20 +1543,22 @@ function exportProgress(){
   setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 $('#export').onclick=exportProgress
+setupJD()
+setupPickers()
 route()
 init()
 
-function setupQuiz(id){
+function setupQuiz(id,selection){
   const modal=$('#quiz'), start=$('#quizStart'), title=$('#quizTitle')
   const body=$('#quizBody'), actions=$('#quizActions'), progress=$('#quizProgress')
   const mixed=id==='all'
-  const sources=course?week.items:rows.filter(row=>mixed||row.parentElement.dataset.topic===id)
+  const sources=selection??(course?week.items:rows.filter(row=>mixed||row.parentElement.dataset.topic===id))
   const pool=sources.map(source=>source.id)
   $('#quizBar').hidden=!pool.length
   if(!pool.length)return
   const letters='ABCD'
   const info=$('#quizInfo')
-  info.textContent=pool.length+(mixed?' câu · toàn bộ 15 chủ đề':' câu · chọn 1 đáp án mỗi câu')
+  info.textContent=pool.length+(mixed?` câu · toàn bộ ${sections.length} chủ đề`:' câu · chọn 1 đáp án mỗi câu')
   start.textContent='Bắt đầu'
   $('#quizTopic').textContent=mixed?'Tổng hợp PHP & Web':$('#heading').textContent
   $('#quizClose').onclick=()=>modal.close()
@@ -1634,4 +1674,126 @@ function setupQuiz(id){
     modal.showModal()
     title.focus({preventScroll:true})
   }
+}
+
+// The native controls still own the values, option labels and change handlers.
+function syncPicker(field){
+  const label=field.nextElementSibling
+  const value=field.selectedOptions[0]?.label??''
+  if(label.textContent!==value)label.textContent=value
+}
+function setupPickers(){
+  const list=document.createElement('div')
+  list.id='pick-list'
+  list.className='pick-list'
+  list.role='listbox'
+  list.hidden=true
+  document.body.append(list)
+  let trigger,select,active,query='',lastKey=0
+
+  function close(){
+    if(!trigger)return
+    trigger.setAttribute('aria-expanded','false')
+    trigger.removeAttribute('aria-activedescendant')
+    list.hidden=true
+    trigger=null
+    query=''
+  }
+  function highlight(index){
+    list.children[active]?.classList.remove('active')
+    active=Math.max(0,Math.min(index,list.childElementCount-1))
+    const item=list.children[active]
+    item.classList.add('active')
+    trigger.setAttribute('aria-activedescendant',item.id)
+    item.scrollIntoView({block:'nearest'})
+  }
+  function position(){
+    if(!trigger)return
+    const box=trigger.getBoundingClientRect()
+    const top=box.bottom+8
+    if(!box.width||box.bottom<=0||innerHeight-top<52)return close()
+    list.style.minWidth=box.width+'px'
+    list.style.maxHeight=Math.min(340,innerHeight-top-10)+'px'
+    list.style.top=top+'px'
+    list.style.left=Math.max(12,Math.min(box.left,innerWidth-list.offsetWidth-12))+'px'
+  }
+  function open(control){
+    if(trigger===control)return
+    close()
+    trigger=control
+    select=control.querySelector('select')
+    if(innerHeight-control.getBoundingClientRect().bottom<190)
+      control.scrollIntoView({block:'center',behavior:'instant'})
+    list.setAttribute('aria-label',select.getAttribute('aria-label'))
+    list.replaceChildren(...Array.from(select.options,(option,i)=>{
+      const item=document.createElement('div')
+      item.role='option'
+      item.id='pick-option-'+i
+      item.textContent=option.label
+      item.setAttribute('aria-selected',String(option.selected))
+      item.onpointermove=e=>{if(e.pointerType==='mouse'&&active!==i)highlight(i)}
+      item.onclick=()=>choose(i)
+      return item
+    }))
+    control.setAttribute('aria-expanded','true')
+    list.hidden=false
+    position()
+    if(trigger)highlight(select.selectedIndex)
+  }
+  function choose(index){
+    close()
+    if(select.selectedIndex===index)return
+    select.selectedIndex=index
+    select.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+  function onKey(e){
+    if(e.ctrlKey||e.metaKey)return
+    const key=e.key
+    if(key==='Tab'||key==='Escape'){
+      if(trigger&&key==='Escape')e.preventDefault()
+      return close()
+    }
+    const typing=key.length===1&&key!==' '
+    if(!typing&&!['Enter',' ','ArrowDown','ArrowUp','Home','End'].includes(key))return
+    e.preventDefault()
+    if(trigger&&(key==='Enter'||key===' '))return choose(active)
+    open(e.currentTarget)
+    if(!trigger)return
+    if(key==='ArrowDown')highlight(active+1)
+    if(key==='ArrowUp')highlight(active-1)
+    if(key==='Home')highlight(0)
+    if(key==='End')highlight(list.childElementCount-1)
+    if(typing){
+      query=(e.timeStamp-lastKey<700?query:'')+norm(key)
+      lastKey=e.timeStamp
+      const index=Array.from(select.options).findIndex(o=>norm(o.label).startsWith(query))
+      if(index>=0)highlight(index)
+    }
+  }
+  for(const field of [topics,weekPick,levels,filter]){
+    const control=document.createElement('div')
+    control.className='picker'
+    control.role='combobox'
+    control.tabIndex=0
+    control.setAttribute('aria-label',field.getAttribute('aria-label'))
+    control.setAttribute('aria-controls',list.id)
+    control.setAttribute('aria-expanded','false')
+    field.before(control)
+    field.inert=true
+    control.append(field,document.createElement('span'))
+    control.onclick=()=>{
+      control.focus({preventScroll:true})
+      if(trigger===control)close()
+      else open(control)
+    }
+    control.onkeydown=onKey
+    control.onblur=close
+  }
+  list.onmousedown=e=>e.preventDefault()
+  document.addEventListener('pointerdown',e=>{
+    if(trigger&&!trigger.contains(e.target)&&!list.contains(e.target))close()
+  })
+  window.addEventListener('scroll',position)
+  window.addEventListener('resize',position)
+  window.addEventListener('hashchange',close)
 }

@@ -1,6 +1,39 @@
 // Khóa là mã câu hỏi hoặc bài học trên trang. Các lựa chọn được xáo khi bắt đầu.
 // Thứ tự gồm câu hỏi, đáp án đúng, ba đáp án nhiễu và lời giải.
 const quizData = {
+  // s16 · AI-assisted Development
+  "q207": [
+    "Khi ticket và mã hiện tại mâu thuẫn về ngưỡng miễn phí, bạn cần xác nhận điều gì trước?",
+    "Xác nhận quy tắc nghiệp vụ với người phụ trách và ghi lại ví dụ ở đúng ngưỡng",
+    "Lấy hành vi hiện tại làm đáp án chuẩn cho toàn bộ test mới",
+    "Để AI chọn cách hiểu phổ biến nhất trong các cửa hàng khác",
+    "Chấp nhận cách hiểu làm ít test hiện tại thất bại nhất",
+    "Cả mã và test cũ đều có thể đang thể hiện cùng một lỗi. Ví dụ đã được xác nhận cho biết kết quả mong đợi độc lập với cách triển khai."
+  ],
+  "q208": [
+    "AI sửa logic hoàn phí. Phép thử nào cho thấy test hồi quy phát hiện được lỗi ban đầu?",
+    "Chạy cùng test trên mã cũ và mã mới, kiểm tra chỗ thất bại và số tiền mong đợi",
+    "Chạy bộ test mới hai lần để xác nhận kết quả ổn định",
+    "Đo độ phủ dòng của hàm hoàn phí sau thay đổi",
+    "Yêu cầu một phiên AI khác nhận xét tên và cấu trúc test",
+    "Test phải phân biệt được hai hành vi tại đúng điều kiện nghiệp vụ. Độ phủ hay kết quả ổn định tự chúng chưa kiểm chứng được điều đó."
+  ],
+  "q209": [
+    "Bạn cần AI lần theo một request lỗi qua nhiều dòng log. Nên cung cấp dữ liệu nào?",
+    "Log mẫu giữ tương quan giữa sự kiện, đã thay định danh và bỏ thông tin xác thực",
+    "Ảnh chụp nguyên log trong một cuộc trò chuyện mới",
+    "Log đã đổi tên khách hàng nhưng giữ nguyên header xác thực",
+    "Log được xáo thứ tự dòng và thay mỗi request ID bằng cùng một giá trị",
+    "Định danh giả nhất quán giúp theo dõi từng request. Thứ tự sự kiện và mã lỗi giữ lại các dấu hiệu cần cho việc chẩn đoán."
+  ],
+  "q210": [
+    "Chỉ số nào giúp quyết định có nên tiếp tục dùng AI để viết test cho nhóm?",
+    "Tổng thời gian viết và review trên ticket tương đương, kèm chất lượng kiểm tra hành vi",
+    "Số dòng test sinh được mỗi giờ trên mọi loại ticket",
+    "Tỷ lệ gợi ý được lập trình viên chấp nhận ngay lần đầu",
+    "Số lần pipeline báo xanh trên nhánh của từng người",
+    "Chi phí có thể chuyển từ người viết sang người review. So sánh công việc tương đương và xem test bắt được lỗi gì giúp đánh giá cả tốc độ lẫn chất lượng."
+  ],
   // s1
   "q1": [
     "File A không bật strict_types, gọi calcTotal('12') từ file B. File B bật strict_types và khai báo calcTotal(int $qty). PHP xử lý thế nào?",
@@ -2239,5 +2272,271 @@ const quizData = {
     "Giữ tỉ lệ phát hành hiện tại, tăng thời gian quan sát crash để có đủ dữ liệu trước khi tắt tính năng",
     "Phát hành bản sửa cho toàn bộ người dùng ngay khi unit test đạt rồi kiểm tra số đơn trùng sau",
     "Đơn trùng là lỗi nghiệp vụ có tác động thực dù ứng dụng không văng. Dừng mở rộng chỉ giới hạn một phần phạm vi. Cần xử lý thiết bị đã cài và những giao dịch đã bị ảnh hưởng."
+  ],
+  // Senior PHP theo JD
+  "q167": [
+    "Hai khoản tiền cùng có giá trị 100 nhưng khác mã tiền tệ. Quy tắc nào cần đặt trong Money?",
+    "Kiểm tra mã trước khi cộng và giữ đơn vị nhỏ nhất",
+    "Ép cả hai sang float trước phép cộng",
+    "Bật strict_types cho hai số nguyên",
+    "Dùng readonly cho trường amount",
+    "Kiểu dữ liệu không thể tự phân biệt 100 JPY với 100 USD. Đối tượng tiền cần mang cả đơn vị và quy tắc tính."
+  ],
+  "q178": [
+    "Admin và API đều duyệt cùng đơn. Đặt kiểm tra chuyển trạng thái ở đâu?",
+    "Ca sử dụng chung với cập nhật có điều kiện",
+    "Chỉ trong nút duyệt Filament",
+    "Chỉ trong middleware của API",
+    "Trong hai bản sao logic giao diện",
+    "Luồng ghi chung bảo vệ quy tắc trên cả hai đường vào và có thể phát hiện lần duyệt đồng thời."
+  ],
+  "q183": [
+    "Sau chuyển DB đã có đơn mới ở đích. Vì sao không thể chỉ đổi kết nối về nguồn?",
+    "Nguồn có thể thiếu giao dịch phát sinh sau chuyển đổi",
+    "Hai DB luôn có cùng sequence",
+    "Đổi kết nối tự xóa mọi bản ghi ở đích",
+    "Snapshot cũ tự nhận các thay đổi từ đích",
+    "Cần đồng bộ ngược hoặc đối soát phần phát sinh trước khi quay lại để tránh bỏ sót đơn."
+  ],
+  "q185": [
+    "Thuộc tính sản phẩm linh hoạt, tồn kho cần giao dịch nhất quán. Phương án khởi đầu ít chi phí vận hành?",
+    "Giữ tồn kho quan hệ và thử cột JSON cho thuộc tính",
+    "Tách hai DB ngay vì có dữ liệu linh hoạt",
+    "Dùng cache làm nguồn duy nhất cho tồn kho",
+    "Nhân đôi toàn bộ sản phẩm và cho ghi độc lập",
+    "Một DB có thể đáp ứng cả hai yêu cầu. Cần chứng minh lợi ích trước khi thêm chi phí đồng bộ giữa các kho."
+  ],
+  "q189": [
+    "Đối tác có thể đã tạo vận đơn nhưng worker mất phản hồi. Nên làm gì?",
+    "Tra cứu theo mã ổn định hoặc dùng lại khóa đối tác hỗ trợ",
+    "Đổi khóa sau mỗi timeout để tránh trùng khóa",
+    "Đánh dấu chắc chắn thất bại và tạo đơn mới",
+    "Xác nhận message rồi bỏ qua ca chưa rõ",
+    "Timeout không chứng minh thao tác thất bại. Cần xác minh trạng thái hoặc có cơ chế chống trùng ở đối tác."
+  ],
+  "q190": [
+    "Queue chậm, CPU thấp, API đối tác liên tục trả 429. Ưu tiên gì?",
+    "Giới hạn đồng thời và lùi thời gian thử lại",
+    "Tăng worker gấp mười ngay lập tức",
+    "Thử lại liên tục không chờ",
+    "Giảm timeout về gần 0 cho mọi request",
+    "Hạn mức phía ngoài là nút thắt. Tăng nhu cầu có thể khiến hàng đợi chậm hơn."
+  ],
+  "q194": [
+    "Làm sao giảm chênh lệch giữa ảnh Docker đã kiểm tra và ảnh triển khai?",
+    "Kiểm tra khởi động ảnh phát hành và dùng cùng digest",
+    "Build lại từ latest sau khi kiểm thử",
+    "Dùng composer update riêng trên production",
+    "Chỉ kiểm tra trên máy có đủ dependency phát triển",
+    "Cùng digest xác định đúng nội dung ảnh. Smoke test ảnh phát hành phát hiện phụ thuộc dev bị thiếu."
+  ],
+  "q198": [
+    "Đồng bộ 100.000 sản phẩm bị ngắt ở lô 60. Thiết kế nào hỗ trợ chạy tiếp an toàn?",
+    "Checkpoint sau lô hoàn tất và upsert theo ID nguồn",
+    "Tạo ID mới cho mọi dòng khi chạy lại",
+    "Chỉ giữ vị trí trong bộ nhớ worker",
+    "Đánh dấu hoàn thành trước khi lưu lô",
+    "Checkpoint bền vững giới hạn phần cần làm lại. Khóa nguồn ổn định giúp tránh tạo bản sao."
+  ],
+  "q199": [
+    "Hai ngôn ngữ dùng cùng URL và nhận nhầm nội dung qua CDN. Cần rà soát gì?",
+    "Khóa cache theo ngôn ngữ tại CDN và ứng dụng",
+    "Chỉ tăng TTL toàn trang",
+    "Chỉ xóa cache trình duyệt của biên tập viên",
+    "Dùng cùng bản HTML cho mọi ngữ cảnh",
+    "Mỗi tầng dùng chung phải phân biệt biến thể ngôn ngữ hoặc bỏ qua cache cho nội dung đó."
+  ],
+  "q202": [
+    "PR sửa lỗi thanh toán khẩn cấp kèm refactor lớn. Hướng review nào giảm rủi ro?",
+    "Tách bản sửa nhỏ có test tái hiện rồi review refactor riêng",
+    "Gộp toàn bộ vì cùng tác giả",
+    "Hoãn mọi thay đổi đến khi refactor hoàn tất",
+    "Chỉ đọc các dòng thay đổi định dạng",
+    "Bản vá nhỏ giúp xác minh, triển khai và quay lui độc lập trong lúc vẫn kiểm soát chất lượng."
+  ],
+  "q203": [
+    "Chưa có sandbox nhưng cần báo thời gian tích hợp. Cách trả lời hữu ích nhất?",
+    "Đưa khoảng ước lượng, giả định và mốc xác minh lại",
+    "Cam kết ngày cố định theo trường hợp tốt nhất",
+    "Loại toàn bộ thời gian kiểm thử khỏi kế hoạch",
+    "Chờ sandbox mà không phân tích phần đã biết",
+    "Tách bất định khỏi công việc rõ ràng giúp PM quyết định phạm vi và quản lý rủi ro."
+  ],
+  "q204": [
+    "AI đổi lưu từng model sang cập nhật hàng loạt. Test nào dễ phát hiện khác biệt nghiệp vụ?",
+    "So sánh audit log, sự kiện và dữ liệu sau hai cách ghi",
+    "Chỉ so thời gian trung bình",
+    "Chỉ kiểm tra PHP không báo lỗi cú pháp",
+    "Chỉ đếm số dòng trước cập nhật",
+    "Cập nhật hàng loạt có thể bỏ qua sự kiện từng model. Số dòng đúng chưa chứng minh đầy đủ tác dụng phụ."
+  ],
+  "q205": [
+    "A payment incident is under investigation. Which update is appropriate before reconciliation?",
+    "We are checking for duplicates and will update you by 10:30 UTC.",
+    "We can rule out duplicates because the server restarted.",
+    "The database is definitely at fault because requests slowed down.",
+    "All payments failed because some confirmations were late.",
+    "Giới hạn phát biểu theo điều đã biết và cam kết thời điểm cập nhật. Chậm xác nhận chưa chứng minh mất hay trùng giao dịch."
+  ],
+  "q206": [
+    "Khi kể về quyết định phải đảo ngược, bằng chứng nào thể hiện khả năng học hỏi rõ nhất?",
+    "Nêu giả định cũ, số liệu làm đổi ý và cách điều chỉnh quy trình",
+    "Chỉ liệt kê công nghệ thay thế",
+    "Chỉ nêu thời gian đã dành cho dự án",
+    "Nhấn mạnh mọi người từng đồng ý với mình",
+    "Nêu tín hiệu thay đổi và hành động tiếp theo giúp người nghe đánh giá cách bạn quyết định dưới điều kiện bất định."
+  ],
+  // Bổ sung 211–229
+  "q211": [
+    "Một hệ thống cũ lưu mật khẩu bằng sha1 kèm salt. Cách chuyển đổi nào đúng?",
+    "Dùng password_hash cho mật khẩu mới và băm lại bằng password_hash khi người dùng đăng nhập thành công",
+    "Giải mã toàn bộ sha1 rồi băm lại bằng bcrypt trong một lần migration",
+    "Giữ sha1 nhưng tăng độ dài salt lên 64 ký tự",
+    "Mã hóa mật khẩu bằng AES với APP_KEY để có thể khôi phục khi cần",
+    "Hàm băm một chiều không thể giải ngược. Cách thông thường là băm lại khi có mật khẩu gốc lúc đăng nhập, hoặc bọc sha1 cũ trong password_hash rồi xác minh theo hai bước. Mã hóa hai chiều cho phép ai có khóa đọc lại mọi mật khẩu."
+  ],
+  "q212": [
+    "Biểu thức match ($status) { 1 => 'paid', default => 'other' } nhận $status là chuỗi \"1\". Kết quả là gì?",
+    "Trả về 'other' vì match so sánh bằng === nên chuỗi \"1\" không khớp số 1",
+    "Trả về 'paid' vì match ép kiểu giống switch",
+    "Ném UnhandledMatchError vì giá trị là chuỗi",
+    "Ném TypeError vì nhánh khai báo kiểu int",
+    "match dùng so sánh chặt. Chuỗi \"1\" không bằng số 1 nên rơi vào default. Nếu không có default, match ném UnhandledMatchError."
+  ],
+  "q213": [
+    "Lớp cha khai báo public static function create() { return new self(); }. Gọi Admin::create() với Admin kế thừa lớp cha thì nhận được gì?",
+    "Một đối tượng của lớp cha vì self gắn với lớp nơi viết mã",
+    "Một đối tượng Admin vì self luôn trỏ tới lớp được gọi",
+    "Lỗi vì phương thức static không được tạo đối tượng",
+    "Một đối tượng Admin nếu lớp Admin không khai báo constructor",
+    "self được xác định tại nơi viết mã. Muốn nhận lớp được gọi lúc chạy phải dùng new static()."
+  ],
+  "q214": [
+    "Cột paid_at lưu UTC. Cần doanh thu ngày 1/3 theo giờ Việt Nam. Khoảng truy vấn nào đúng?",
+    "Từ 2026-02-28 17:00:00 đến trước 2026-03-01 17:00:00 theo UTC",
+    "Từ 2026-03-01 00:00:00 đến 2026-03-01 23:59:59 theo UTC",
+    "Dùng WHERE DATE(paid_at) = '2026-03-01'",
+    "Từ 2026-03-01 07:00:00 đến trước 2026-03-02 07:00:00 theo UTC",
+    "Giờ Việt Nam là UTC+7, nên 00:00 ngày 1/3 tương ứng 17:00 ngày 28/2 theo UTC. Khoảng nửa mở tránh bỏ sót phần giây cuối ngày và vẫn dùng được index."
+  ],
+  "q215": [
+    "Một cookie cũ chứa dữ liệu serialize và được đọc bằng unserialize($_COOKIE['prefs']). Rủi ro chính là gì?",
+    "Kẻ tấn công có thể dựng đối tượng của lớp có sẵn và kích hoạt magic method dẫn tới thực thi mã",
+    "Cookie lớn hơn 4 KB sẽ làm unserialize trả về false",
+    "Dữ liệu mất kiểu số nguyên sau khi giải mã",
+    "Trình duyệt chặn cookie chứa dấu ngoặc nhọn",
+    "unserialize có thể tạo đối tượng của bất kỳ lớp nào đã nạp. Chuỗi gadget từ thư viện có sẵn có thể ghi file hoặc chạy lệnh. Dùng JSON, hoặc ký dữ liệu và đặt allowed_classes."
+  ],
+  "q216": [
+    "API nhận URL ảnh, kiểm tra host không phải \"localhost\" rồi tải bằng HTTP client có bật tự chuyển hướng. Lỗ hổng nào còn lại?",
+    "Một URL công khai có thể chuyển hướng hoặc phân giải DNS tới IP nội bộ như 169.254.169.254",
+    "Ảnh PNG có thể chứa mã JavaScript chạy trên máy chủ",
+    "HTTP client sẽ gửi cookie phiên của người dùng tới URL đó",
+    "Không còn lỗ hổng vì localhost đã bị chặn",
+    "Chặn theo tên host không ngăn được tên miền trỏ về IP nội bộ hay chuyển hướng. Cần kiểm tra IP sau khi phân giải, kết nối đúng IP đó và kiểm tra lại mỗi lần chuyển hướng."
+  ],
+  "q217": [
+    "Endpoint /api/me trả hồ sơ người dùng đi qua CDN. Header nào phù hợp?",
+    "Cache-Control: private hoặc no-store để CDN không lưu phản hồi dùng chung",
+    "Cache-Control: public, s-maxage=300 để giảm tải cho API",
+    "Chỉ cần ETag vì CDN sẽ tự phân biệt người dùng",
+    "Expires: 0 kèm Cache-Control: public",
+    "Phản hồi riêng từng người không được nằm trong cache dùng chung. ETag chỉ giúp xác thực lại, không tách cache theo người dùng."
+  ],
+  "q218": [
+    "Nhóm muốn tìm khách hàng theo số điện thoại nhưng cột phone đã dùng cast encrypted. Cách nào phù hợp?",
+    "Thêm cột băm HMAC của số điện thoại đã chuẩn hóa và tìm theo cột đó",
+    "Dùng WHERE phone LIKE '%0912%' trên cột đã mã hóa",
+    "Mã hóa từ khóa tìm kiếm rồi so sánh bằng chuỗi vì kết quả mã hóa luôn giống nhau",
+    "Bỏ mã hóa vì dữ liệu đã nằm trong DB riêng",
+    "Mã hóa của Laravel dùng IV ngẫu nhiên nên cùng giá trị cho ra chuỗi khác nhau. Cột băm có khóa cho phép tìm chính xác mà không lưu giá trị gốc."
+  ],
+  "q219": [
+    "Trong ứng dụng Laravel 12 tạo mới, bạn cần thêm middleware gắn request ID cho mọi request. Đặt ở đâu?",
+    "Gọi $middleware->append() trong withMiddleware ở bootstrap/app.php",
+    "Thêm vào mảng $middleware của app/Http/Kernel.php",
+    "Đăng ký trong config/app.php ở khóa providers",
+    "Gọi Route::middleware() trong từng controller",
+    "Từ Laravel 11, skeleton mới không còn app/Http/Kernel.php. Middleware toàn cục được cấu hình trong bootstrap/app.php."
+  ],
+  "q220": [
+    "Worker có --memory=512 nhưng container giới hạn 512 MB và hay bị dừng giữa job. Thay đổi nào hợp lý?",
+    "Đặt --memory thấp hơn giới hạn container, thêm --max-jobs và tìm nguồn rò bộ nhớ",
+    "Tăng --timeout để job có thêm thời gian hoàn tất",
+    "Tắt --memory để worker không tự thoát",
+    "Chạy nhiều tiến trình worker hơn trong cùng container",
+    "--memory chỉ được kiểm tra giữa các job. Nếu ngưỡng bằng giới hạn container, hệ điều hành sẽ dừng tiến trình trước. Giới hạn số job và thời gian sống giúp giảm tác động trong lúc tìm nguyên nhân."
+  ],
+  "q221": [
+    "Closure trong DB::transaction(fn, 3) gọi API thanh toán rồi ghi đơn. Lần đầu gặp deadlock. Điều gì có thể xảy ra?",
+    "Closure chạy lại nên API thanh toán có thể bị gọi hai lần",
+    "Laravel chỉ chạy lại câu SQL bị deadlock, API không bị gọi lại",
+    "Laravel hoàn tác luôn cả lời gọi API thanh toán",
+    "Tham số 3 là số giây chờ trước khi thử lại",
+    "Laravel chạy lại toàn bộ closure khi gặp deadlock. Tác dụng phụ ngoài DB không được hoàn tác, nên phải đặt sau commit hoặc dùng khóa idempotency."
+  ],
+  "q222": [
+    "4 máy, mỗi máy pm.max_children = 60, thêm 30 worker queue. MySQL để max_connections mặc định. Nhận định nào đúng?",
+    "Có thể cần tới khoảng 270 kết nối, vượt mặc định 151, nên phải giảm tiến trình hoặc dùng pooler",
+    "PHP tự dùng chung kết nối giữa các tiến trình nên chỉ cần khoảng 4 kết nối",
+    "Bật PDO persistent sẽ giảm tổng số kết nối xuống còn một mỗi máy",
+    "Chỉ worker queue mới mở kết nối DB, FPM thì không",
+    "Mỗi tiến trình PHP giữ kết nối riêng: 4 × 60 + 30 = 270. Kết nối persistent vẫn gắn với từng tiến trình nên không giảm được tổng số."
+  ],
+  "q223": [
+    "Bảng users dùng soft delete và có UNIQUE (email, deleted_at) trên MySQL. Điều gì xảy ra?",
+    "Hai tài khoản đang hoạt động có thể trùng email vì NULL không bằng NULL trong ràng buộc unique",
+    "Người dùng đã xóa không thể đăng ký lại bằng email cũ",
+    "MySQL từ chối tạo index vì deleted_at có thể NULL",
+    "Ràng buộc hoạt động đúng như unique trên email cho bản ghi chưa xóa",
+    "Unique index cho phép nhiều dòng có NULL. Với hai dòng chưa xóa, deleted_at đều là NULL nên cặp giá trị không bị coi là trùng. Cần partial index hoặc cột sinh."
+  ],
+  "q224": [
+    "Nhóm cần cho dịch vụ báo cáo mới đọc lại toàn bộ sự kiện đơn hàng của 7 ngày qua. Lựa chọn nào phù hợp nhất?",
+    "Kafka với thời gian lưu đủ dài để consumer mới đọc lại từ offset cũ",
+    "Redis queue mặc định của Laravel vì job được giữ lại sau khi xử lý",
+    "SQS standard vì message tự phát lại sau visibility timeout",
+    "RabbitMQ với một queue chung cho mọi consumer",
+    "Kafka lưu log theo thời gian cấu hình, và mỗi consumer group giữ offset riêng. Hàng đợi tác vụ thường xóa message sau khi xử lý thành công."
+  ],
+  "q225": [
+    "Vì sao WHERE name LIKE '%khoác%' thường không dùng được index B-tree trên name?",
+    "Wildcard ở đầu khiến DB không biết bắt đầu từ vị trí nào trong thứ tự đã sắp của index",
+    "B-tree không lưu được chuỗi có dấu tiếng Việt",
+    "LIKE luôn phân biệt hoa thường nên bỏ qua index",
+    "Index chỉ dùng được với cột số",
+    "B-tree sắp theo tiền tố. LIKE 'khoác%' dùng được khoảng tiền tố, còn '%khoác%' phải kiểm tra từng dòng."
+  ],
+  "q226": [
+    "Trình duyệt mất kết nối WebSocket 30 giây rồi kết nối lại. Cách nào giữ trạng thái đơn hiển thị đúng?",
+    "Sau khi kết nối lại, gọi API lấy trạng thái hiện tại thay vì chỉ chờ sự kiện tiếp theo",
+    "Tăng thời gian giữ kết nối của Reverb để không bao giờ mất message",
+    "Lưu mọi sự kiện trong localStorage để phát lại phía client",
+    "Chuyển kênh private sang public để kết nối lại nhanh hơn",
+    "Broadcast không bảo đảm giao message lúc client mất kết nối. Trạng thái chuẩn nằm ở API, sự kiện chỉ báo cho client biết cần cập nhật."
+  ],
+  "q227": [
+    "Form quản trị trong plugin đã kiểm tra nonce bằng check_admin_referer. Vì sao vẫn cần current_user_can?",
+    "Nonce chỉ chống request giả mạo từ trang khác, không cho biết người dùng có quyền thực hiện thao tác",
+    "Nonce hết hạn sau mỗi request nên không dùng được cho form",
+    "current_user_can tự kiểm tra cả nonce nên chỉ cần một hàm",
+    "Nonce chỉ hoạt động với REST API, không với form admin",
+    "Một người dùng đã đăng nhập với quyền thấp vẫn có thể lấy nonce hợp lệ từ trang họ được xem. Kiểm tra quyền phải tách riêng khỏi chống CSRF."
+  ],
+  "q228": [
+    "Trang chủ WordPress gọi WP_Query chỉ để lấy 12 ID sản phẩm, không cần phân trang. Thiết lập nào giảm tải DB?",
+    "fields => ids và no_found_rows => true để không nạp toàn bộ post và bỏ truy vấn đếm tổng",
+    "posts_per_page => -1 để lấy hết rồi cắt bằng PHP",
+    "suppress_filters => true để tăng tốc truy vấn",
+    "Chuyển sang get_posts vì hàm này luôn dùng object cache",
+    "WP_Query mặc định nạp đối tượng post và đếm tổng số dòng phục vụ phân trang. Chỉ lấy ID và bỏ phần đếm giúp giảm truy vấn khi không cần."
+  ],
+  "q229": [
+    "Script Doctrine gọi persist cho 100.000 entity và chỉ flush một lần ở cuối. Vấn đề chính là gì?",
+    "Unit of work giữ toàn bộ entity nên bộ nhớ tăng và lần flush phải tính thay đổi trên tất cả",
+    "Doctrine tự flush sau mỗi 20 lần persist nên dữ liệu bị ghi trùng",
+    "persist ghi ngay xuống DB nên flush cuối là thừa",
+    "Doctrine giới hạn mỗi transaction 1.000 dòng nên script sẽ lỗi",
+    "persist chỉ đưa entity vào unit of work. Flush rồi clear theo lô giới hạn số entity được quản lý cùng lúc."
   ],
 }
