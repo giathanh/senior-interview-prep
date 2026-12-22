@@ -1,6 +1,6 @@
-# Thứ tự ôn 203 câu Senior PHP/Laravel Backend
+# Thứ tự ôn 208 câu Senior PHP/Laravel và Vue, thiên về backend
 
-Rà soát ngày 14/12/2026 cho vị trí phát triển API Laravel, dùng SQL và chịu trách nhiệm về chất lượng sau phát hành. Mỗi câu có một mức mặc định. Mở câu trong sổ tay để xem lý do và nguồn ở cuối lời giải.
+Rà soát ngày 14/12/2026, cập nhật ngày 22/12/2026 cho vị trí Senior PHP và Vue thiên về backend: phát triển API Laravel, dùng SQL, tự làm được giao diện Vue và chịu trách nhiệm về chất lượng sau phát hành. Mỗi câu có một mức mặc định. Mở câu trong sổ tay để xem lý do và nguồn ở cuối lời giải.
 
 ## Cách quyết định
 
@@ -8,7 +8,7 @@ Rà soát ngày 14/12/2026 cho vị trí phát triển API Laravel, dùng SQL v�
 2. Với phần còn lại, chọn **P0 · Bắt buộc nắm vững** khi kỹ năng cần cho công việc backend cơ bản, cho một quyết định senior phải tự đảm nhiệm, hoặc để tránh lỗi nghiêm trọng ngay trong luồng thông thường như sai tiền, lộ dữ liệu hay mất khả năng khôi phục. Khi luyện, hãy giải thích cách làm, tình huống sai và cách kiểm chứng.
 3. Chọn **P1 · Nên nắm vững** cho phần đào sâu, biến thể triển khai, công cụ và tình huống cần thêm điều kiện như tải lớn hoặc nhiều dịch vụ. Luyện sau phần nền tảng, hoặc đưa lên trước nếu JD yêu cầu.
 
-Ví dụ, 049 kiểm tra bán vượt tồn ngay trong một cơ sở dữ liệu nên thuộc P0. Câu 095 mở rộng sang bù trừ giữa nhiều dịch vụ nên thuộc P1. Câu 038 yêu cầu biết cách CakePHP lưu dữ liệu liên kết nên thuộc P2. Riêng 078 nằm trong nhóm Vue nhưng kiểm tra trách nhiệm phân quyền của API nên vẫn thuộc P0.
+Ví dụ, 049 kiểm tra bán vượt tồn ngay trong một cơ sở dữ liệu nên thuộc P0. Câu 095 mở rộng sang bù trừ giữa nhiều dịch vụ nên thuộc P1. Câu 038 yêu cầu biết cách CakePHP lưu dữ liệu liên kết nên thuộc P2. Sáu câu Vue cốt lõi (069–073 và 128) thuộc P1 vì vị trí này làm cả Vue, phần Vue còn lại giữ P2. Riêng 078 nằm trong nhóm Vue nhưng kiểm tra trách nhiệm phân quyền của API nên vẫn thuộc P0.
 
 ## Căn cứ và giới hạn
 
@@ -24,21 +24,21 @@ Mẫu chọn có chủ đích gồm bốn tin senior cho thị trường Việt 
 
 ## Tra cứu theo số câu
 
-| Chủ đề | P0 (60) | P1 (64) | P2 (79) |
+| Chủ đề | P0 (60) | P1 (75) | P2 (73) |
 |---|---|---|---|
-| PHP hiện đại | 001, 002, 003, 005, 007, 009 | 004, 006, 008, 010, 011, 012, 212, 214 | 198, 228 |
+| PHP hiện đại | 001, 002, 003, 005, 007, 009 | 004, 006, 008, 010, 011, 012, 212, 214, 233 | 198, 228 |
 | OOP và kiến trúc mã | 013, 014, 015, 017, 167 | 016, 018, 213 | 229 |
 | Laravel | 019, 022, 023, 025, 027, 028, 029 | 020, 021, 024, 026, 030, 031, 219, 220 | 178 |
 | CakePHP | — | — | 032, 033, 034, 035, 036, 037, 038, 039, 040, 041, 042 |
-| SQL và tính nhất quán | 043, 044, 046, 049, 050, 051, 053, 054 | 045, 047, 048, 052, 221, 222, 223 | 183 |
+| SQL và tính nhất quán | 043, 044, 046, 049, 050, 051, 053, 054 | 045, 047, 048, 052, 221, 222, 223, 232 | 183 |
 | HTTP, API và bảo mật | 055, 056, 057, 058, 060, 061, 062, 211 | 059, 063, 064, 065, 215, 216, 217, 218 | 199, 227 |
-| JavaScript và Vue.js | 078 | — | 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 079, 080 |
+| JavaScript và Vue.js | 078 | 069, 070, 071, 072, 073 | 066, 067, 068, 074, 075, 076, 077, 079, 080 |
 | Kiểm thử và chất lượng mã | 081, 082, 087 | 083, 084, 086, 204 | 085 |
-| System Design, Redis và queue | 088, 090, 091, 096, 189 | 089, 092, 093, 094, 095, 097, 098, 190, 224 | 185, 225, 226 |
+| System Design, Redis và queue | 088, 090, 091, 096, 189 | 089, 092, 093, 094, 095, 097, 098, 190, 224, 230, 231 | 185, 225, 226 |
 | CI/CD, Docker và DevOps | 103, 104, 105, 107, 108, 109 | 099, 100, 101, 102, 106, 110, 194 | — |
 | AWS và hạ tầng | — | 116, 118, 119 | 111, 112, 113, 114, 115, 117, 120, 121 |
-| Live coding và bài tập | 126, 127, 129 | 122, 123, 124, 125 | 128 |
-| Kinh nghiệm và dẫn dắt | 130, 132, 133, 134, 135, 202, 203, 206 | 131, 136, 138 | 137, 205 |
+| Live coding và bài tập | 126, 127, 129 | 122, 123, 124, 125, 128 | — |
+| Kinh nghiệm và dẫn dắt | 130, 132, 133, 134, 135, 202, 203, 206 | 131, 136, 138, 234 | 137, 205 |
 | [Node.js và TypeScript](../index.html#s14) | — | — | 139–150, [NestJS 151–158](../index.html#q151) |
 | [ReactJS](../index.html#s15) | — | — | 159–166 |
 | [16. AI-assisted Development](../index.html#s16) | — | — | 207–210 |
@@ -70,6 +70,10 @@ Các câu mới bù những chủ đề hay gặp nhưng chưa có câu riêng. 
 | P0 | [211](../index.html#q211) lưu mật khẩu và chặn dò mật khẩu |
 | P1 | [212](../index.html#q212) tính năng PHP 8.x, [213](../index.html#q213) self và static, [214](../index.html#q214) múi giờ, [215](../index.html#q215) unserialize, [216](../index.html#q216) SSRF, [217](../index.html#q217) ETag và Cache-Control, [218](../index.html#q218) dữ liệu cá nhân trong log, [219](../index.html#q219) cấu trúc Laravel 11+, [220](../index.html#q220) worker rò bộ nhớ, [221](../index.html#q221) transaction lồng nhau, [222](../index.html#q222) giới hạn kết nối DB, [223](../index.html#q223) soft delete và unique, [224](../index.html#q224) chọn hàng đợi |
 | P2 | [225](../index.html#q225) tìm kiếm toàn văn, [226](../index.html#q226) thời gian thực, [227](../index.html#q227) bảo mật plugin WordPress, [228](../index.html#q228) hiệu năng WordPress, [229](../index.html#q229) xử lý lô với Doctrine |
+
+## Câu bổ sung 230–234
+
+Năm câu thêm ngày 22/12/2026, đều ở mức P1: [230](../index.html#q230) Redis đầy bộ nhớ và độ bền, [231](../index.html#q231) chọn kiểu dữ liệu Redis, [232](../index.html#q232) khóa chính InnoDB và covering index, [233](../index.html#q233) khóa session, [234](../index.html#q234) kể việc tối ưu hiệu năng bằng tiếng Anh.
 
 ## So với 70 câu từng đánh dấu sao
 

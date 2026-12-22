@@ -2539,4 +2539,44 @@ const quizData = {
     "Doctrine giới hạn mỗi transaction 1.000 dòng nên script sẽ lỗi",
     "persist chỉ đưa entity vào unit of work. Flush rồi clear theo lô giới hạn số entity được quản lý cùng lúc."
   ],
+  "q230": [
+    "Cache, session và queue dùng chung một Redis đặt allkeys-lru. Khi bộ nhớ đầy, rủi ro nào nghiêm trọng nhất?",
+    "Redis có thể xóa cả danh sách job đang chờ mà không báo lỗi cho ứng dụng",
+    "Redis từ chối mọi lệnh đọc cho đến khi được khởi động lại",
+    "Chỉ key cache bị xóa vì queue nằm ở số DB khác trong cùng instance",
+    "Redis tự chuyển job sang đĩa rồi nạp lại khi có bộ nhớ",
+    "allkeys-lru xét mọi key trong instance, kể cả ở số DB khác. Nên tách instance cache khỏi instance queue và dùng noeviction cho queue."
+  ],
+  "q231": [
+    "Cần lấy 10 người điểm cao nhất, điểm được cộng liên tục từ nhiều máy chủ. Cách dùng Redis nào phù hợp?",
+    "Dùng sorted set, cộng điểm bằng ZINCRBY và đọc nhóm đầu theo thứ tự giảm dần",
+    "Lưu mỗi người một string rồi dùng KEYS để lấy tất cả và sắp xếp trong PHP",
+    "Lưu cả bảng xếp hạng thành một JSON, mỗi lần đọc ra, sửa rồi ghi lại",
+    "Dùng HyperLogLog để cộng điểm và lấy 10 phần tử lớn nhất",
+    "ZINCRBY nguyên tử và sorted set luôn giữ thứ tự. KEYS chặn luồng xử lý lệnh, ghi lại cả JSON làm mất cập nhật đồng thời, còn HyperLogLog chỉ đếm số phần tử khác nhau."
+  ],
+  "q232": [
+    "Bảng InnoDB có nhiều index phụ và đang dùng UUIDv4 dạng CHAR(36) làm khóa chính. Vì sao index phụ lớn bất thường?",
+    "Mỗi mục trong index phụ chứa kèm giá trị khóa chính, nên khóa dài làm mọi index phụ phình theo",
+    "InnoDB lưu trọn dòng dữ liệu trong từng index phụ để tránh tra cứu lại",
+    "CHAR(36) buộc MySQL chuyển index B-tree sang hash index",
+    "UUIDv4 không được đánh index nên MySQL tạo thêm bản sao của bảng",
+    "Index phụ trỏ tới dòng bằng giá trị khóa chính. BIGINT chỉ tốn 8 byte, BINARY(16) tốn 16 byte, còn CHAR(36) tốn 36 byte cho mỗi mục trong từng index."
+  ],
+  "q233": [
+    "Bốn request AJAX của cùng một người dùng, mỗi request xử lý một giây, mất tổng cộng bốn giây trên PHP thuần dùng session file. Cách sửa nào đúng?",
+    "Đọc dữ liệu phiên xong thì đóng session sớm bằng read_and_close hoặc session_write_close",
+    "Tăng pm.max_children của PHP-FPM để có thêm worker xử lý song song",
+    "Đổi session ID ở mỗi request để tránh dùng chung một file",
+    "Tăng memory_limit vì session file được nạp vào bộ nhớ mỗi request",
+    "Session file bị khóa từ session_start tới khi đóng, nên thêm worker chỉ làm tăng số tiến trình phải chờ. Đóng sớm cho phép các request còn lại chạy song song."
+  ],
+  "q234": [
+    "Which answer best describes a performance improvement to an interviewer?",
+    "p95 dropped from 2.4 s to 180 ms after I removed an N+1 query and added an index",
+    "The API is increased performance very much because I have optimized it last year",
+    "We used many best practices, so the system became faster and more stable",
+    "I added Redis everywhere because caching always makes an API faster",
+    "Câu trả lời tốt có số đo trước và sau, nguyên nhân cụ thể và việc bạn đã làm. Dùng thì quá khứ đơn cho việc đã kết thúc và tránh kết luận chung chung."
+  ],
 }
