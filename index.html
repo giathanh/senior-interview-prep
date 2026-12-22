@@ -485,8 +485,8 @@ var_dump(Vnd::make(1) instanceof Vnd);  // bool(false)</code></pre></div>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hiểu cách framework chọn lớp lúc chạy giúp đọc mã Eloquent và tránh lỗi kế thừa khó thấy. <span>Tham khảo · <a href="https://www.php.net/manual/en/language.oop5.late-static-bindings.php" target="_blank" rel="noopener noreferrer">PHP Late Static Bindings ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 229" id="q229"><details><summary><span class="tier">P2</span><small>229</small>Doctrine nhập 100.000 bản ghi thì hết bộ nhớ và chậm dần. Xử lý thế nào?</summary><div class="solution">
-<p class="short">EntityManager giữ mọi entity đã persist trong unit of work và identity map. Gọi flush theo lô rồi clear để giải phóng, đọc tập lớn bằng toIterable. Sau clear, entity cũ bị tách khỏi EntityManager nên phải lấy lại tham chiếu. Tắt SQL logger khi chạy lô lớn.</p>
-<p>flush phải tính thay đổi trên mọi entity đang được quản lý, nên càng giữ nhiều entity thì mỗi lần flush càng chậm. Trong worker Symfony Messenger, EntityManager được dọn sau mỗi message. Nhưng nếu một lỗi làm EntityManager bị đóng, các message sau cũng lỗi theo, nên cần cơ chế reset như ManagerRegistry::resetManager(). N+1 trong Doctrine thường do proxy lazy, xử lý bằng fetch join trong DQL.</p>
+<p class="short">EntityManager giữ mọi entity đã persist trong unit of work và identity map. Gọi flush theo lô rồi clear để giải phóng, đọc tập lớn bằng toIterable. Sau clear, entity cũ bị tách khỏi EntityManager nên phải lấy lại tham chiếu. Chạy lệnh với --no-debug để tầng debug không giữ lại mọi câu SQL.</p>
+<p>flush phải tính thay đổi trên mọi entity đang được quản lý, nên càng giữ nhiều entity thì mỗi lần flush càng chậm. Trong worker Symfony Messenger, EntityManager được dọn sau mỗi message. Nếu một lỗi làm EntityManager bị đóng, worker cũng tự mở lại vì messenger:consume reset các service sau mỗi message. Việc này không xảy ra khi chạy với --no-reset hoặc trong vòng lặp tự viết, lúc đó phải gọi ManagerRegistry::resetManager(). N+1 trong Doctrine thường do proxy lazy, xử lý bằng fetch join trong DQL.</p>
 <div class="example"><div class="lang"><b>PHP · Doctrine</b><button class="copy" type="button" aria-label="Sao chép mã câu 229">Sao chép</button></div>
 <pre tabindex="0"><code>$batchSize = 500;
 foreach ($rows as $i =&gt; $row) {
@@ -500,7 +500,7 @@ foreach ($rows as $i =&gt; $row) {
 }
 $em-&gt;flush();
 $em-&gt;clear();</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Ghi memory_get_peak_usage sau mỗi lô. Nếu bộ nhớ vẫn tăng, kiểm tra SQL logger, listener và các tham chiếu ngoài EntityManager còn giữ entity. Ví dụ giả định $rows có khóa liên tục từ 0.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Ghi memory_get_peak_usage sau mỗi lô. Nếu bộ nhớ vẫn tăng, kiểm tra middleware ghi log SQL, listener và các tham chiếu ngoài EntityManager còn giữ entity. Ví dụ giả định $rows có khóa liên tục từ 0. DBAL 4 đã bỏ SQLLogger, nên lời khuyên setSQLLogger(null) trong các bài cũ không còn áp dụng.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Cần khi dự án dùng Symfony và Doctrine thay cho Eloquent. <span>Tham khảo · <a href="https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/batch-processing.html" target="_blank" rel="noopener noreferrer">Doctrine Batch Processing ↗</a> · <a href="https://symfony.com/doc/current/messenger.html" target="_blank" rel="noopener noreferrer">Symfony Messenger ↗</a> · <a href="https://itviec.com/it-jobs/senior-php-drupal-developer-soxes-ag-5908" title="soxes AG · Senior PHP/Drupal Developer" target="_blank" rel="noopener noreferrer">JD 5 · soxes AG ↗</a> · <a href="https://itviec.com/it-jobs/senior-lead-php-developer-symfony-english-ekino-vietnam-4657" title="ekino Vietnam · Senior/Lead PHP Developer" target="_blank" rel="noopener noreferrer">JD 10 · ekino Vietnam ↗</a> · <a href="https://www.careers-page.com/dikshatek-3/job/QY9583X5" title="Dikshatek · Senior PHP 8 Developer" target="_blank" rel="noopener noreferrer">JD 18 · Dikshatek ↗</a></span></p>
 </div></details></article>
 <!-- JD start -->
@@ -709,7 +709,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions-&gt;dontReport(PaymentDeclined::class);
     })
     -&gt;create();</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Chạy php artisan route:list -v để xem middleware thực sự gắn vào từng route sau khi đổi cấu trúc.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Chạy php artisan route:list -v để xem middleware thực sự gắn vào từng route sau khi đổi cấu trúc. Laravel 13 giữ cấu trúc này nhưng đổi tên middleware CSRF thành PreventRequestForgery và kiểm tra thêm header Sec-Fetch-Site. Tên VerifyCsrfToken còn dùng được dưới dạng alias đã deprecated.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Phần lớn tin tuyển dụng dùng Laravel bản mới, nên cần đọc được cấu trúc khởi động hiện tại. <span>Tham khảo · <a href="https://laravel.com/docs/11.x/releases" target="_blank" rel="noopener noreferrer">Laravel 11 Release Notes ↗</a> · <a href="https://laravel.com/docs/11.x/upgrade" target="_blank" rel="noopener noreferrer">Laravel 11 Upgrade ↗</a> · <a href="https://laravel.com/docs/12.x/middleware" target="_blank" rel="noopener noreferrer">Laravel Middleware ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 220" id="q220"><details><summary><span class="tier">P1</span><small>220</small>Worker queue tăng RAM dần rồi bị hệ điều hành dừng. Xử lý thế nào?</summary><div class="solution">
@@ -1059,7 +1059,7 @@ FROM orders o LEFT JOIN i ON i.order_id=o.id LEFT JOIN p ON p.order_id=o.id;</co
     DB::afterCommit(fn () =&gt; Mail::to($user)-&gt;queue(new OrderPlaced($order)));
     return $order;
 }, 3);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Giả lập deadlock ở lần chạy đầu rồi đếm số email được gửi. Xem câu 083 về hành vi afterCommit khi test chạy trong transaction.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Giả lập deadlock ở lần chạy đầu rồi đếm số email được gửi. Xem câu 083 về giới hạn của Queue::fake với afterCommit.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hiểu savepoint và cơ chế thử lại giúp tránh gửi trùng thông báo hoặc gọi trùng đối tác khi transaction bị chạy lại. <span>Tham khảo · <a href="https://laravel.com/docs/12.x/database#database-transactions" target="_blank" rel="noopener noreferrer">Laravel Database Transactions ↗</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/savepoint.html" target="_blank" rel="noopener noreferrer">MySQL SAVEPOINT ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 222" id="q222"><details><summary><span class="tier">P1</span><small>222</small>Thêm máy chủ PHP thì DB báo Too many connections. Tính và xử lý thế nào?</summary><div class="solution">
@@ -1115,7 +1115,7 @@ Content-Type: application/merge-patch+json
 <article data-tier="p0" data-jd="jd10"><input type="checkbox" aria-label="Đã nắm câu 56" id="q56"><details><summary><span class="tier">P0</span><small>056</small>Khách gửi lại POST /orders vì mất phản hồi. Thiết kế Idempotency-Key thế nào?</summary><div class="solution">
 <p class="short">Đặt unique theo tenant, người gọi, thao tác và key. Lưu hash payload cùng trạng thái và kết quả. Trả kết quả cũ khi trùng, báo xung đột nếu đổi payload và quy định thời hạn giữ key.</p>
 <p>Tôi ghi nhận key theo tenant, người gọi đã xác thực và loại thao tác trước khi tạo đơn. Giới hạn theo người gọi tránh để hai tài khoản vô tình dùng chung kết quả. DB phân xử hai lần insert đồng thời. Khi gặp khóa đã có, kiểm tra quyền, so hash của payload đã chuẩn hóa, trả kết quả đã lưu hoặc báo đang xử lý. Không sinh key mới mỗi lần retry.</p>
-<p>Nếu yêu cầu đầu còn đang chạy, lần gửi trùng nhận 409 hoặc trạng thái đang xử lý thay vì chạy song song. Khi đơn đã tạo nhưng cổng thanh toán chưa phản hồi, trả trạng thái đang xác minh và dùng cùng mã idempotency với cổng để tra cứu.</p>
+<p>Nếu yêu cầu đầu còn đang chạy, lần gửi trùng nhận 409 hoặc trạng thái đang xử lý thay vì chạy song song. Muốn trả 409 ngay, phải commit dòng key với trạng thái đang xử lý trước khi làm việc chính. Nếu key và đơn nằm chung một transaction, câu INSERT trùng sẽ chờ ở khóa unique tới khi transaction đầu kết thúc hoặc hết innodb_lock_wait_timeout. Bản nháp IETF cho Idempotency-Key khuyến nghị 409 khi yêu cầu đầu còn chạy và 422 khi cùng key nhưng khác payload. Nhiều API vẫn dùng 409 cho cả hai, miễn là ghi rõ trong tài liệu. Khi đơn đã tạo nhưng cổng thanh toán chưa phản hồi, trả trạng thái đang xác minh và dùng cùng mã idempotency với cổng để tra cứu.</p>
 <div class="example"><div class="lang"><b>SQL · MySQL</b><button class="copy" type="button" aria-label="Sao chép mã câu 56">Sao chép</button></div>
 <pre tabindex="0"><code>CREATE TABLE request_keys (
   tenant_id BIGINT NOT NULL, actor_id BIGINT NOT NULL,
@@ -1124,9 +1124,9 @@ Content-Type: application/merge-patch+json
   result_id BIGINT NULL, expires_at DATETIME NOT NULL,
   PRIMARY KEY (tenant_id, actor_id, operation, request_key)
 );</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Nếu chỉ ghi trong DB, tạo key và đơn cùng transaction. result_id cho phép tải lại tài nguyên. Để trả đúng phản hồi ban đầu khi tài nguyên đã đổi, lưu thêm status và bản chụp body an toàn. Với tác vụ ngoài DB, cần trạng thái phục hồi khi đã gọi thành công nhưng chưa lưu result_id.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Nếu chỉ ghi trong DB, tạo key và đơn cùng transaction là cách đơn giản nhất, đổi lại lần gửi trùng phải chờ. result_id cho phép tải lại tài nguyên. Để trả đúng phản hồi ban đầu khi tài nguyên đã đổi, lưu thêm status và bản chụp body an toàn. Với tác vụ ngoài DB, cần trạng thái phục hồi khi đã gọi thành công nhưng chưa lưu result_id.</p>
 <p class="check"><b>Hỏi thêm</b> Nếu đơn đã tạo nhưng cổng thanh toán chưa phản hồi, lần thử sau trả gì?</p>
-<p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> API tạo tài nguyên cần tránh tạo hai đơn khi client mất phản hồi rồi gửi lại. <span>Tham khảo · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/09c84eff-bca9-433b-a7f7-7d141e3e0fdb" target="_blank" rel="noopener noreferrer">JD PREP ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://jobsgo.vn/viec-lam/senior-backend-developer-php-laravel-microservices-29783988494.html" title="LDCC Việt Nam · Senior Backend Developer" target="_blank" rel="noopener noreferrer">JD 2 · LDCC Việt Nam ↗</a> · <a href="https://vn.linkedin.com/jobs/view/senior-php-laravel-developer-at-gtemas-4495017613" title="Gtemas · Senior PHP/Laravel Developer" target="_blank" rel="noopener noreferrer">JD 7 · Gtemas ↗</a> · <a href="https://itviec.com/it-jobs/senior-php-engineer-fastboy-marketing-5603?lab_feature=employer_job" title="Fastboy Marketing · Senior PHP Engineer" target="_blank" rel="noopener noreferrer">JD 12 · Fastboy Marketing ↗</a> · <a href="https://freehire.me/jobs/senior-fullstack-engineer-php-nextjs-propnex-gws3zytu" title="PropNex · Senior Fullstack Engineer" target="_blank" rel="noopener noreferrer">JD 14 · PropNex ↗</a></span></p>
+<p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> API tạo tài nguyên cần tránh tạo hai đơn khi client mất phản hồi rồi gửi lại. <span>Tham khảo · <a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener noreferrer">IETF Idempotency-Key (bản nháp) ↗</a> · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/09c84eff-bca9-433b-a7f7-7d141e3e0fdb" target="_blank" rel="noopener noreferrer">JD PREP ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://jobsgo.vn/viec-lam/senior-backend-developer-php-laravel-microservices-29783988494.html" title="LDCC Việt Nam · Senior Backend Developer" target="_blank" rel="noopener noreferrer">JD 2 · LDCC Việt Nam ↗</a> · <a href="https://vn.linkedin.com/jobs/view/senior-php-laravel-developer-at-gtemas-4495017613" title="Gtemas · Senior PHP/Laravel Developer" target="_blank" rel="noopener noreferrer">JD 7 · Gtemas ↗</a> · <a href="https://itviec.com/it-jobs/senior-php-engineer-fastboy-marketing-5603?lab_feature=employer_job" title="Fastboy Marketing · Senior PHP Engineer" target="_blank" rel="noopener noreferrer">JD 12 · Fastboy Marketing ↗</a> · <a href="https://freehire.me/jobs/senior-fullstack-engineer-php-nextjs-propnex-gws3zytu" title="PropNex · Senior Fullstack Engineer" target="_blank" rel="noopener noreferrer">JD 14 · PropNex ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 57" id="q57"><details><summary><span class="tier">P0</span><small>057</small>Chọn HTTP status nào cho lỗi API?</summary><div class="solution">
 <p class="short">401 khi thiếu hoặc sai xác thực, 403 khi không đủ quyền, 404 khi không tìm thấy hoặc cần ẩn tài nguyên, 409 khi xung đột trạng thái, 422 khi dữ liệu sai ngữ nghĩa, 429 khi vượt hạn mức. Trả mã lỗi ổn định và request ID.</p>
@@ -1263,7 +1263,7 @@ if (password_needs_rehash($user-&gt;password_hash, PASSWORD_DEFAULT)) {
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Lưu mật khẩu sai cách khiến một lần lộ DB thành lộ tài khoản của người dùng ở cả những dịch vụ khác. <span>Tham khảo · <a href="https://www.php.net/manual/en/function.password-hash.php" target="_blank" rel="noopener noreferrer">PHP password_hash ↗</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Password Storage ↗</a> · <a href="https://laravel.com/docs/12.x/hashing" target="_blank" rel="noopener noreferrer">Laravel Hashing ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 215" id="q215"><details><summary><span class="tier">P1</span><small>215</small>Vì sao không được unserialize dữ liệu người dùng gửi lên?</summary><div class="solution">
-<p class="short">unserialize có thể dựng đối tượng của bất kỳ lớp nào đã nạp. Kẻ tấn công có thể ghép các magic method như __wakeup hay __destruct của lớp có sẵn thành chuỗi thực thi mã. Dùng JSON cho dữ liệu từ bên ngoài. Nếu buộc phải unserialize, đặt allowed_classes và ký HMAC.</p>
+<p class="short">unserialize có thể dựng đối tượng của bất kỳ lớp nào đã nạp hoặc autoload được, tức là gần như toàn bộ vendor. Kẻ tấn công có thể ghép các magic method như __wakeup hay __destruct của lớp có sẵn thành chuỗi thực thi mã. Dùng JSON cho dữ liệu từ bên ngoài. Nếu buộc phải unserialize, đặt allowed_classes và ký HMAC.</p>
 <p>Kẻ tấn công không cần viết mã mới. Họ ghép các lớp có sẵn trong vendor thành một chuỗi gadget, ví dụ một __destruct ghi file. json_decode chỉ tạo mảng hoặc stdClass nên không chạy mã của lớp nào. Payload job của Laravel cũng là dữ liệu serialize, vì vậy ai ghi được vào Redis hoặc bảng jobs có thể chèn payload nguy hiểm. Quyền ghi vào kho hàng đợi cần được bảo vệ như quyền sửa mã nguồn.</p>
 <div class="example"><div class="lang"><b>PHP</b><button class="copy" type="button" aria-label="Sao chép mã câu 215">Sao chép</button></div>
 <pre tabindex="0"><code>// Dữ liệu từ client, cookie hoặc hệ thống khác
@@ -1288,7 +1288,8 @@ if (!in_array($parts['scheme'] ?? '', ['http', 'https'], true)) {
 }
 $host = $parts['host'] ?? throw new InvalidUrl();
 $ip = gethostbyname($host);
-$flags = FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+// PHP 8.2+: also rejects 100.64.0.0/10, unlike NO_PRIV_RANGE | NO_RES_RANGE
+$flags = FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE;
 if (!filter_var($ip, FILTER_VALIDATE_IP, $flags)) {
     throw new InvalidUrl();
 }
@@ -1297,7 +1298,7 @@ $response = Http::timeout(5)-&gt;withOptions([
     'allow_redirects' =&gt; false,
     'curl' =&gt; [CURLOPT_RESOLVE =&gt; [&quot;$host:$port:$ip&quot;]],
 ])-&gt;get($url);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Thử http://127.0.0.1, http://[::1], một tên miền trỏ về IP nội bộ và một URL công khai chuyển hướng 302 tới 169.254.169.254. Ví dụ chỉ xử lý IPv4. Cần bổ sung IPv6 và các dải như 100.64.0.0/10 nếu hạ tầng có dùng.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Thử http://127.0.0.1, http://[::1], một tên miền trỏ về IP nội bộ và một URL công khai chuyển hướng 302 tới 169.254.169.254. Ví dụ chỉ xử lý IPv4, cần bổ sung IPv6 nếu hạ tầng có dùng. Trước PHP 8.2 phải tự chặn 100.64.0.0/10 vì hai cờ NO_PRIV_RANGE và NO_RES_RANGE bỏ lọt dải này. FILTER_FLAG_GLOBAL_RANGE vẫn cho qua multicast như 224.0.0.1.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Webhook, nhập ảnh hay xem trước liên kết đều gọi URL do người dùng cung cấp và là điểm vào SSRF phổ biến. <span>Tham khảo · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SSRF Prevention ↗</a> · <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html" target="_blank" rel="noopener noreferrer">AWS IMDSv2 ↗</a> · <a href="https://www.php.net/manual/en/filter.constants.php" target="_blank" rel="noopener noreferrer">PHP validate filters ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 217" id="q217"><details><summary><span class="tier">P1</span><small>217</small>ETag và Cache-Control giúp API nhanh hơn và an toàn hơn thế nào?</summary><div class="solution">
@@ -1627,15 +1628,16 @@ Http::assertSent(fn($request) =&gt; $request-&gt;hasHeader('Idempotency-Key'));<
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Biết phần nào phải chạy thật giúp tránh test xanh dù hành vi nghiệp vụ đã sai. <span>Tham khảo · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/09c84eff-bca9-433b-a7f7-7d141e3e0fdb" target="_blank" rel="noopener noreferrer">JD PREP ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 83" id="q83"><details><summary><span class="tier">P1</span><small>083</small>Queue::fake chứng minh điều gì?</summary><div class="solution">
-<p class="short">Chứng minh ý định dispatch và dữ liệu liên quan. Test handle riêng cho retry và idempotency, thêm kiểm thử worker thật cho serialization và commit. Transaction bao ngoài test có thể che hành vi afterCommit.</p>
-<p>Tách hai câu hỏi kiểm thử. Luồng checkout có gửi đúng job với đúng order ID hay không và bản thân job có xử lý đúng khi chạy hai lần hay không. Queue fake chỉ trả lời câu đầu vì handle chưa thực thi.</p>
+<p class="short">Chứng minh ý định dispatch và dữ liệu liên quan. Test handle riêng cho retry và idempotency, thêm kiểm thử worker thật cho serialization và commit. Queue::fake bỏ qua afterCommit nên vẫn ghi nhận job dù transaction đã rollback.</p>
+<p>Tách hai câu hỏi kiểm thử. Luồng checkout có gửi đúng job với đúng order ID hay không và bản thân job có xử lý đúng khi chạy hai lần hay không. Queue fake chỉ trả lời câu đầu vì handle chưa thực thi. Muốn bắt lỗi payload không tuần tự hóa được, gọi Queue::fake()-&gt;serializeAndRestore().</p>
+<p>RefreshDatabase bọc mỗi test trong một transaction. Ở các bản Laravel 9 đầu tiên trở về trước, transaction này làm callback afterCommit không chạy. Từ Laravel 10, framework bỏ qua lớp bọc đó, nên callback chạy khi transaction của ứng dụng commit và bị hủy khi rollback.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 83">Sao chép</button></div>
 <pre tabindex="0"><code>Queue::fake([SendReceipt::class]);
 $order = $checkout-&gt;place($input);
 Queue::assertPushed(SendReceipt::class,
     fn(SendReceipt $job) =&gt; $job-&gt;orderId === $order-&gt;id);
 Queue::assertPushed(SendReceipt::class, 1);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Để test chạy trùng, gọi handler hai lần với cùng ID và kiểm tra số bản ghi gửi. Nếu dùng afterCommit, cho phép transaction thực sự commit trong test phù hợp.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Để test chạy trùng, gọi handler hai lần với cùng ID và kiểm tra số bản ghi gửi. Nếu dùng afterCommit, viết thêm test không dùng Queue::fake, chạy queue sync, cho transaction rollback và kiểm tra job không chạy.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hiểu giới hạn của fake giúp bổ sung bài test cho worker và dữ liệu sau khi dispatch. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://laravel.com/docs/12.x/queues" target="_blank" rel="noopener noreferrer">Laravel Queues ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 84" id="q84"><details><summary><span class="tier">P1</span><small>084</small>Xử lý test lúc xanh lúc đỏ trên CI thế nào?</summary><div class="solution">
@@ -1758,23 +1760,26 @@ function reserve(Inventory $stock, string $id): HoldResult {
 </div></details></article>
 <article data-tier="p0" data-jd="jd21"><input type="checkbox" aria-label="Đã nắm câu 91" id="q91"><details><summary><span class="tier">P0</span><small>091</small>Cache-aside cho danh mục sản phẩm: vì sao xóa cache rồi giá cũ vẫn xuất hiện?</summary><div class="solution">
 <p class="short">Đọc Redis trước, miss thì lấy DB rồi cache có TTL. Sau commit xóa hoặc đổi phiên bản key. Tính cả tenant, ngôn ngữ và quyền nếu có. Phân tích trường hợp đọc cũ ghi lại sau invalidation.</p>
-<p>Tôi dùng key có phiên bản schema, tenant và locale cho dữ liệu công khai trong tenant. Cache một tập trường nhỏ, thiết lập TTL và xóa sau khi ghi thành công. Khi giá bán cần chính xác tuyệt đối, đọc lại nguồn có thẩm quyền lúc checkout.</p>
-<p>Trình tự gây lỗi: request A miss cache và đọc giá cũ, writer B commit giá mới rồi xóa cache, sau đó A mới ghi giá cũ vào cache. Đưa revision vào key, hoặc chỉ ghi khi revision mới hơn bản đang có, sẽ chặn lần ghi muộn. Xóa thêm một lần sau vài giây chỉ thu hẹp khoảng hở. Nếu không chấp nhận giá cũ, đọc nguồn chuẩn ở bước chốt đơn.</p>
+<p>Tôi dùng key có phiên bản schema, tenant và locale cho dữ liệu công khai trong tenant. Cache một tập trường nhỏ, thiết lập TTL và tăng số phiên bản của key sau khi ghi thành công. Khi giá bán cần chính xác tuyệt đối, đọc lại nguồn có thẩm quyền lúc checkout.</p>
+<p>Trình tự gây lỗi: request A miss cache và đọc giá cũ, writer B commit giá mới rồi xóa cache, sau đó A mới ghi giá cũ vào cache. Chỉ so revision với bản đang có trong cache không chặn được lỗi này, vì B vừa xóa key nên không còn gì để so. Cách trong ví dụ là giữ một số phiên bản cho mỗi sản phẩm. A đọc số này trước khi đọc DB, B tăng số sau commit, nên giá cũ của A rơi vào key không còn ai đọc. Nếu A đọc số phiên bản sau khi đọc DB thì lỗi vẫn còn. Cách khác là B ghi thẳng giá mới kèm revision thay vì xóa, và mọi lần ghi cache dùng Lua chỉ nhận revision lớn hơn. Xóa thêm một lần sau vài giây chỉ thu hẹp khoảng hở. Nếu không chấp nhận giá cũ, đọc nguồn chuẩn ở bước chốt đơn.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 91">Sao chép</button></div>
-<pre tabindex="0"><code>$key = "catalog:v2:$tenant:$locale:$id";
+<pre tabindex="0"><code>$versionKey = "catalog:version:$tenant:$id";
+// Read the version BEFORE the database, never after
+$version = (int) Cache::get($versionKey, 0);
+$key = "catalog:v2:$tenant:$locale:$id:$version";
 $product = Cache::remember($key, 300, function () use ($tenant, $id) {
     return Product::where('tenant_id', $tenant)-&gt;findOrFail($id)
         -&gt;only(['id', 'name', 'price_cents']);
 });
 // Tại luồng cập nhật trong transaction
-// DB::afterCommit(fn() =&gt; Cache::forget($key));</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Nếu có nhiều locale, cần vô hiệu tất cả key liên quan. Đưa revision sản phẩm vào key để kết quả cũ ghi muộn không thay bản mới.</p>
+// DB::afterCommit(fn() =&gt; Cache::increment($versionKey));</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Dừng A giữa lúc đọc DB và ghi cache, cho B commit rồi chạy tiếp A. Lần đọc sau phải thấy giá mới. Tăng số phiên bản cũng vô hiệu mọi locale cùng lúc. Ví dụ giả định cache dùng Redis và số phiên bản không bị xóa trước các key dữ liệu. Nếu tiến trình chết sau commit mà chưa tăng số, giá cũ còn tới khi hết TTL. Nếu đọc DB từ replica đang trễ, giá cũ vẫn có thể vào key mới.</p>
 <p class="check"><b>Hỏi thêm</b> Nếu không chấp nhận giá cũ dù chỉ một giây, bạn đổi đường đọc thế nào?</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Redis chỉ hữu ích khi có chiến lược xử lý cache miss và dữ liệu cũ sau cập nhật. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/09c84eff-bca9-433b-a7f7-7d141e3e0fdb" target="_blank" rel="noopener noreferrer">JD PREP ↗</a> · <a href="https://jobsgo.vn/viec-lam/senior-backend-developer-php-laravel-microservices-29783988494.html" title="LDCC Việt Nam · Senior Backend Developer" target="_blank" rel="noopener noreferrer">JD 2 · LDCC Việt Nam ↗</a> · <a href="https://vn.linkedin.com/jobs/view/senior-php-laravel-developer-at-gtemas-4495017613" title="Gtemas · Senior PHP/Laravel Developer" target="_blank" rel="noopener noreferrer">JD 7 · Gtemas ↗</a> · <a href="https://freehire.me/jobs/senior-fullstack-engineer-php-nextjs-propnex-gws3zytu" title="PropNex · Senior Fullstack Engineer" target="_blank" rel="noopener noreferrer">JD 14 · PropNex ↗</a> · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer/d4d4c322-2a23-48f5-b766-0ea9d1dd1c49" title="Unitrust Việt Nam · Senior PHP Developer" target="_blank" rel="noopener noreferrer">JD 16 · Unitrust Việt Nam ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1" data-jd="jd20"><input type="checkbox" aria-label="Đã nắm câu 92" id="q92"><details><summary><span class="tier">P1</span><small>092</small>Khóa cache nóng hết hạn giờ cao điểm làm DB quá tải, xử lý thế nào?</summary><div class="solution">
 <p class="short">Gộp request tái tạo cùng key bằng khóa có hạn, phục vụ dữ liệu cũ trong ngưỡng cho phép, rải TTL cho nhiều key. Đo hit rate, thời gian tái tạo và tải khi Redis hỏng.</p>
-<p>Nếu nhiều request cùng miss, chỉ một request nên thực hiện truy vấn nặng. Sau khi lấy khóa cần kiểm tra cache lần nữa vì tiến trình trước có thể đã ghi kết quả. Đặt thời gian chờ và thời hạn khóa riêng. Chờ khóa đồng bộ vẫn chiếm worker nên với tải cao có thể phục vụ bản cũ trong lúc một job làm mới.</p>
+<p>Nếu nhiều request cùng miss, chỉ một request nên thực hiện truy vấn nặng. Sau khi lấy khóa cần kiểm tra cache lần nữa vì tiến trình trước có thể đã ghi kết quả. Đặt thời gian chờ và thời hạn khóa riêng. Chờ khóa đồng bộ vẫn chiếm worker nên với tải cao có thể phục vụ bản cũ trong lúc một job làm mới. Laravel từ 11.23 có sẵn Cache::flexible($key, [60, 300], ...) cho cách này: quá 60 giây thì trả bản cũ và làm mới sau khi gửi response, quá 300 giây mới phải chờ dựng lại.</p>
 <p>Rải TTL ngẫu nhiên chỉ giúp khi nhiều khóa cùng hết hạn. Một khóa cực nóng vẫn cần khóa tái tạo hoặc job làm mới trước hạn. Khóa phân tán phải có mã chủ sở hữu để tiến trình chạy chậm không giải phóng khóa của tiến trình khác. Cache::lock của Laravel đã gắn owner.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 92">Sao chép</button></div>
 <pre tabindex="0"><code>$key = 'public:best-sellers';
@@ -1785,20 +1790,20 @@ if ($value === null) {
             fn() =&gt; buildBestSellers());
     });
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Ví dụ giả sử kết quả không null và dùng Redis chung. Bắt LockTimeoutException để trả bản cũ cho phép hoặc báo bận. Đo thời gian dựng trước khi chọn 15 giây.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Ví dụ giả sử kết quả không null và dùng Redis chung. buildBestSellers nên trả mảng. Ứng dụng tạo mới bằng Laravel 13 đặt serializable_classes là false trong config/cache.php, nên Collection hoặc model đọc lại từ cache sẽ thành __PHP_Incomplete_Class. Bắt LockTimeoutException để trả bản cũ cho phép hoặc báo bận. Đo thời gian dựng trước khi chọn 15 giây.</p>
 <p class="check"><b>Hỏi thêm</b> Vì sao chỉ thêm thời gian hết hạn ngẫu nhiên chưa xử lý được một khóa cực nóng?</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Cần đào sâu khi nhiều request cùng làm mới một khóa và có thể gây quá tải đột biến. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener noreferrer">System Design Primer ↗</a> · <a href="https://jobsgo.vn/viec-lam/senior-backend-developer-php-laravel-microservices-29783988494.html" title="LDCC Việt Nam · Senior Backend Developer" target="_blank" rel="noopener noreferrer">JD 2 · LDCC Việt Nam ↗</a> · <a href="https://vn.linkedin.com/jobs/view/senior-php-laravel-developer-at-gtemas-4495017613" title="Gtemas · Senior PHP/Laravel Developer" target="_blank" rel="noopener noreferrer">JD 7 · Gtemas ↗</a> · <a href="https://itviec.com/it-jobs/senior-full-stack-python-php-angular-soxes-ag-5401?lab_feature=preview_jd_page" title="soxes AG · Senior Full Stack" target="_blank" rel="noopener noreferrer">JD 9 · soxes AG ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 93" id="q93"><details><summary><span class="tier">P1</span><small>093</small>Thiết kế rate limiter đa máy thế nào?</summary><div class="solution">
 <p class="short">Chọn khóa theo tài khoản và route, bổ sung IP khi cần. Token bucket cho phép một đợt tăng tải ngắn có giới hạn, sau đó chỉ nhận thêm theo tốc độ nạp token. Thực hiện cập nhật nguyên tử ở kho chung, trả 429 kèm Retry-After và chọn cách xử lý khi kho lỗi.</p>
-<p>Ví dụ giới hạn số lần xuất báo cáo theo cửa sổ một phút, phù hợp khi chấp nhận vượt nhẹ lúc nhiều request đến cùng lúc. Nếu cần nạp lại đều và cho phép burst, dùng token bucket gồm số token còn lại và thời điểm cập nhật. Khi chạy đa máy, thao tác tính và trừ token phải nguyên tử ở Redis.</p>
+<p>Ví dụ giới hạn số lần xuất báo cáo theo cửa sổ một phút. Middleware throttle mặc định của Laravel đọc bộ đếm trước rồi mới tăng, nên không giữ đúng trần khi nhiều request đến cùng lúc. Bật $middleware-&gt;throttleWithRedis() trong bootstrap/app.php để dùng bản kiểm tra và tăng bằng một script Lua. Nó vẫn đếm theo cửa sổ cố định, chưa phải token bucket. Nếu cần nạp lại đều và cho phép burst, dùng token bucket gồm số token còn lại và thời điểm cập nhật. Khi chạy đa máy, thao tác tính và trừ token phải nguyên tử ở Redis.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 93">Sao chép</button></div>
 <pre tabindex="0"><code>RateLimiter::for('exports', function (Request $request) {
     return Limit::perMinute(5)-&gt;by('export:'.$request-&gt;user()-&gt;id);
 });
 Route::post('/exports', ExportController::class)
     -&gt;middleware(['auth:sanctum', 'throttle:exports']);</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Sau 4 lượt, gửi đồng thời 2 request qua hai máy. Nếu cả hai kiểm tra trước khi tăng bộ đếm, hệ thống có thể chấp nhận cả 6 lượt. Để giữ đúng trần 5 lượt mỗi cửa sổ, gộp kiểm tra và ghi nhận lượt vào một thao tác nguyên tử trên kho chung. Chỉ tiếp tục khi thao tác đó cấp lượt.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Sau 4 lượt, gửi đồng thời 2 request qua hai máy. Nếu cả hai kiểm tra trước khi tăng bộ đếm, hệ thống có thể chấp nhận cả 6 lượt. Mức vượt tăng theo số request đồng thời. Khi thử 40 tiến trình gọi cùng lúc với trần 5, cách mặc định nhận 24 lượt, còn bản dùng Lua nhận đúng 5. Để giữ đúng trần 5 lượt mỗi cửa sổ, gộp kiểm tra và ghi nhận lượt vào một thao tác nguyên tử trên kho chung. Chỉ tiếp tục khi thao tác đó cấp lượt.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Giới hạn lưu lượng trên nhiều máy cần trạng thái dùng chung và thao tác nguyên tử. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener noreferrer">OWASP API Security ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1" data-jd="jd22"><input type="checkbox" aria-label="Đã nắm câu 94" id="q94"><details><summary><span class="tier">P1</span><small>094</small>Đơn đã commit nhưng tiến trình chết trước khi phát sự kiện. Outbox giải quyết gì và vì sao vẫn trùng?</summary><div class="solution">
@@ -1881,7 +1886,7 @@ return response()-&gt;json(['id' =&gt; $report-&gt;id], 202)
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 225" id="q225"><details><summary><span class="tier">P2</span><small>225</small>Tìm sản phẩm bằng LIKE '%từ khóa%' rất chậm. Chọn FULLTEXT hay search engine?</summary><div class="solution">
 <p class="short">LIKE có wildcard ở đầu không dùng được B-tree index nên phải quét toàn bảng. FULLTEXT của MySQL hoặc tsvector của PostgreSQL đủ cho tìm kiếm cơ bản trong cùng DB. Khi cần xếp hạng, chấp nhận lỗi gõ, kết hợp nhiều bộ lọc và chịu tải cao, dùng Elasticsearch, OpenSearch hoặc Meilisearch, đồng bộ qua queue và chấp nhận dữ liệu trễ.</p>
-<p>Với tiếng Việt, cần xử lý dấu: collation không phân biệt dấu trong MySQL, extension unaccent trong PostgreSQL hoặc bộ phân tích phù hợp trong search engine. Laravel Scout đồng bộ model sang search engine qua queue. Search engine chỉ là bản sao để đọc, giá và tồn cuối cùng vẫn lấy từ DB. Khi đổi mapping, tạo index mới, nạp lại dữ liệu rồi chuyển alias để không gián đoạn.</p>
+<p>Với tiếng Việt, cần xử lý dấu: collation không phân biệt dấu trong MySQL. Riêng chữ đ, utf8mb4_unicode_ci (mặc định của Laravel) coi đ khác d nên gõ dam không ra đầm, còn utf8mb4_0900_ai_ci coi là một. PostgreSQL có extension unaccent, search engine cần bộ phân tích phù hợp. Laravel Scout đồng bộ model sang search engine qua queue. Search engine chỉ là bản sao để đọc, giá và tồn cuối cùng vẫn lấy từ DB. Khi đổi mapping, tạo index mới, nạp lại dữ liệu rồi chuyển alias để không gián đoạn.</p>
 <div class="example"><div class="lang"><b>SQL · MySQL</b><button class="copy" type="button" aria-label="Sao chép mã câu 225">Sao chép</button></div>
 <pre tabindex="0"><code>ALTER TABLE products ADD FULLTEXT INDEX ft_name_desc (name, description);
 
@@ -1890,7 +1895,7 @@ SELECT id, name,
 FROM products
 WHERE MATCH(name, description) AGAINST ('áo khoác' IN NATURAL LANGUAGE MODE)
 ORDER BY score DESC LIMIT 20;</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> So kết quả khi gõ có dấu và không dấu, với từ ngắn hơn innodb_ft_min_token_size và với stopword. Đo độ trễ từ lúc sửa sản phẩm tới lúc tìm thấy.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> So kết quả khi gõ có dấu và không dấu, nhất là từ có chữ đ, với từ ngắn hơn innodb_ft_min_token_size và với stopword. Đo độ trễ từ lúc sửa sản phẩm tới lúc tìm thấy.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Cần khi sản phẩm có tìm kiếm phức tạp hoặc JD nêu Elasticsearch. <span>Tham khảo · <a href="https://dev.mysql.com/doc/refman/8.4/en/fulltext-search.html" target="_blank" rel="noopener noreferrer">MySQL Full-Text Search ↗</a> · <a href="https://www.postgresql.org/docs/current/textsearch.html" target="_blank" rel="noopener noreferrer">PostgreSQL Text Search ↗</a> · <a href="https://laravel.com/docs/12.x/scout" target="_blank" rel="noopener noreferrer">Laravel Scout ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 226" id="q226"><details><summary><span class="tier">P2</span><small>226</small>Cần đẩy trạng thái đơn hàng tới trình duyệt theo thời gian thực. Chọn polling, SSE hay WebSocket?</summary><div class="solution">
@@ -1950,7 +1955,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./ci/verify.sh
   release:
     if: github.event_name == 'push' &amp;&amp; github.ref == 'refs/heads/main'
@@ -1958,9 +1963,9 @@ jobs:
     environment: production
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./ci/deploy.sh "$GITHUB_SHA"</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Hai script thuộc dự án mẫu. Cấu hình người duyệt ở environment, chỉ ghi tên production trong YAML chưa tạo yêu cầu duyệt.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Hai script thuộc dự án mẫu. Cấu hình người duyệt ở environment, chỉ ghi tên production trong YAML chưa tạo yêu cầu duyệt. Runner của GitHub đã bỏ Node 20 từ tháng 9/2026, nên các action khai báo node20 như checkout@v4 nên được nâng lên bản dùng Node 24.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hiểu điểm dừng của pipeline giúp xác định việc nào tự động và ai quyết định phát hành. <span>Tham khảo · <a href="https://vn.linkedin.com/jobs/view/hcm-senior-php-engineer-at-wao-4456628021" target="_blank" rel="noopener noreferrer">JD WAO ↗</a></span></p>
 </div></details></article>
 <article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 100" id="q100"><details><summary><span class="tier">P1</span><small>100</small>Thiết kế pipeline Laravel và Vue từ đầu?</summary><div class="solution">
@@ -1986,12 +1991,12 @@ npm run build</code></pre></div>
 <p>Cache tải về có thể bị xóa và tái tạo từ lockfile. Artifact chứa đúng file đã build của commit được kiểm thử. Tôi lưu artifact sau bước build và cho job khác tải đúng tên, tránh build lại tài nguyên Vue trong lúc phát hành.</p>
 <div class="example"><div class="lang"><b>YAML · GitHub Actions</b><button class="copy" type="button" aria-label="Sao chép mã câu 101">Sao chép</button></div>
 <pre tabindex="0"><code># Trích steps của job build sau checkout
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v7
   with:
     node-version: 22
     cache: npm
 - run: npm ci &amp;&amp; npm run build
-- uses: actions/upload-artifact@v4
+- uses: actions/upload-artifact@v7
   with:
     name: assets-${{ github.sha }}
     path: public/build/
@@ -2014,6 +2019,10 @@ FROM php:8.3-fpm AS base
 RUN docker-php-ext-install pdo_mysql
 WORKDIR /app
 FROM base AS deps
+# php:8.3-fpm ships without unzip, git or ext-zip, so dist packages cannot be extracted
+RUN apt-get update \
+  &amp;&amp; apt-get install -y --no-install-recommends unzip \
+  &amp;&amp; rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY . .
 RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
@@ -2024,7 +2033,7 @@ COPY --from=ui /src/public/build /app/public/build
 RUN chown -R www-data:www-data storage bootstrap/cache
 USER www-data
 CMD ["php-fpm"]</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Ví dụ giả định Laravel Vite. .dockerignore cần loại .env*, .git, node_modules, vendor và log cục bộ. Bổ sung extension theo lockfile và cấu hình web server phục vụ public.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Ví dụ giả định Laravel Vite. unzip chỉ nằm ở stage deps nên không vào image cuối. .dockerignore cần loại .env*, .git, node_modules, vendor và log cục bộ. Bổ sung extension theo lockfile và cấu hình web server phục vụ public.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Cần ưu tiên khi tự đóng gói ứng dụng PHP và tài nguyên frontend trong container. <span>Tham khảo · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/9e89a9a4-47e5-4d5f-bd9b-f862de81bb8c" target="_blank" rel="noopener noreferrer">JD Canawan ↗</a> · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0" data-jd="jd29"><input type="checkbox" aria-label="Đã nắm câu 103" id="q103"><details><summary><span class="tier">P0</span><small>103</small>Sau triển khai, Nginx trả 502 ngắt quãng. Kiểm tra theo thứ tự nào?</summary><div class="solution">
@@ -2107,7 +2116,7 @@ permissions:
   contents: read
   id-token: write
 steps:
-  - uses: aws-actions/configure-aws-credentials@v4
+  - uses: aws-actions/configure-aws-credentials@v6
     with:
       role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
       aws-region: ap-southeast-1
@@ -2411,7 +2420,7 @@ assert(payable([], 0) === 0);</code></pre></div>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 127" id="q127"><details><summary><span class="tier">P0</span><small>127</small>40 phút · Viết POST /orders bằng Laravel hoặc CakePHP?</summary><div class="solution">
 <p class="short">Chốt hợp đồng, quyền và key chống trùng. Transaction tạo đơn và trừ tồn có điều kiện. Trả 201 khi tạo, 409 khi hết hàng. Chứng minh bằng test rollback, request trùng và tranh chấp món cuối.</p>
-<p>Ví dụ giới hạn mỗi đơn một SKU và số lượng một. Route đã xác thực, Form Request đã kiểm tra quyền và định dạng key. Tạo UNIQUE(user_id, request_key) trong DB. Ví dụ này khóa dòng người dùng để tuần tự hóa các yêu cầu tạo đơn của cùng một người, sau đó đọc đơn bằng locking read trên cùng kết nối MySQL. Cách này dễ trình bày nhưng giới hạn thông lượng theo người dùng. Cùng key nhưng SKU khác trả 409. Kiểm tra key trước khi trừ tồn. Nếu lưu đơn thất bại, ngoại lệ sẽ rollback số tồn.</p>
+<p>Ví dụ giới hạn mỗi đơn một SKU và số lượng một. Route đã xác thực, Form Request đã kiểm tra quyền và định dạng key. Tạo UNIQUE(user_id, request_key) trong DB. Ví dụ này khóa dòng người dùng để tuần tự hóa các yêu cầu tạo đơn của cùng một người, sau đó đọc đơn bằng SELECT thường trên cùng kết nối MySQL. Snapshot được tạo ở lần đọc thường đầu tiên, tức là sau khi đã có khóa, nên thấy đơn mà request trước vừa commit. Không thêm lockForUpdate ở bước này. Khi đơn chưa tồn tại, locking read ở REPEATABLE READ giữ gap lock trên index, hai người dùng khác nhau có thể cùng giữ rồi deadlock lúc INSERT. Cách này dễ trình bày nhưng giới hạn thông lượng theo người dùng. Cùng key nhưng SKU khác trả 409. Kiểm tra key trước khi trừ tồn. Nếu lưu đơn thất bại, ngoại lệ sẽ rollback số tồn.</p>
 <div class="example"><div class="lang"><b>PHP · Laravel</b><button class="copy" type="button" aria-label="Sao chép mã câu 127">Sao chép</button></div>
 <pre tabindex="0"><code>public function store(StoreOrderRequest $request): JsonResponse
 {
@@ -2422,7 +2431,7 @@ assert(payable([], 0) === 0);</code></pre></div>
     return DB::transaction(function () use ($user, $id, $key) {
         User::whereKey($user-&gt;id)-&gt;lockForUpdate()-&gt;firstOrFail();
         $old = Order::where('user_id', $user-&gt;id)
-            -&gt;where('request_key', $key)-&gt;lockForUpdate()-&gt;first();
+            -&gt;where('request_key', $key)-&gt;first(); // plain read: no gap lock
         if ($old) {
             abort_if((int) $old-&gt;product_id !== $id, 409);
             return response()-&gt;json(['id' =&gt; $old-&gt;id], 200);
@@ -2437,7 +2446,7 @@ assert(payable([], 0) === 0);</code></pre></div>
         return response()-&gt;json(['id' =&gt; $order-&gt;id], 201);
     }, 3);
 }</code></pre></div>
-<p class="check"><b>Điểm cần kiểm tra</b> Chạy hai request cùng key phải trả cùng ID và trừ tồn một lần. Hai key khác nhau tranh sản phẩm cuối thì một bên nhận 409. Thử cho save thất bại và kiểm tra tồn không đổi. Với payload phức tạp cần so hash như câu 56. Phải thống nhất thứ tự khóa ở các luồng ghi khác.</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Chạy hai request cùng key phải trả cùng ID và trừ tồn một lần. Hai key khác nhau tranh sản phẩm cuối thì một bên nhận 409. Thử cho save thất bại và kiểm tra tồn không đổi. Nếu hàm này được gọi trong một transaction đã đọc dữ liệu từ trước, snapshot đã cũ và lần đọc thường có thể bỏ sót đơn vừa commit. Khi đó UNIQUE là lớp chặn cuối. Với payload phức tạp cần so hash như câu 56. Phải thống nhất thứ tự khóa ở các luồng ghi khác.</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Một endpoint tạo đơn buộc ứng viên phối hợp kiểm tra quyền, giao dịch và xử lý gửi lại. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/09c84eff-bca9-433b-a7f7-7d141e3e0fdb" target="_blank" rel="noopener noreferrer">JD PREP ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 128" id="q128"><details><summary><span class="tier">P2</span><small>128</small>30 phút · Viết composable useSearch cho Vue?</summary><div class="solution">

@@ -28,6 +28,26 @@
 - Đã thử truy vấn 46, 54 và 125 bằng SQLite với dữ liệu mẫu cho trường hợp không có dòng con, nhân bản doanh thu khi join và đồng hạng. Chưa chạy các kiểm thử đồng thời trên MySQL, ứng dụng Laravel hoặc CakePHP thật, pipeline triển khai hay hạ tầng AWS.
 - Đã kiểm tra Chrome ở 320, 390, 768, 820, 970, 1024 và 1440 px. Thử chuyển chủ đề, lọc, luyện lại, tải lại trang, chuyển tiến độ JSON, mở bài liên quan, chuyển giao diện và in toàn bộ câu hỏi. Chưa thử đồng bộ trực tiếp với tài khoản Claude.
 
+## Rà soát lần hai ngày 22/12/2026
+
+Đọc lại toàn bộ 203 câu PHP & Web, 38 bài System Design, 20 bài CI/CD và 32 câu Mobile cùng phần trắc nghiệm. Không rà phần Claude Developer. System Design, CI/CD và Mobile không phải sửa.
+
+| Câu | Vấn đề | Cách kiểm chứng |
+|---|---|---|
+| [127](../index.html#q127) | `lockForUpdate()` trên đơn chưa tồn tại giữ gap lock, hai người dùng khác nhau có thể deadlock khi INSERT. Đổi sang SELECT thường sau khi đã khóa dòng người dùng. | Hai kết nối MySQL 8.0.46, REPEATABLE READ. Bản cũ báo deadlock, bản mới cả hai cùng tạo được đơn. |
+| [091](../index.html#q91) | So revision với bản đang có trong cache không chặn được lần ghi muộn vì key vừa bị xóa. Đổi ví dụ sang số phiên bản đọc trước DB. | Mô phỏng trên Redis. Cách cũ vẫn trả giá cũ, cách mới trả giá mới. |
+| [056](../index.html#q56) | Key và đơn chung transaction thì lần gửi trùng phải chờ, không nhận 409 ngay. Thêm mã 422 theo bản nháp IETF. | INSERT trùng trên MySQL chờ tới khi hết `innodb_lock_wait_timeout`. |
+| [093](../index.html#q93) | Middleware throttle mặc định vượt trần nhiều hơn mức “vượt nhẹ”. Thêm `throttleWithRedis()`. | 40 tiến trình đồng thời, trần 5. Mặc định nhận 24, bản Lua nhận 5. |
+| [083](../index.html#q83) | Lời khuyên về afterCommit trong test đã cũ. Queue::fake ghi nhận job cả khi transaction rollback. | Test trên Laravel 13.48 và mã nguồn các bản 9, 10, 12. |
+| [102](../index.html#q102) | Image php:8.3-fpm thiếu unzip, git và ext-zip nên `composer install` thất bại. | Chạy Composer trong môi trường thiếu ba thành phần này. Chưa build image thật. |
+| [099](../index.html#q99), [101](../index.html#q101), [108](../index.html#q108) | Các action `@v4` khai báo Node 20, runner đã bỏ Node 20. | `action.yml` của từng bản và [thông báo của GitHub](https://github.blog/changelog/2026-09-24-node-20-is-no-longer-available-in-github-actions/). |
+| [215](../index.html#q215), [216](../index.html#q216) | unserialize dựng được cả lớp autoload. Hai cờ lọc IP cũ bỏ lọt 100.64.0.0/10. | Chạy trên PHP 8.3. |
+| [225](../index.html#q225) | `utf8mb4_unicode_ci` coi đ khác d. | So `LIKE` và `MATCH` trên hai collation của MySQL 8.0. |
+| [229](../index.html#q229) | DBAL 4 đã bỏ SQLLogger. Worker Messenger tự mở lại EntityManager bị đóng. | Mã nguồn DBAL 4.6, DoctrineBundle 3.4 và Symfony 7.4. |
+| [092](../index.html#q92), [219](../index.html#q219) | Bổ sung `Cache::flexible`, `serializable_classes` và middleware CSRF của Laravel 13. | Mã nguồn Laravel và [hướng dẫn nâng cấp](https://laravel.com/docs/13.x/upgrade). |
+
+Chưa kiểm chứng: ví dụ CakePHP, NestJS, Flutter và Terraform/AWS chỉ được đọc, chưa chạy.
+
 ## Gợi ý cho lần duyệt độc lập tiếp theo
 
 > Hãy đọc index.html và đánh giá như người phỏng vấn Senior PHP. Với mỗi lỗi, nêu số câu hoặc mã bài, trích đoạn ngắn, lý do, phiên bản áp dụng, phản ví dụ có thể tái hiện và bản sửa tối thiểu. Ưu tiên lỗi gây sai dữ liệu, retry trùng, phân quyền và nhầm API theo phiên bản. Phân biệt lỗi thực sự với phần đã ghi rõ là giả định của ví dụ. Kiểm tra riêng các câu 28, 49, 56, 94, 95, 127, 129 bằng hai yêu cầu đồng thời, timeout và sự cố giữa commit với gửi sự kiện. Đối chiếu nguồn chính thức trước khi kết luận. Không thay đổi mã câu vì chúng gắn với tiến độ học.
