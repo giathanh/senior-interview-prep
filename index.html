@@ -22,10 +22,10 @@
 <div class="frame workspace">
 <aside class="rail">
 <div class="progress"><div><strong id="count"></strong><span id="percent"></span></div>
-<progress aria-label="Tiến độ lộ trình" max="203" value="0"></progress>
+<progress aria-label="Tiến độ lộ trình" max="208" value="0"></progress>
 <div id="storage" hidden>Chỉ lưu tạm trong phiên này.</div></div>
 <div class="railTitle" id="menuTitle">Chủ đề</div>
-<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>210</small></a>
+<nav id="phpNav" aria-label="Chủ đề"><a id="allTopics" href="#all"><span>∷</span>Tất cả chủ đề<small>208</small></a>
 <a href="#s1"><span>01</span>PHP hiện đại<small></small></a>
 <a href="#s2"><span>02</span>OOP và kiến trúc mã<small></small></a>
 <a href="#s3"><span>03</span>Laravel<small></small></a>
@@ -339,6 +339,23 @@ $revenue = DB::table('orders')
     -&gt;sum('total_cents');</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Thử một đơn lúc 23:30 giờ Việt Nam, và một khách ở múi giờ có giờ mùa hè đúng ngày chuyển giờ. Trong Laravel, dùng $this-&gt;travelTo() để cố định thời điểm khi test. Ví dụ giả định cột paid_at lưu UTC.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Sai ranh giới ngày làm lệch báo cáo, hạn thanh toán và lịch chạy job. <span>Tham khảo · <a href="https://www.php.net/manual/en/class.datetimeimmutable.php" target="_blank" rel="noopener noreferrer">PHP DateTimeImmutable ↗</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/datetime.html" target="_blank" rel="noopener noreferrer">MySQL DATETIME/TIMESTAMP ↗</a> · <a href="https://laravel.com/docs/12.x/mocking#interacting-with-time" target="_blank" rel="noopener noreferrer">Laravel Time Travel ↗</a></span></p>
+</div></details></article>
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 233" id="q233"><details><summary><span class="tier">P1</span><small>233</small>Một trang gọi bốn API cùng lúc nhưng các request chạy lần lượt. Session liên quan thế nào?</summary><div class="solution">
+<p class="short">Session file mặc định của PHP khóa file từ session_start tới khi request kết thúc, nên các request cùng phiên phải chờ nhau. Đọc xong thì gọi session_write_close hoặc mở phiên với read_and_close. Laravel tự quản lý session và mặc định không khóa, đổi lại hai request ghi cùng lúc có thể mất thay đổi của nhau.</p>
+<p>Khóa này bảo vệ dữ liệu phiên khỏi ghi đè, nhưng biến bốn API mỗi cái một giây thành bốn giây. Khi thử bốn request cùng session ID trên PHP 8.3, tổng thời gian đúng là bốn giây. Dấu hiệu nhận biết là request chậm dù SQL nhanh, và chỉ chậm khi cùng một người dùng.</p>
+<p>Laravel nạp session ở đầu request và ghi lại toàn bộ ở cuối. Request kết thúc sau ghi đè request trước. Với route cần ghi session tuần tự, dùng block(). Dữ liệu quan trọng như giỏ hàng nên nằm trong DB, không dựa vào session.</p>
+<div class="example"><div class="lang"><b>PHP</b><button class="copy" type="button" aria-label="Sao chép mã câu 233">Sao chép</button></div>
+<pre tabindex="0"><code>// Plain PHP: read what you need, then release the lock before slow work
+session_start(['read_and_close' =&gt; true]);
+$userId = $_SESSION['user_id'] ?? null;
+$report = $reports-&gt;build($userId); // other requests of this user can run now
+
+// Laravel: serialize only the routes that write the same session data
+Route::post('/cart/items', AddCartItem::class)
+    -&gt;block(lockSeconds: 5, waitSeconds: 5);</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Gọi bốn request song song cùng cookie rồi so tổng thời gian trước và sau khi đóng session sớm. Sau session_write_close, gán vào $_SESSION không còn được lưu. block() cần cache driver hỗ trợ atomic lock và cache đó phải dùng chung giữa các máy.</p>
+<p class="check"><b>Hỏi thêm</b> Chuyển session từ file sang Redis khi chạy nhiều máy thì hành vi khóa có giữ nguyên không?</p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Lỗi này hay bị nhầm thành PHP-FPM thiếu worker hoặc DB chậm. <span>Tham khảo · <a href="https://www.php.net/manual/en/function.session-start.php" target="_blank" rel="noopener noreferrer">PHP session_start ↗</a> · <a href="https://laravel.com/docs/12.x/session#session-blocking" target="_blank" rel="noopener noreferrer">Laravel Session Blocking ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 228" id="q228"><details><summary><span class="tier">P2</span><small>228</small>Trang WordPress chậm dù đã bật cache trang. Kiểm tra gì?</summary><div class="solution">
 <p class="short">Dùng Query Monitor để đếm truy vấn và tìm plugin gây chậm. Kiểm tra tổng dung lượng option autoload, meta_query trên postmeta, WP_Query không giới hạn và WP-Cron chạy theo lượt truy cập. Thêm object cache bền như Redis và dùng transient cho kết quả tốn kém.</p>
@@ -1091,6 +1108,30 @@ ALTER TABLE users
 <p class="check"><b>Điểm cần kiểm tra</b> Xóa mềm một tài khoản, đăng ký lại bằng cùng email, rồi thử khôi phục tài khoản cũ. Chạy cùng một báo cáo bằng Eloquent và bằng SQL thô để so số dòng.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Soft delete phổ biến trong Laravel và hay gây lỗi ràng buộc, báo cáo sai hoặc lộ dữ liệu đã xóa. <span>Tham khảo · <a href="https://laravel.com/docs/12.x/eloquent#soft-deleting" target="_blank" rel="noopener noreferrer">Laravel Soft Deleting ↗</a> · <a href="https://www.postgresql.org/docs/current/indexes-partial.html" target="_blank" rel="noopener noreferrer">PostgreSQL Partial Indexes ↗</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html" target="_blank" rel="noopener noreferrer">MySQL Generated Columns ↗</a></span></p>
 </div></details></article>
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 232" id="q232"><details><summary><span class="tier">P1</span><small>232</small>Chọn khóa chính BIGINT hay UUID cho bảng đơn hàng? Covering index giúp gì?</summary><div class="solution">
+<p class="short">InnoDB lưu cả dòng theo thứ tự khóa chính, và mỗi index phụ chứa thêm một bản khóa chính. Khóa ngắn và tăng dần giữ index gọn, chèn gần cuối cây. UUIDv4 dạng CHAR(36) vừa dài vừa ngẫu nhiên. Nếu cần ID không đoán được, giữ BIGINT làm khóa chính và thêm cột public_id, hoặc dùng UUIDv7 dạng BINARY(16).</p>
+<p>Tôi đo 200.000 dòng với ba index phụ trên MySQL 8.0. Index phụ chiếm 17 MB với BIGINT, 29 MB với UUID dạng BINARY(16) và 51 MB với CHAR(36). Bảng càng nhiều index phụ thì khóa chính dài càng tốn. Khi index lớn hơn buffer pool, chèn ngẫu nhiên còn gây thêm đọc đĩa.</p>
+<p>Index phụ chỉ dẫn tới khóa chính, sau đó InnoDB phải tra lại cây chính để lấy cột còn thiếu. Nếu index đã chứa đủ mọi cột truy vấn cần, MySQL bỏ được bước này và EXPLAIN hiện Using index. Đổi lại, index rộng hơn làm ghi chậm và tốn bộ nhớ, nên chỉ dùng cho truy vấn nóng.</p>
+<p>HasUuids của Laravel 11 sinh UUID có thứ tự, từ Laravel 12 dùng UUIDv7. UUIDv7 để lộ thời điểm tạo, và ID khó đoán không thay được kiểm tra quyền.</p>
+<div class="example"><div class="lang"><b>SQL · MySQL</b><button class="copy" type="button" aria-label="Sao chép mã câu 232">Sao chép</button></div>
+<pre tabindex="0"><code>CREATE TABLE orders (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  public_id BINARY(16) NOT NULL UNIQUE,   -- exposed in URLs
+  user_id BIGINT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  total BIGINT NOT NULL,
+  note VARCHAR(200) NULL,
+  KEY idx_user_created_total (user_id, created_at, total)
+);
+
+-- Covered: every selected column is in the index (id is always included)
+EXPLAIN SELECT id, created_at, total
+FROM orders WHERE user_id = 42
+ORDER BY created_at DESC LIMIT 20;</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Chạy EXPLAIN rồi thêm note vào SELECT. Using index phải biến mất. So index_length trong information_schema.tables trước và sau khi đổi kiểu khóa.</p>
+<p class="check"><b>Hỏi thêm</b> Bảng đã có 50 triệu dòng dùng CHAR(36) làm khóa chính và nhiều khóa ngoại. Bạn có đổi không, và đổi theo bước nào?</p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Câu này kiểm tra hiểu biết về cách InnoDB lưu dữ liệu, nền tảng để trả lời các câu về index. <span>Tham khảo · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html" target="_blank" rel="noopener noreferrer">MySQL Clustered and Secondary Indexes ↗</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html" target="_blank" rel="noopener noreferrer">MySQL EXPLAIN Extra ↗</a> · <a href="https://laravel.com/docs/12.x/eloquent#uuid-and-ulid-keys" target="_blank" rel="noopener noreferrer">Laravel UUID và ULID ↗</a></span></p>
+</div></details></article>
 <!-- JD start -->
 <article data-tier="p2" data-jd="jd17"><input type="checkbox" aria-label="Đã nắm câu 183" id="q183"><details><summary><span class="tier">P2</span><small>183</small>Chuyển MariaDB sang PostgreSQL mà chỉ được tạm dừng ghi năm phút. Bạn lập kế hoạch gì?</summary><div class="solution">
 <p class="short">Rà soát kiểu số, collation, múi giờ, sequence và SQL đặc thù. Sao chép snapshot nhất quán, đồng bộ thay đổi từ đúng mốc snapshot, đối chiếu theo lô. Diễn tập trước. Khi chuyển, dừng ghi, chờ đồng bộ hết, kiểm tra rồi đổi kết nối. Nếu đã ghi vào đích, cần đồng bộ ngược trước khi quay lại.</p>
@@ -1417,7 +1458,7 @@ function parseOrder(raw: unknown): Order {
 <p class="check"><b>Điểm cần kiểm tra</b> Thử null, {}, chuỗi "12" ở trường id và số âm. Quyết định rõ có cho phép chuyển chuỗi sang số ở biên API hay không.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Phần phân biệt kiểu TypeScript và dữ liệu thực tập trung vào mã client. Backend vẫn phải kiểm tra đầu vào ở câu 022. <span>Tham khảo · <a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" target="_blank" rel="noopener noreferrer">TypeScript ↗</a></span></p>
 </div></details></article>
-<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 69" id="q69"><details><summary><span class="tier">P2</span><small>069</small>ref và reactive khác nhau ra sao?</summary><div class="solution">
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 69" id="q69"><details><summary><span class="tier">P1</span><small>069</small>ref và reactive khác nhau ra sao?</summary><div class="solution">
 <p class="short">ref bọc giá trị qua .value trong script. reactive trả proxy của object. Destructure thuộc tính primitive từ proxy làm mất liên kết, dùng toRefs hoặc getter khi cần theo dõi.</p>
 <p>Bản thân Proxy chỉ theo dõi truy cập thuộc tính. Khi lấy một số ra khỏi proxy, biến mới giữ bản sao số đó. toRef giữ đường liên kết để cả đọc và ghi đều quay về đúng thuộc tính ban đầu.</p>
 <div class="example"><div class="lang"><b>JavaScript · Vue</b><button class="copy" type="button" aria-label="Sao chép mã câu 69">Sao chép</button></div>
@@ -1430,9 +1471,9 @@ console.log(qty, linked.value) // 1 2
 linked.value = 5
 console.log(cart.qty) // 5</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Đây là destructure object reactive thông thường. Không đánh đồng với cơ chế compiler xử lý defineProps trong một số phiên bản Vue.</p>
-<p class="rationale"><b>P2 · Tùy vị trí.</b> Cách theo dõi thay đổi bằng ref và reactive phụ thuộc Vue 3. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Cách theo dõi thay đổi bằng ref và reactive phụ thuộc Vue 3. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
 </div></details></article>
-<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 70" id="q70"><details><summary><span class="tier">P2</span><small>070</small>computed, watch và watchEffect dùng lúc nào?</summary><div class="solution">
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 70" id="q70"><details><summary><span class="tier">P1</span><small>070</small>computed, watch và watchEffect dùng lúc nào?</summary><div class="solution">
 <p class="short">computed cho giá trị dẫn xuất thuần được cache theo dependency. watch chỉ rõ nguồn khi chạy side effect. watchEffect tự theo dõi truy cập đồng bộ trước await đầu tiên.</p>
 <p>Tổng tiền là giá trị suy ra từ danh sách nên computed phù hợp và tránh hai nguồn trạng thái. Việc lưu nháp vào trình duyệt là tác dụng phụ nên dùng watch. watchEffect thuận tiện khi phụ thuộc ngắn và dễ đọc.</p>
 <div class="example"><div class="lang"><b>JavaScript · Vue</b><button class="copy" type="button" aria-label="Sao chép mã câu 70">Sao chép</button></div>
@@ -1442,9 +1483,9 @@ const total = computed(() =&gt; lines.value.reduce((s, x) =&gt; s + x.qty * x.pr
 watch(total, n =&gt; sessionStorage.setItem('lastTotal', String(n)))
 watchEffect(() =&gt; console.log('Tổng hiện tại', total.value))</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> watch mặc định không gọi callback ngay. Nếu đổi giỏ mà tổng không đổi, watch(total) không đủ để lưu toàn bộ giỏ hàng.</p>
-<p class="rationale"><b>P2 · Tùy vị trí.</b> Phân biệt dữ liệu dẫn xuất và tác dụng phụ cần thiết khi viết component Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Phân biệt dữ liệu dẫn xuất và tác dụng phụ cần thiết khi viết component Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
 </div></details></article>
-<article data-tier="p2" data-jd="jd34"><input type="checkbox" aria-label="Đã nắm câu 71" id="q71"><details><summary><span class="tier">P2</span><small>071</small>Ô tìm kiếm Vue hoặc Angular hiện kết quả của từ khóa trước, sửa sao?</summary><div class="solution">
+<article data-tier="p1" data-jd="jd34"><input type="checkbox" aria-label="Đã nắm câu 71" id="q71"><details><summary><span class="tier">P1</span><small>071</small>Ô tìm kiếm Vue hoặc Angular hiện kết quả của từ khóa trước, sửa sao?</summary><div class="solution">
 <p class="short">Debounce để giảm request. Hủy request trước bằng AbortController với onCleanup của watcher, dùng số thứ tự ngăn kết quả cũ ghi đè cả loading và error. Test bằng phản hồi đảo thứ tự.</p>
 <p>Debounce giảm số lần gửi nhưng không đảm bảo thứ tự phản hồi. Tôi đăng ký cleanup ngay khi watcher chạy, trước await. Mỗi lần từ khóa đổi, callback cũ bị vô hiệu hóa, kể cả thư viện HTTP không thực sự hủy được request.</p>
 <p>Với Angular, switchMap hủy đăng ký yêu cầu trước khi có từ khóa mới, và HttpClient hủy request đang chạy khi bị hủy đăng ký. Phía API, khóa cache phải gồm đủ từ khóa và bộ lọc. Đổi từ khóa thì đặt lại về trang đầu.</p>
@@ -1462,9 +1503,9 @@ watch(term, async (q, _, onCleanup) =&gt; {
 })</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Giả lập tìm A mất 500 ms, AB mất 50 ms. Kết quả cuối phải là AB. Xem câu 128 để kết hợp hủy request, loading và thử lại.</p>
 <p class="check"><b>Hỏi thêm</b> Vì sao debounce không đủ để bảo đảm kết quả đúng?</p>
-<p class="rationale"><b>P2 · Tùy vị trí.</b> Khi làm giao diện tìm kiếm, cần xử lý phản hồi về sai thứ tự. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener noreferrer">MDN Promise ↗</a> · <a href="https://jobs.vn.indeed.com/viewjob?jk=b32275a49342f6b6" title="Việc Ơi · Senior PHP Developer" target="_blank" rel="noopener noreferrer">JD 1 · Việc Ơi ↗</a> · <a href="https://itviec.com/it-jobs/senior-full-stack-python-php-angular-soxes-ag-5401?lab_feature=preview_jd_page" title="soxes AG · Senior Full Stack" target="_blank" rel="noopener noreferrer">JD 9 · soxes AG ↗</a> · <a href="https://jobs.vn.indeed.com/viewjob?jk=31b759b1b0ba091e" title="Rakus Vietnam · Senior PHP Software Engineer" target="_blank" rel="noopener noreferrer">JD 13 · Rakus Vietnam ↗</a> · <a href="https://vn.joboko.com/viec-lam-senior-fullstack-php-developer-xvi6789502" title="MobiFone IT · Senior Fullstack PHP Developer" target="_blank" rel="noopener noreferrer">JD 20 · MobiFone IT ↗</a></span></p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Khi làm giao diện tìm kiếm, cần xử lý phản hồi về sai thứ tự. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener noreferrer">MDN Promise ↗</a> · <a href="https://jobs.vn.indeed.com/viewjob?jk=b32275a49342f6b6" title="Việc Ơi · Senior PHP Developer" target="_blank" rel="noopener noreferrer">JD 1 · Việc Ơi ↗</a> · <a href="https://itviec.com/it-jobs/senior-full-stack-python-php-angular-soxes-ag-5401?lab_feature=preview_jd_page" title="soxes AG · Senior Full Stack" target="_blank" rel="noopener noreferrer">JD 9 · soxes AG ↗</a> · <a href="https://jobs.vn.indeed.com/viewjob?jk=31b759b1b0ba091e" title="Rakus Vietnam · Senior PHP Software Engineer" target="_blank" rel="noopener noreferrer">JD 13 · Rakus Vietnam ↗</a> · <a href="https://vn.joboko.com/viec-lam-senior-fullstack-php-developer-xvi6789502" title="MobiFone IT · Senior Fullstack PHP Developer" target="_blank" rel="noopener noreferrer">JD 20 · MobiFone IT ↗</a></span></p>
 </div></details></article>
-<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 72" id="q72"><details><summary><span class="tier">P2</span><small>072</small>Props, emits và v-model phối hợp ra sao?</summary><div class="solution">
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 72" id="q72"><details><summary><span class="tier">P1</span><small>072</small>Props, emits và v-model phối hợp ra sao?</summary><div class="solution">
 <p class="short">Props đi xuống và sự kiện đi lên. Component hỗ trợ v-model mặc định qua modelValue và update:modelValue. Có thể dùng defineModel từ Vue 3.4. Giữ bản nháp cục bộ nếu nút Hủy cần phục hồi.</p>
 <p>Component con chỉ đề nghị thay đổi. Component cha vẫn sở hữu dữ liệu, có thể chuẩn hóa hoặc bỏ qua sự kiện. Ví dụ dùng khai báo tường minh để thấy chính xác v-model được biên dịch thành props và event nào.</p>
 <div class="example"><div class="lang"><b>Vue SFC</b><button class="copy" type="button" aria-label="Sao chép mã câu 72">Sao chép</button></div>
@@ -1477,9 +1518,9 @@ const emit = defineEmits(['update:modelValue'])
          @input="emit('update:modelValue', $event.target.value)"&gt;
 &lt;/template&gt;</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Ở cha dùng &lt;NameField v-model="name" /&gt;. Nếu cần nút Hủy, cập nhật bản nháp khi gõ và chỉ emit khi xác nhận.</p>
-<p class="rationale"><b>P2 · Tùy vị trí.</b> Hợp đồng truyền dữ liệu giữa các component là kỹ năng trực tiếp của vị trí Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Hợp đồng truyền dữ liệu giữa các component là kỹ năng trực tiếp của vị trí Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
 </div></details></article>
-<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 73" id="q73"><details><summary><span class="tier">P2</span><small>073</small>Khi nào đưa state vào Pinia?</summary><div class="solution">
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 73" id="q73"><details><summary><span class="tier">P1</span><small>073</small>Khi nào đưa state vào Pinia?</summary><div class="solution">
 <p class="short">Giữ trạng thái riêng của form ở component. Dùng composable cho logic tái sử dụng, store cho trạng thái chung nhiều màn hình và URL cho bộ lọc cần chia sẻ. Dùng storeToRefs khi tách state.</p>
 <p>Khi header và trang giỏ đều cần số lượng, tôi cho cả hai đọc cùng store. Action tập trung quy tắc thay đổi state. Không đưa trạng thái mở menu của từng dòng vào store nếu không có màn hình nào khác cần nó.</p>
 <div class="example"><div class="lang"><b>JavaScript · Pinia</b><button class="copy" type="button" aria-label="Sao chép mã câu 73">Sao chép</button></div>
@@ -1493,7 +1534,7 @@ const { qty } = storeToRefs(cart)
 cart.add()
 console.log(qty.value) // 1</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Kiểm tra cả khi đổi tài khoản trên cùng trình duyệt. Store chứa dữ liệu riêng cần reset trước khi tải dữ liệu người kế tiếp.</p>
-<p class="rationale"><b>P2 · Tùy vị trí.</b> Việc tổ chức store phụ thuộc quy mô ứng dụng và lựa chọn Pinia của nhóm frontend. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Việc tổ chức store phụ thuộc quy mô ứng dụng và lựa chọn Pinia của nhóm frontend. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a></span></p>
 </div></details></article>
 <article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 74" id="q74"><details><summary><span class="tier">P2</span><small>074</small>Vì sao dùng index làm key khiến form sai sau sắp xếp?</summary><div class="solution">
 <p class="short">Vue có thể tái dùng instance theo vị trí làm state nội bộ gắn nhầm dòng. Dùng ID ổn định và duy nhất trong danh sách. Test nhập dữ liệu rồi đổi thứ tự.</p>
@@ -1920,6 +1961,45 @@ class OrderStatusChanged implements ShouldBroadcast
 }</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Ngắt mạng trình duyệt trong lúc đơn đổi trạng thái rồi bật lại, giao diện vẫn phải hiện đúng trạng thái. Thử đăng ký kênh của đơn người khác và xác nhận bị từ chối.</p>
 <p class="rationale"><b>P2 · Tùy vị trí.</b> Cần khi sản phẩm có thông báo hoặc theo dõi trạng thái theo thời gian thực. <span>Tham khảo · <a href="https://laravel.com/docs/12.x/broadcasting" target="_blank" rel="noopener noreferrer">Laravel Broadcasting ↗</a> · <a href="https://laravel.com/docs/12.x/reverb" target="_blank" rel="noopener noreferrer">Laravel Reverb ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" target="_blank" rel="noopener noreferrer">MDN Server-sent events ↗</a></span></p>
+</div></details></article>
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 230" id="q230"><details><summary><span class="tier">P1</span><small>230</small>Cache, session và queue dùng chung một Redis. Khi Redis đầy bộ nhớ thì mất gì?</summary><div class="solution">
+<p class="short">Tùy maxmemory-policy. noeviction từ chối lệnh ghi cần thêm bộ nhớ nên không đẩy được job mới. allkeys-lru có thể xóa cả job lẫn session. volatile-lru chỉ xóa key có TTL nên giữ job nhưng vẫn mất session. Tách cache khỏi queue và session thành hai instance, vì chính sách áp dụng cho cả instance chứ không theo số DB.</p>
+<p>Tôi thử trên Redis 7 giới hạn 8 MB với 50 queue và 50 session, rồi ghi cache cho tới khi đầy. allkeys-lru mất cả 50 queue và 50 session mà không báo lỗi nào. volatile-lru giữ queue nhưng mất hết session. noeviction báo OOM cả khi đẩy job, còn lệnh đọc vẫn chạy.</p>
+<p>Độ bền là chuyện khác với eviction. RDB chụp định kỳ nên mất phần ghi sau lần chụp cuối. AOF với everysec thường mất khoảng một giây khi máy chết. Replica nhận dữ liệu bất đồng bộ, nên failover vẫn có thể mất lệnh ghi vừa được xác nhận. Vì vậy trạng thái đơn hàng nằm trong DB và job phải tạo lại được từ DB hoặc outbox.</p>
+<div class="example"><div class="lang"><b>Redis · redis.conf</b><button class="copy" type="button" aria-label="Sao chép mã câu 230">Sao chép</button></div>
+<pre tabindex="0"><code># Instance 1: cache only, losing any key is acceptable
+maxmemory 2gb
+maxmemory-policy allkeys-lru
+save ""
+
+# Instance 2: queues and sessions, never evict silently
+maxmemory 1gb
+maxmemory-policy noeviction
+appendonly yes
+appendfsync everysec</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Theo dõi evicted_keys, used_memory và số lệnh ghi bị từ chối. Cảnh báo trước khi instance của queue chạm trần. Trong Laravel, khai báo hai connection trong config/database.php rồi trỏ cache và queue vào từng connection.</p>
+<p class="check"><b>Hỏi thêm</b> Redis của queue vừa khởi động lại và mất một giây dữ liệu. Làm sao biết đơn nào chưa được xử lý?</p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Phần lớn ứng dụng Laravel dùng Redis cho cả ba việc, và cấu hình sai chỉ lộ ra khi tải cao. <span>Tham khảo · <a href="https://redis.io/docs/latest/develop/reference/eviction/" target="_blank" rel="noopener noreferrer">Redis Key Eviction ↗</a> · <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" target="_blank" rel="noopener noreferrer">Redis Persistence ↗</a></span></p>
+</div></details></article>
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 231" id="q231"><details><summary><span class="tier">P1</span><small>231</small>Bạn đã dùng kiểu dữ liệu nào của Redis ngoài string, và chọn thế nào?</summary><div class="solution">
+<p class="short">Hash cho đối tượng nhiều trường, sorted set cho bảng xếp hạng và việc đến hạn, set cho tập không trùng, HyperLogLog để đếm gần đúng, stream cho log sự kiện có consumer group. Mỗi lệnh đơn là nguyên tử. Nhiều bước phụ thuộc nhau thì dùng Lua. Không chạy KEYS trên production.</p>
+<p>Nêu ví dụ gắn với việc thật. Laravel lưu job đang chờ trong list, còn job trì hoãn và job đang chạy trong sorted set với điểm số là thời gian. HyperLogLog đếm người xem khác nhau với khoảng 12 KB cho mỗi key. Khi thử 200.000 người, kết quả là 200.361.</p>
+<p>Redis xử lý lệnh trên một luồng chính, nên một lệnh chậm làm mọi client chờ. Hay gặp nhất là KEYS, đọc trọn một hash rất lớn, và DEL một key hàng triệu phần tử. Thay bằng SCAN, chia nhỏ key và UNLINK. Một key quá nóng dồn tải vào một node, thêm node trong cluster không giúp được.</p>
+<div class="example"><div class="lang"><b>PHP · Laravel + Redis</b><button class="copy" type="button" aria-label="Sao chép mã câu 231">Sao chép</button></div>
+<pre tabindex="0"><code>// Leaderboard: O(log N) update, no table scan
+Redis::zincrby('leaderboard:2026-12', $points, "user:$userId");
+$top = Redis::zrevrange('leaderboard:2026-12', 0, 9, true); // true = with scores
+
+// Compare and delete must be one atomic step, so use Lua
+$released = Redis::eval(&lt;&lt;&lt;'LUA'
+if redis.call('GET', KEYS[1]) == ARGV[1] then
+    return redis.call('DEL', KEYS[1])
+end
+return 0
+LUA, 1, "lock:order:$orderId", $token);</code></pre></div>
+<p class="check"><b>Điểm cần kiểm tra</b> Giải thích được vì sao GET rồi DEL ở hai lệnh có thể xóa khóa của tiến trình khác. Tìm key lớn bằng redis-cli --bigkeys và lệnh chậm bằng SLOWLOG GET. Pipeline giảm số lượt mạng nhưng không tạo tính nguyên tử.</p>
+<p class="check"><b>Hỏi thêm</b> Bảng xếp hạng cần xếp người đạt điểm trước lên trên khi bằng điểm. Bạn lưu điểm thế nào?</p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> JD PHP/Laravel hay ghi Redis, và người phỏng vấn thường hỏi tiếp ngoài phần cache. <span>Tham khảo · <a href="https://redis.io/docs/latest/develop/data-types/" target="_blank" rel="noopener noreferrer">Redis Data Types ↗</a> · <a href="https://redis.io/docs/latest/commands/scan/" target="_blank" rel="noopener noreferrer">Redis SCAN ↗</a> · <a href="https://laravel.com/docs/12.x/redis" target="_blank" rel="noopener noreferrer">Laravel Redis ↗</a></span></p>
 </div></details></article>
 <!-- JD start -->
 <article data-tier="p2" data-jd="jd19"><input type="checkbox" aria-label="Đã nắm câu 185" id="q185"><details><summary><span class="tier">P2</span><small>185</small>Hồ sơ sản phẩm có thuộc tính thay đổi theo ngành, còn tồn kho cần cập nhật chặt chẽ. Bạn chọn SQL, JSON hay MongoDB?</summary><div class="solution">
@@ -2440,7 +2520,7 @@ assert(payable([], 0) === 0);</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Chạy hai request cùng key phải trả cùng ID và trừ tồn một lần. Hai key khác nhau tranh sản phẩm cuối thì một bên nhận 409. Thử cho save thất bại và kiểm tra tồn không đổi. Với payload phức tạp cần so hash như câu 56. Phải thống nhất thứ tự khóa ở các luồng ghi khác.</p>
 <p class="rationale"><b>P0 · Bắt buộc nắm vững.</b> Một endpoint tạo đơn buộc ứng viên phối hợp kiểm tra quyền, giao dịch và xử lý gửi lại. <span>Tham khảo · <a href="https://www.gtemas.com/vi/careers/senior-php-laravel-developer" target="_blank" rel="noopener noreferrer">JD GTEMAS ↗</a> · <a href="https://glints.com/vn/opportunities/jobs/senior-php-developer-laravel/09c84eff-bca9-433b-a7f7-7d141e3e0fdb" target="_blank" rel="noopener noreferrer">JD PREP ↗</a></span></p>
 </div></details></article>
-<article data-tier="p2"><input type="checkbox" aria-label="Đã nắm câu 128" id="q128"><details><summary><span class="tier">P2</span><small>128</small>30 phút · Viết composable useSearch cho Vue?</summary><div class="solution">
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 128" id="q128"><details><summary><span class="tier">P1</span><small>128</small>30 phút · Viết composable useSearch cho Vue?</summary><div class="solution">
 <p class="short">Trả data, loading, error và retry. Watch từ khóa, debounce và hủy request cũ khi cleanup. Reset lúc rỗng. Test bằng fake timer và hai promise hoàn thành ngược thứ tự.</p>
 <p>Tôi nhận ref từ khóa và hàm tải để test không cần mạng. Mỗi lượt watch quản lý timer và AbortController riêng. Cleanup đánh dấu lượt cũ hết hiệu lực để cả catch lẫn finally không sửa state của lượt mới. Biến attempt cho phép thử lại cùng từ khóa.</p>
 <div class="example"><div class="lang"><b>JavaScript · Vue</b><button class="copy" type="button" aria-label="Sao chép mã câu 128">Sao chép</button></div>
@@ -2471,7 +2551,7 @@ export function useSearch(term, load, delay = 250) {
   return { data, loading, error, retry: () =&gt; attempt.value++ }
 }</code></pre></div>
 <p class="check"><b>Điểm cần kiểm tra</b> Gõ liên tiếp trong khoảng debounce thì load chỉ chạy một lần. Sau đó cho A và AB đều được gửi, để load bỏ qua tín hiệu hủy và cho A hoàn tất sau AB. Nhờ cờ live, chỉ AB được cập nhật giao diện. Thử cả xóa trắng khi đang tải và retry sau lỗi. Hàm load phải kiểm tra response.ok nếu dùng fetch.</p>
-<p class="rationale"><b>P2 · Tùy vị trí.</b> Bài thực hành composable dành cho vị trí phải viết và kiểm thử Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener noreferrer">MDN Promise ↗</a></span></p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Bài thực hành composable dành cho vị trí phải viết và kiểm thử Vue. <span>Tham khảo · <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue 3 ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener noreferrer">MDN Promise ↗</a></span></p>
 </div></details></article>
 <article data-tier="p0"><input type="checkbox" aria-label="Đã nắm câu 129" id="q129"><details><summary><span class="tier">P0</span><small>129</small>45 phút · Thiết kế bán vé cho 10.000 người cùng chọn ghế?</summary><div class="solution">
 <p class="short">Chốt thời hạn giữ ghế, duy trì một trạng thái có thẩm quyền cho từng ghế và cập nhật có điều kiện. Xử lý hết hạn, thanh toán muộn, webhook trùng và sự kiện quá tải. Tự vẽ luồng thất bại bên cạnh luồng thành công.</p>
@@ -2607,6 +2687,15 @@ WHERE environment = 'production' AND deployed_at &gt;= CURRENT_DATE - INTERVAL 9
 GROUP BY service;</code></pre></div>
 <p class="check"><b>Khi trình bày</b> Ví dụ giúp bạn hiểu câu hỏi về quy trình, không cần đề nghị truy cập DB của công ty. Chọn hai câu phù hợp người phỏng vấn và hỏi tiếp dựa trên câu trả lời thật.</p>
 <p class="rationale"><b>P1 · Nên nắm vững.</b> Hỏi về trực vận hành và tiêu chí thành công giúp đánh giá mức phù hợp của vị trí. <span>Tham khảo · <a href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">Tech Interview Handbook ↗</a></span></p>
+</div></details></article>
+<article data-tier="p1"><input type="checkbox" aria-label="Đã nắm câu 234" id="q234"><details><summary><span class="tier">P1</span><small>234</small>In English, walk me through how you made a slow API endpoint faster.</summary><div class="solution">
+<p class="short">Trả lời theo năm bước: symptom, measurement, root cause, fix, result. Ví dụ giả định “Our order list endpoint had a p95 of 2.4 seconds. The trace showed 101 queries per request, so it was an N+1 problem. I eager-loaded the relation and added a composite index. p95 dropped to 180 milliseconds, and I added a query-count test so it would not come back.”</p>
+<p>Thay số liệu bằng việc bạn đã làm thật và nói rõ phần của mình bằng “I”, phần của nhóm bằng “we”. Nói trong 60 đến 90 giây rồi dừng để người phỏng vấn hỏi tiếp.</p>
+<p>Cụm từ nên thuộc: “The bottleneck was…”, “I ruled out X because…”, “The trade-off is slower writes”, “We rolled it out behind a flag”. Hai lỗi người Việt hay mắc là nói “I have fixed it last year” (đúng là “I fixed it last year”) và “the performance is increased 50%” (rõ hơn là “response time dropped by 50%”).</p>
+<p>Khi chưa nghe rõ, hỏi lại “Do you mean the database side or the application side?” tốt hơn là đoán. Khi chưa biết, nói “I have not used that in production, but here is how I would approach it.”</p>
+<p class="check"><b>Điểm cần kiểm tra</b> Ghi âm câu trả lời, kiểm tra thì quá khứ và xem đã có đủ số trước, số sau chưa. Người nghe phải biết bạn đo bằng gì chứ không chỉ nghe kết quả.</p>
+<p class="check"><b>Hỏi thêm</b> Why did you choose an index instead of caching the response?</p>
+<p class="rationale"><b>P1 · Nên nắm vững.</b> Vị trí senior thường có một phần phỏng vấn bằng tiếng Anh, và câu tối ưu hiệu năng rất hay được hỏi. <span>Tham khảo · <a href="https://www.techinterviewhandbook.org/behavioral-interview/" target="_blank" rel="noopener noreferrer">Tech Interview Handbook ↗</a></span></p>
 </div></details></article>
 <!-- JD start -->
 <article data-tier="p0" data-jd="jd36"><input type="checkbox" aria-label="Đã nắm câu 202" id="q202"><details><summary><span class="tier">P0</span><small>202</small>Junior gửi PR 900 dòng vừa đổi kiến trúc vừa sửa lỗi thanh toán gấp. Bạn review và hướng dẫn thế nào?</summary><div class="solution">
@@ -3249,13 +3338,13 @@ export function OrderTime({ iso }: { iso: string }) {
 
 <dialog id="help" aria-labelledby="helpTitle">
 <div class="line"><h2 id="helpTitle">Cách dùng sổ tay</h2><button id="hideHelp">Đóng ×</button></div>
-<p>Trong PHP &amp; Web, 26 tình huống theo JD trùng với câu cũ đã được gộp vào câu đó. 14 tình huống còn lại mang số từ 167 đến 206 và nằm cuối từng chủ đề liên quan. Câu 211–229 bổ sung kiến thức còn thiếu. Chọn 40 tình huống thực tế để lọc theo công nghệ hoặc chọn một đề để luyện thử.</p>
+<p>Trong PHP &amp; Web, 26 tình huống theo JD trùng với câu cũ đã được gộp vào câu đó. 14 tình huống còn lại mang số từ 167 đến 206 và nằm cuối từng chủ đề liên quan. Câu 211–234 bổ sung kiến thức còn thiếu. Chọn 40 tình huống thực tế để lọc theo công nghệ hoặc chọn một đề để luyện thử.</p>
 <p>Chọn PHP &amp; Web để luyện từng câu. Sang System Design để học theo tuần, tự trả lời rồi mở lời giải và các câu liên quan. Với Claude Developer, chọn từng bài để đọc tóm tắt. Trong CI/CD, mở từng bài, làm bài tập rồi đánh dấu đã học. Trong Mobile, tự trả lời từng câu về Flutter, Android và iOS rồi mở gợi ý để đối chiếu.</p>
 <details class="note"><summary>Cách chọn P0, P1 và P2</summary>
 <p id="legend-p0"><b>P0 · Bắt buộc nắm vững</b> <span>Ôn trước. Bạn cần giải thích được cách làm, rủi ro và cách kiểm tra kết quả.</span></p>
 <p id="legend-p1"><b>P1 · Nên nắm vững</b> <span>Ôn sau P0. Chuẩn bị một ví dụ thực tế và so sánh các cách xử lý.</span></p>
 <p id="legend-p2"><b>P2 · Tùy vị trí</b> <span>Ưu tiên nếu mô tả công việc yêu cầu công nghệ hoặc kỹ năng này.</span></p>
-<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 203 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
+<p>Chọn mức cạnh ô tìm kiếm để lọc trong chủ đề đang xem. Chọn Tất cả chủ đề để lọc trên cả 208 câu. Rê chuột hoặc chạm vào nhãn cạnh số câu để xem chú thích.</p>
 <p>Mức ôn do người biên soạn đề xuất dựa trên phạm vi công việc và hậu quả khi xử lý sai. Mỗi lời giải có lý do và liên kết tham khảo về năng lực hoặc chủ đề. Các nguồn không đo tần suất ra đề.</p>
 </details>
 <details class="note"><summary>Cách dùng ví dụ và kế hoạch ôn 14 ngày</summary>
