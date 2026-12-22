@@ -700,11 +700,11 @@ const quizData = {
   ],
   "q83": [
     "Trong Laravel, dùng Queue::fake() chứng minh được điều gì và có thể che khuất rủi ro nào nếu không bổ sung kiểm thử khác?",
-    "Xác nhận ý định dispatch job và payload truyền vào, nhưng dễ bỏ sót lỗi serialize, retry và afterCommit khi test bọc transaction",
+    "Xác nhận ý định dispatch job và payload truyền vào, nhưng dễ bỏ sót lỗi serialize, retry và job vẫn được ghi nhận khi transaction rollback",
     "Chứng minh job đã thực thi thành công trên worker thật kèm cấu hình backoff, nhưng không kiểm tra được tên queue đã đẩy",
     "Đảm bảo payload job luôn tương thích khi chạy song song hai phiên bản code, chỉ thiếu kiểm tra quyền truy cập của người dùng",
     "Xác nhận transaction DB bên ngoài đã commit hoàn toàn trước khi worker nhận job, nhưng không đo được thời gian thực thi",
-    "Queue::fake() chặn job trước khi tuần tự hóa và đẩy ra broker nên chỉ kiểm chứng được việc gọi dispatch. Logic handle, retry, serialization và hook afterCommit cần test riêng và chạy qua worker thật không bị transaction che mất."
+    "Queue::fake() chặn job trước khi tuần tự hóa và đẩy ra broker nên chỉ kiểm chứng được việc gọi dispatch. Bản fake cũng bỏ qua afterCommit nên vẫn báo đã đẩy job khi transaction rollback. Logic handle, retry và serialization cần test riêng, thêm một bài chạy qua worker thật."
   ],
   "q84": [
     "Khi bộ test trên CI thỉnh thoảng thất bại ngẫu nhiên lúc chạy song song, biện pháp xử lý gốc rễ nào là phù hợp nhất?",
@@ -2425,7 +2425,7 @@ const quizData = {
     "Cookie lớn hơn 4 KB sẽ làm unserialize trả về false",
     "Dữ liệu mất kiểu số nguyên sau khi giải mã",
     "Trình duyệt chặn cookie chứa dấu ngoặc nhọn",
-    "unserialize có thể tạo đối tượng của bất kỳ lớp nào đã nạp. Chuỗi gadget từ thư viện có sẵn có thể ghi file hoặc chạy lệnh. Dùng JSON, hoặc ký dữ liệu và đặt allowed_classes."
+    "unserialize có thể tạo đối tượng của bất kỳ lớp nào đã nạp hoặc autoload được. Chuỗi gadget từ thư viện có sẵn có thể ghi file hoặc chạy lệnh. Dùng JSON, hoặc ký dữ liệu và đặt allowed_classes."
   ],
   "q216": [
     "API nhận URL ảnh, kiểm tra host không phải \"localhost\" rồi tải bằng HTTP client có bật tự chuyển hướng. Lỗ hổng nào còn lại?",
