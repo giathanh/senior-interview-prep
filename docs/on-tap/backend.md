@@ -4,6 +4,8 @@ Tài liệu cho vị trí Senior PHP và Vue thiên về backend. Đọc theo th
 
 **Cách học một mục:** đọc phần giải thích, tự viết lại ví dụ mà không nhìn, rồi trả lời thành tiếng các câu ở dòng **Luyện** trước khi mở lời giải. Các số ở dòng đó dẫn tới bộ câu hỏi có sẵn.
 
+**Đào sâu theo chương:** [1. PHP: ngôn ngữ và cách chạy bên trong](01-php.md) · [2. OOP, design pattern và kiến trúc mã](02-kien-truc-ma.md) · [3. Laravel chuyên sâu, kèm đối chiếu CakePHP](03-laravel.md) · [4. MySQL và cơ sở dữ liệu](04-mysql.md) · [5. Mạng, HTTP và thiết kế API](05-api-http.md) · [6. Bảo mật ứng dụng](06-bao-mat.md) · [7. Redis, hàng đợi và hệ phân tán](07-redis-queue-phan-tan.md) · [8. Kiểm thử và chất lượng mã backend](08-kiem-thu.md) · [9. Node.js và NestJS cho backend](09-nodejs.md). Xem [mục lục và thứ tự ưu tiên](README.md).
+
 | Chặng | Mục | Học xong bạn làm được |
 |---|---|---|
 | [1. Cơ bản](#chặng-1-cơ-bản) | 1–6 | Viết PHP và SQL đúng, giải thích được một request đi qua những đâu |
