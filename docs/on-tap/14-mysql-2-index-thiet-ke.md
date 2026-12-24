@@ -1,6 +1,6 @@
-# MySQL và cơ sở dữ liệu
+# MySQL 2: Index, thiết kế và NoSQL
 
-[Mục lục](README.md) · Trước: [Laravel chuyên sâu, kèm đối chiếu CakePHP](03-laravel.md) · Tiếp: [Mạng, HTTP và thiết kế API](05-api-http.md)
+[Mục lục](README.md) · Trước: [MySQL 1: SQL thực hành](13-mysql-1-sql.md) · Tiếp: [MySQL 3: Giao dịch và khóa, thực hành hai phiên](15-mysql-3-giao-dich.md)
 
 Bổ sung cho [backend, mục 6, 11, 12 và 15](backend.md#11-index-và-explain). Với vị trí backend, đây là chương nên dành nhiều thời gian nhất.
 
@@ -219,4 +219,4 @@ Luôn ghi rõ `ALTER TABLE ... , ALGORITHM=INSTANT` để MySQL **báo lỗi** t
 
 ---
 
-[Mục lục](README.md) · Trước: [Laravel chuyên sâu, kèm đối chiếu CakePHP](03-laravel.md) · Tiếp: [Mạng, HTTP và thiết kế API](05-api-http.md)
+[Mục lục](README.md) · Trước: [MySQL 1: SQL thực hành](13-mysql-1-sql.md) · Tiếp: [MySQL 3: Giao dịch và khóa, thực hành hai phiên](15-mysql-3-giao-dich.md)

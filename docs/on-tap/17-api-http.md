@@ -1,6 +1,6 @@
 # Mạng, HTTP và thiết kế API
 
-[Mục lục](README.md) · Trước: [MySQL và cơ sở dữ liệu](04-mysql.md) · Tiếp: [Bảo mật ứng dụng](06-bao-mat.md)
+[Mục lục](README.md) · Trước: [MySQL 4: Vận hành, sự cố và các tình huống](16-mysql-4-van-hanh.md) · Tiếp: [Bảo mật ứng dụng](18-bao-mat.md)
 
 Bổ sung cho [backend, mục 5](backend.md#5-một-request-đi-qua-những-đâu).
 
@@ -168,4 +168,4 @@ Khóa theo người dùng hoặc API key, thêm IP cho endpoint chưa đăng nh�
 
 ---
 
-[Mục lục](README.md) · Trước: [MySQL và cơ sở dữ liệu](04-mysql.md) · Tiếp: [Bảo mật ứng dụng](06-bao-mat.md)
+[Mục lục](README.md) · Trước: [MySQL 4: Vận hành, sự cố và các tình huống](16-mysql-4-van-hanh.md) · Tiếp: [Bảo mật ứng dụng](18-bao-mat.md)

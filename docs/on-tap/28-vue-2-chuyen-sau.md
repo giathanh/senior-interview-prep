@@ -1,6 +1,6 @@
-# Vue 3 chuyên sâu
+# Vue, phần 2: Chuyên sâu
 
-[Mục lục](README.md) · Trước: [TypeScript cho senior](12-typescript.md) · Tiếp: [Trình duyệt, hiệu năng và bảo mật frontend](14-trinh-duyet-hieu-nang.md)
+[Mục lục](README.md) · Trước: [Vue, phần 1: Component từ đầu](27-vue-1-component.md) · Tiếp: [Vue, phần 3: Form, bảng và màn hình thật](29-vue-3-form-bang.md)
 
 Bổ sung cho [frontend, mục 6, 9–11 và 14](frontend.md#14-reactivity-hoạt-động-thế-nào). Ví dụ theo Vue 3.5.
 
@@ -304,4 +304,4 @@ Cả hai dùng chung lõi reactivity. Composition API gom mã theo **mối quan 
 
 ---
 
-[Mục lục](README.md) · Trước: [TypeScript cho senior](12-typescript.md) · Tiếp: [Trình duyệt, hiệu năng và bảo mật frontend](14-trinh-duyet-hieu-nang.md)
+[Mục lục](README.md) · Trước: [Vue, phần 1: Component từ đầu](27-vue-1-component.md) · Tiếp: [Vue, phần 3: Form, bảng và màn hình thật](29-vue-3-form-bang.md)

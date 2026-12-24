@@ -1,6 +1,6 @@
 # Kiến trúc, công cụ và kiểm thử frontend
 
-[Mục lục](README.md) · Trước: [Trình duyệt, hiệu năng và bảo mật frontend](14-trinh-duyet-hieu-nang.md)
+[Mục lục](README.md) · Trước: [Trình duyệt, hiệu năng và bảo mật frontend](31-trinh-duyet-hieu-nang.md)
 
 Bổ sung cho [frontend, mục 13 và 17–19](frontend.md#17-kiến-trúc-frontend).
 
@@ -201,4 +201,4 @@ console.log(['Đà', 'Dung', 'An'].sort(new Intl.Collator('vi').compare)); // [ 
 
 ---
 
-[Mục lục](README.md) · Trước: [Trình duyệt, hiệu năng và bảo mật frontend](14-trinh-duyet-hieu-nang.md)
+[Mục lục](README.md) · Trước: [Trình duyệt, hiệu năng và bảo mật frontend](31-trinh-duyet-hieu-nang.md)

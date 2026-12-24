@@ -1,6 +1,6 @@
-# JavaScript chuyên sâu
+# JavaScript 2: Chuyên sâu
 
-[Mục lục](README.md) · Trước: [HTML, CSS và khả năng tiếp cận](10-html-css.md) · Tiếp: [TypeScript cho senior](12-typescript.md)
+[Mục lục](README.md) · Trước: [JavaScript 1: Nền tảng](23-js-1-nen-tang.md) · Tiếp: [JavaScript 3: Bất đồng bộ và bài viết tay](25-js-3-bai-luyen.md)
 
 Bổ sung cho [frontend, mục 3–5 và 7](frontend.md#3-javascript-giá-trị-scope-và-closure).
 
@@ -283,4 +283,4 @@ Các bài khác nên tự viết: deep clone, deep equal, flatten, curry, `Promi
 
 ---
 
-[Mục lục](README.md) · Trước: [HTML, CSS và khả năng tiếp cận](10-html-css.md) · Tiếp: [TypeScript cho senior](12-typescript.md)
+[Mục lục](README.md) · Trước: [JavaScript 1: Nền tảng](23-js-1-nen-tang.md) · Tiếp: [JavaScript 3: Bất đồng bộ và bài viết tay](25-js-3-bai-luyen.md)

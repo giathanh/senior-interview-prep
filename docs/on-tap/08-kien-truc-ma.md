@@ -1,6 +1,6 @@
 # OOP, design pattern và kiến trúc mã
 
-[Mục lục](README.md) · Trước: [PHP: ngôn ngữ và cách chạy bên trong](01-php.md) · Tiếp: [Laravel chuyên sâu, kèm đối chiếu CakePHP](03-laravel.md)
+[Mục lục](README.md) · Trước: [PHP 7: Bài luyện và câu hỏi phỏng vấn](07-php-7-bai-luyen.md) · Tiếp: [Laravel 1: Route, controller, validation, phân quyền](09-laravel-1-http.md)
 
 Senior được đánh giá ở việc chọn mức cấu trúc **vừa đủ**. Mỗi mẫu dưới đây đều kèm lúc không nên dùng.
 
@@ -167,4 +167,4 @@ Ngay cả khi không dùng event sourcing, **sổ cái append-only** vẫn là c
 
 ---
 
-[Mục lục](README.md) · Trước: [PHP: ngôn ngữ và cách chạy bên trong](01-php.md) · Tiếp: [Laravel chuyên sâu, kèm đối chiếu CakePHP](03-laravel.md)
+[Mục lục](README.md) · Trước: [PHP 7: Bài luyện và câu hỏi phỏng vấn](07-php-7-bai-luyen.md) · Tiếp: [Laravel 1: Route, controller, validation, phân quyền](09-laravel-1-http.md)

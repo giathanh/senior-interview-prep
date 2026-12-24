@@ -1,6 +1,6 @@
 # Kiểm thử và chất lượng mã backend
 
-[Mục lục](README.md) · Trước: [Redis, hàng đợi và hệ phân tán](07-redis-queue-phan-tan.md) · Tiếp: [Node.js và NestJS cho backend](09-nodejs.md)
+[Mục lục](README.md) · Trước: [Redis, hàng đợi và hệ phân tán](19-redis-queue-phan-tan.md) · Tiếp: [Node.js và NestJS cho backend](21-nodejs.md)
 
 Bổ sung cho [backend, mục 14](backend.md#14-kiểm-thử).
 
@@ -169,4 +169,4 @@ Thứ tự đọc: mục đích → tính đúng và trường hợp biên → a
 
 ---
 
-[Mục lục](README.md) · Trước: [Redis, hàng đợi và hệ phân tán](07-redis-queue-phan-tan.md) · Tiếp: [Node.js và NestJS cho backend](09-nodejs.md)
+[Mục lục](README.md) · Trước: [Redis, hàng đợi và hệ phân tán](19-redis-queue-phan-tan.md) · Tiếp: [Node.js và NestJS cho backend](21-nodejs.md)

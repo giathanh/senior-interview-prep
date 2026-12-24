@@ -1,6 +1,6 @@
 # HTML, CSS và khả năng tiếp cận
 
-[Mục lục](README.md) · Trước: [Node.js và NestJS cho backend](09-nodejs.md) · Tiếp: [JavaScript chuyên sâu](11-javascript.md)
+[Mục lục](README.md) · Trước: [Node.js và NestJS cho backend](21-nodejs.md) · Tiếp: [JavaScript 1: Nền tảng](23-js-1-nen-tang.md)
 
 Bổ sung cho [frontend, mục 1–2](frontend.md#1-html-ngữ-nghĩa-và-khả-năng-tiếp-cận).
 
@@ -162,4 +162,4 @@ Bốn nguyên tắc WCAG: nhận biết được, thao tác được, hiểu đ�
 
 ---
 
-[Mục lục](README.md) · Trước: [Node.js và NestJS cho backend](09-nodejs.md) · Tiếp: [JavaScript chuyên sâu](11-javascript.md)
+[Mục lục](README.md) · Trước: [Node.js và NestJS cho backend](21-nodejs.md) · Tiếp: [JavaScript 1: Nền tảng](23-js-1-nen-tang.md)

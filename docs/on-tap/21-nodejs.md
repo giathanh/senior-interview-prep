@@ -1,8 +1,8 @@
 # Node.js và NestJS cho backend
 
-[Mục lục](README.md) · Trước: [Kiểm thử và chất lượng mã backend](08-kiem-thu.md) · Tiếp: [HTML, CSS và khả năng tiếp cận](10-html-css.md)
+[Mục lục](README.md) · Trước: [Kiểm thử và chất lượng mã backend](20-kiem-thu.md) · Tiếp: [HTML, CSS và khả năng tiếp cận](22-html-css.md)
 
-Vị trí thiên về PHP nên chương này tập trung vào khác biệt mô hình và lỗi production. Phần ngôn ngữ xem [JavaScript](11-javascript.md) và [TypeScript](12-typescript.md).
+Vị trí thiên về PHP nên chương này tập trung vào khác biệt mô hình và lỗi production. Phần ngôn ngữ xem [JavaScript](24-js-2-chuyen-sau.md) và [TypeScript](26-typescript.md).
 
 ## 1. Khác PHP ở đâu
 
@@ -153,4 +153,4 @@ Thứ tự: **middleware → guard → interceptor (trước) → pipe → handl
 
 ---
 
-[Mục lục](README.md) · Trước: [Kiểm thử và chất lượng mã backend](08-kiem-thu.md) · Tiếp: [HTML, CSS và khả năng tiếp cận](10-html-css.md)
+[Mục lục](README.md) · Trước: [Kiểm thử và chất lượng mã backend](20-kiem-thu.md) · Tiếp: [HTML, CSS và khả năng tiếp cận](22-html-css.md)

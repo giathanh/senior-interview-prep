@@ -1,6 +1,6 @@
 # Redis, hàng đợi và hệ phân tán
 
-[Mục lục](README.md) · Trước: [Bảo mật ứng dụng](06-bao-mat.md) · Tiếp: [Kiểm thử và chất lượng mã backend](08-kiem-thu.md)
+[Mục lục](README.md) · Trước: [Bảo mật ứng dụng](18-bao-mat.md) · Tiếp: [Kiểm thử và chất lượng mã backend](20-kiem-thu.md)
 
 Bổ sung cho [backend, mục 16–20](backend.md#17-queue-retry-và-outbox).
 
@@ -215,4 +215,4 @@ var_dump($ok); // true
 
 ---
 
-[Mục lục](README.md) · Trước: [Bảo mật ứng dụng](06-bao-mat.md) · Tiếp: [Kiểm thử và chất lượng mã backend](08-kiem-thu.md)
+[Mục lục](README.md) · Trước: [Bảo mật ứng dụng](18-bao-mat.md) · Tiếp: [Kiểm thử và chất lượng mã backend](20-kiem-thu.md)

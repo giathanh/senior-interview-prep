@@ -1,6 +1,6 @@
-# PHP: ngôn ngữ và cách chạy bên trong
+# PHP 6: Bên trong PHP và production
 
-[Mục lục](README.md) · Tiếp: [OOP, design pattern và kiến trúc mã](02-kien-truc-ma.md)
+[Mục lục](README.md) · Trước: [PHP 5: Các phiên bản 7.4 đến 8.6 và nâng cấp](05-php-5-phien-ban.md) · Tiếp: [PHP 7: Bài luyện và câu hỏi phỏng vấn](07-php-7-bai-luyen.md)
 
 Chương này đi sâu hơn [bản tổng quan backend, mục 1–7](backend.md#1-kiểu-dữ-liệu-và-so-sánh-trong-php). Mục tiêu là giải thích được **vì sao** PHP hành xử như vậy, không chỉ nhớ kết quả.
 
@@ -240,4 +240,4 @@ echo (new DateTimeImmutable('2026-01-31'))->modify('+1 month')->format('Y-m-d'),
 
 ---
 
-[Mục lục](README.md) · Tiếp: [OOP, design pattern và kiến trúc mã](02-kien-truc-ma.md)
+[Mục lục](README.md) · Trước: [PHP 5: Các phiên bản 7.4 đến 8.6 và nâng cấp](05-php-5-phien-ban.md) · Tiếp: [PHP 7: Bài luyện và câu hỏi phỏng vấn](07-php-7-bai-luyen.md)

@@ -1,6 +1,6 @@
-# Laravel chuyên sâu, kèm đối chiếu CakePHP
+# Laravel 4: Chuyên sâu, kèm CakePHP
 
-[Mục lục](README.md) · Trước: [OOP, design pattern và kiến trúc mã](02-kien-truc-ma.md) · Tiếp: [MySQL và cơ sở dữ liệu](04-mysql.md)
+[Mục lục](README.md) · Trước: [Laravel 3: Queue, sự kiện, cache, test và triển khai](11-laravel-3-queue-van-hanh.md) · Tiếp: [MySQL 1: SQL thực hành](13-mysql-1-sql.md)
 
 Bổ sung cho [backend, mục 9–10](backend.md#9-laravel-vòng-đời-request-và-container). Ví dụ theo Laravel 13, phần lớn đúng từ Laravel 11.
 
@@ -234,4 +234,4 @@ Lỗi hay gặp: `patchEntity()` **không** lưu, phải gọi `save()` và ki�
 
 ---
 
-[Mục lục](README.md) · Trước: [OOP, design pattern và kiến trúc mã](02-kien-truc-ma.md) · Tiếp: [MySQL và cơ sở dữ liệu](04-mysql.md)
+[Mục lục](README.md) · Trước: [Laravel 3: Queue, sự kiện, cache, test và triển khai](11-laravel-3-queue-van-hanh.md) · Tiếp: [MySQL 1: SQL thực hành](13-mysql-1-sql.md)

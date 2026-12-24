@@ -1,6 +1,6 @@
 # TypeScript cho senior
 
-[Mục lục](README.md) · Trước: [JavaScript chuyên sâu](11-javascript.md) · Tiếp: [Vue 3 chuyên sâu](13-vue.md)
+[Mục lục](README.md) · Trước: [JavaScript 3: Bất đồng bộ và bài viết tay](25-js-3-bai-luyen.md) · Tiếp: [Vue, phần 1: Component từ đầu](27-vue-1-component.md)
 
 Bổ sung cho [frontend, mục 8](frontend.md#8-typescript-trong-thực-tế). Dùng chung cho Vue và Node.js.
 
@@ -212,4 +212,4 @@ Component generic dùng `<script setup lang="ts" generic="T extends { id: number
 
 ---
 
-[Mục lục](README.md) · Trước: [JavaScript chuyên sâu](11-javascript.md) · Tiếp: [Vue 3 chuyên sâu](13-vue.md)
+[Mục lục](README.md) · Trước: [JavaScript 3: Bất đồng bộ và bài viết tay](25-js-3-bai-luyen.md) · Tiếp: [Vue, phần 1: Component từ đầu](27-vue-1-component.md)

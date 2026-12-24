@@ -1,6 +1,6 @@
 # Bảo mật ứng dụng
 
-[Mục lục](README.md) · Trước: [Mạng, HTTP và thiết kế API](05-api-http.md) · Tiếp: [Redis, hàng đợi và hệ phân tán](07-redis-queue-phan-tan.md)
+[Mục lục](README.md) · Trước: [Mạng, HTTP và thiết kế API](17-api-http.md) · Tiếp: [Redis, hàng đợi và hệ phân tán](19-redis-queue-phan-tan.md)
 
 Bổ sung cho [backend, mục 13](backend.md#13-xác-thực-phân-quyền-và-bảo-mật-api). Ở mức senior, câu trả lời cần có: kẻ tấn công làm gì, chặn ở tầng nào, và làm sao biết khi bị tấn công.
 
@@ -159,4 +159,4 @@ Thu thập tối thiểu, ghi rõ mục đích, đặt hạn lưu, che trong log
 
 ---
 
-[Mục lục](README.md) · Trước: [Mạng, HTTP và thiết kế API](05-api-http.md) · Tiếp: [Redis, hàng đợi và hệ phân tán](07-redis-queue-phan-tan.md)
+[Mục lục](README.md) · Trước: [Mạng, HTTP và thiết kế API](17-api-http.md) · Tiếp: [Redis, hàng đợi và hệ phân tán](19-redis-queue-phan-tan.md)

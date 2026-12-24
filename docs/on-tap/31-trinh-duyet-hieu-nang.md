@@ -1,6 +1,6 @@
 # Trình duyệt, hiệu năng và bảo mật frontend
 
-[Mục lục](README.md) · Trước: [Vue 3 chuyên sâu](13-vue.md) · Tiếp: [Kiến trúc, công cụ và kiểm thử frontend](15-kien-truc-frontend.md)
+[Mục lục](README.md) · Trước: [Vue, phần 4: Test, Nuxt và nâng cấp dự án cũ](30-vue-4-test-nuxt.md) · Tiếp: [Kiến trúc, công cụ và kiểm thử frontend](32-kien-truc-frontend.md)
 
 Bổ sung cho [frontend, mục 12, 15 và 16](frontend.md#15-hiệu-năng).
 
@@ -175,4 +175,4 @@ Với nhiều tab, refresh token xoay vòng có thể bị hai tab dùng cùng l
 
 ---
 
-[Mục lục](README.md) · Trước: [Vue 3 chuyên sâu](13-vue.md) · Tiếp: [Kiến trúc, công cụ và kiểm thử frontend](15-kien-truc-frontend.md)
+[Mục lục](README.md) · Trước: [Vue, phần 4: Test, Nuxt và nâng cấp dự án cũ](30-vue-4-test-nuxt.md) · Tiếp: [Kiến trúc, công cụ và kiểm thử frontend](32-kien-truc-frontend.md)
