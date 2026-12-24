@@ -374,6 +374,7 @@ Từ Vue 3.5, destructure `defineProps` vẫn giữ reactivity. Tuy vậy `watch
 ## 11. Router và Pinia
 
 **Đặt state ở đâu, xét theo thứ tự:**
+
 1. Có tính ra được từ state khác không? Dùng `computed`.
 2. Có cần chia sẻ link hoặc bấm Back không? Đặt trên **URL**, ví dụ bộ lọc và trang.
 3. Là dữ liệu của server? Dùng lớp server state như TanStack Query, để có cache, chống gọi trùng và làm mới.

@@ -738,6 +738,7 @@ Nhiều tầng cùng retry 3 lần thì số request nhân lên theo cấp số 
 **`pm.max_children`** bị chặn bởi hai phía: RAM dành cho PHP chia cho bộ nhớ mỗi worker, và tổng kết nối DB của mọi máy cộng queue worker phải nhỏ hơn `max_connections`. Thêm máy PHP khi DB đã nghẽn chỉ làm tình hình xấu hơn.
 
 **Thứ tự mở rộng nên theo:**
+
 1. Đo, rồi sửa truy vấn và N+1.
 2. Cache và đưa việc nặng sang queue.
 3. Tăng cỡ máy DB.

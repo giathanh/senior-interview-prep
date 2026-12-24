@@ -256,6 +256,7 @@ echo implode(',', spread_discount([100, 100, 100], 100)), ' ', array_sum(spread_
 Trả lời mỗi câu trong 60–90 giây: định nghĩa, ví dụ bạn đã làm, cái giá.
 
 **Nền tảng**
+
 1. Mảng truyền vào hàm có bị sao chép không? Khi nào?
 2. Vì sao `0 == "a"` đổi kết quả từ PHP 8?
 3. `readonly` khác `private(set)` ở đâu?
@@ -263,6 +264,7 @@ Trả lời mỗi câu trong 60–90 giây: định nghĩa, ví dụ bạn đã 
 5. Vì sao trait không thay được interface?
 
 **Vận hành**
+
 6. FPM báo `server reached pm.max_children`. Bạn làm gì trước khi tăng số này?
 7. Deploy xong vài request vẫn chạy mã cũ. Vì sao?
 8. Worker tăng 2 MB mỗi job. Tìm ở đâu?
@@ -270,6 +272,7 @@ Trả lời mỗi câu trong 60–90 giây: định nghĩa, ví dụ bạn đã 
 10. Một request lỗi trắng trang, không có log. Kiểm tra gì?
 
 **Thiết kế**
+
 11. Khi nào dùng ngoại lệ, khi nào trả kết quả?
 12. DTO, value object và entity khác nhau thế nào?
 13. Bạn đưa kiểu vào dự án PHP 7 không có kiểu ra sao?

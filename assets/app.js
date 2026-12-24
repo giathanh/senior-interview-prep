@@ -1414,10 +1414,11 @@ function route(){
   if(mergedInto[location.hash.slice(1)])history.replaceState(null,'','#'+mergedInto[location.hash.slice(1)])
   const id=location.hash==='#priority'?'p0':location.hash.slice(1)
   if(id==='content')return
+  const page=findStudy(id)
   const note=id.startsWith('note-') && Object.hasOwn(noteIndex,id.slice(5))?id.slice(5):null
   const focusQ=/^q[1-9]\d{0,2}$/.test(id)?document.getElementById(id):null
-  course=note?noteIndex[note].track:TRACKS.find(t=>t.id===id||t.weeks.some(w=>w.id===id))
-  const currentTab=course?TRACKS.indexOf(course)+1:0
+  course=page?null:note?noteIndex[note].track:TRACKS.find(t=>t.id===id||t.weeks.some(w=>w.id===id))
+  const currentTab=page?links.length-1:course?TRACKS.indexOf(course)+1:0
   links.forEach((link,i)=>{
     if(i===currentTab)link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
@@ -1425,15 +1426,22 @@ function route(){
   if(dialog.open)dialog.close()
   $('#help').close()
   $('#quiz').close()
-  $('#quizBar').hidden=!!note
-  $('#practice').hidden=$('#phpNav').hidden=topics.hidden=!!course
-  $('#weeksNav').hidden=weekPick.hidden=!course
+  $('#quizBar').hidden=!!(note||page)
+  $('#practice').hidden=$('#phpNav').hidden=topics.hidden=!!(course||page)
+  $('#weeksNav').hidden=weekPick.hidden=!course&&!page
+  $('#study').hidden=!page
   $('#course').hidden=!course||!!note
   $('#note-view').hidden=!note
   $('.mast').hidden=!!note
-  $('#menuTitle').textContent=course?'Lộ trình học':'Chủ đề'
+  $('#menuTitle').textContent=page?'Tài liệu ôn tập':course?'Lộ trình học':'Chủ đề'
   const fromNote=openNote?.itemId
   openNote=null
+  if(page){
+    links[currentTab].href=studyHash(page)
+    if(study!==page)window.scrollTo(0,0)
+    return showStudy(page,location.hash)
+  }
+  study=null
   window.scrollTo(0,0)
   if(course){
     week=note?noteIndex[note].week:course.weeks.find(w=>w.id===id)||course.weeks.find(w=>w.items.some(i=>!done[i.id]))||course.weeks[0]
@@ -1527,7 +1535,8 @@ $('#readFile').onchange=async e=>{
       const id='q'+(i+1), row=rowById.get(mergedInto[id]||id)
       if(row&&v!=='new'&&row.dataset.state==='new'){save(row,v);n++}
     })
-    if(!course)render()
+    if(study)showStudy(study,location.hash)
+    else if(!course)render()
     $('#notice').textContent='Đã nhập tiến độ của '+n+' câu.'
   }catch{$('#notice').textContent='File không hợp lệ. Hãy chọn file JSON đã xuất từ sổ tay PHP.'}
   e.target.value=''
@@ -1544,6 +1553,7 @@ function exportProgress(){
 }
 $('#export').onclick=exportProgress
 setupJD()
+setupStudy()
 setupPickers()
 route()
 init()

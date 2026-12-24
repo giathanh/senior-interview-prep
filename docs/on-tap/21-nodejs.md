@@ -108,6 +108,7 @@ Với `.pipe()` thường, lỗi ở một đoạn không đóng các đoạn c�
 `AsyncLocalStorage` giữ request ID qua các bước `await`, tương đương `Context` của Laravel.
 
 **Tắt êm khi nhận SIGTERM:**
+
 1. Báo readiness thất bại để load balancer ngừng gửi.
 2. `server.close()` ngừng nhận kết nối mới, chờ request đang chạy.
 3. Đóng consumer, rồi DB và Redis.

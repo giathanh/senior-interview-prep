@@ -536,7 +536,6 @@ pre{font-size:9pt}
 @media(max-width:560px){
   .tracks,:root.glass .tracks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
   .tracks a{grid-column:span 2}
-  .tracks a:nth-child(-n+2){grid-column:span 3}
   :root.glass .tracks a{white-space:normal;line-height:1.15;text-align:center}
   .tracks a{min-height:36px;text-align:center}
   :root.glass .tracks a{min-height:36px}
@@ -641,3 +640,56 @@ pre{font-size:9pt}
 #jdMock output{display:block;color:var(--link);font-weight:600;margin-top:10px}
 .jdScore{max-width:100%;margin-bottom:10px}
 @media(max-width:640px){.jdMeta{gap:6px 12px;font-size:13px}}
+
+/* Tài liệu ôn tập */
+#study{line-height:1.78}
+#study h2{margin:44px 0 12px}
+#study h3{margin:28px 0 8px;font-size:18px}
+#study :is(h2,h3){scroll-margin-top:100px;overflow-wrap:anywhere}
+#study h2.part{margin-top:60px;padding-top:26px;border-top:2px solid var(--accent);font-size:32px}
+#study>:is(p,ul,ol,blockquote,.table){margin:0 0 16px}
+#study li+li{margin-top:6px}
+#study li{overflow-wrap:anywhere}
+#study h2 code,#study h3 code{background:none;padding:0}
+#study blockquote{border-left:3px solid var(--good);padding:10px 15px;background:var(--faint)}
+#study .tasks{list-style:"☐  "}
+#study .table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+#study table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+#study :is(th,td){padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+#study tr:last-child td{border-bottom:0}
+#study thead{background:var(--faint);font-size:14px}
+#study .asks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0}
+#study .asks>*{font-size:14px}
+.ask{font-family:var(--mono);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.ask[data-state=done]{color:var(--good);background:var(--mint)}
+.ask[data-state=done]:before{content:"✓ "}
+.ask[data-state=review]{color:var(--amber);background:var(--amber-wash)}
+.ask[data-state=review]:before{content:"↻ "}
+.docToc{margin:0 0 26px;padding:6px 18px;border:1px solid var(--line);border-radius:14px;background:var(--faint);font-size:15px}
+.docToc summary{padding:8px 0;font-weight:600;list-style:none}
+.docToc ul{list-style:none;padding:0;margin:4px 0 12px;columns:2 260px;column-gap:28px}
+.docToc li{break-inside:avoid;line-height:1.5}
+.docToc li.part{font-weight:650}
+.docToc a{text-decoration:none}
+.docSteps{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.docSteps a{padding:8px 0}
+.docSteps [aria-pressed=true]{color:var(--good);background:var(--mint);border-color:currentColor}
+.docRefs{margin:0 14px 18px 56px;font-size:14px;color:var(--sub)}
+.rail nav .railTitle{margin:22px 0 8px 9px}
+@media(hover:hover){.ask:hover{border-color:currentColor}}
+@media(max-width:740px){
+  .docRefs{margin:0 0 15px}
+  #study h2{margin-top:34px}
+  #study h2.part{font-size:27px}
+  #study table{font-size:14px}
+  #study :is(th,td){padding:8px 10px;min-width:92px}
+  #study :is(th,td):first-child{min-width:0}
+}
+@media print{.docSteps,.docToc{display:none}}
+/* Sáu tab nằm trên một hàng khi đủ rộng. */
+@media(min-width:1180px){
+  .top .frame{gap:clamp(22px,3vw,48px)}
+  .tracks{gap:clamp(16px,2vw,30px)}
+  .tracks a{white-space:nowrap}
+  :root.glass .tracks a{padding:0 14px}
+}
