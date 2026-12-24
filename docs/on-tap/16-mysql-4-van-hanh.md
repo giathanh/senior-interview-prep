@@ -106,6 +106,7 @@ Trước mỗi `ALTER`: đặt `SET lock_wait_timeout = 5` để không chặn c
 - Full hằng ngày cộng binlog liên tục cho phép khôi phục tới từng thời điểm.
 
 **Lỡ chạy `DELETE` thiếu `WHERE`:**
+
 1. Dừng ghi vào bảng, ghi lại thời điểm và vị trí binlog.
 2. Khôi phục bản full sang **máy khác**.
 3. Phát lại binlog tới ngay trước câu lệnh sai.

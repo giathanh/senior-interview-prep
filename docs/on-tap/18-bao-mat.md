@@ -97,6 +97,7 @@ Khi xác minh phải kiểm tra: thuật toán **cố định phía server** (kh
 ## 7. OAuth 2.0 và OpenID Connect
 
 **Authorization Code + PKCE:**
+
 1. Client tạo `code_verifier` ngẫu nhiên, gửi hash của nó (`code_challenge`) khi chuyển người dùng đi đăng nhập.
 2. Người dùng đồng ý, máy chủ ủy quyền trả `code` về `redirect_uri` đã đăng ký.
 3. Client đổi `code` cùng `code_verifier` lấy token. Ai chặn được `code` cũng không đổi được.

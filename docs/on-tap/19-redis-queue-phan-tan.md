@@ -102,6 +102,7 @@ Tiến trình có thể dừng lâu hơn TTL, khóa hết hạn, người khác 
 | Hiệu quả exactly-once | At-least-once + consumer idempotent | Phải thiết kế |
 
 **Làm consumer idempotent:**
+
 1. Bảng inbox với unique `event_id`, ghi **cùng transaction** với tác dụng.
 2. Thao tác tự nhiên idempotent: đặt trạng thái thay vì cộng dồn.
 3. Cập nhật có điều kiện theo phiên bản: bỏ qua sự kiện cũ hơn bản đang có.

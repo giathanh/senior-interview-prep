@@ -161,6 +161,7 @@ console.log(['Đà', 'Dung', 'An'].sort(new Intl.Collator('vi').compare)); // [ 
 **Micro-frontend** giải quyết vấn đề **tổ chức**: nhiều đội phát hành độc lập. Cái giá là bundle trùng, giao diện lệch, gỡ lỗi khó. Trước đó hãy thử monorepo với ranh giới rõ.
 
 **Đưa Vue vào ứng dụng Blade hoặc CakePHP cũ:**
+
 1. Gắn từng "đảo" Vue vào trang server render, truyền dữ liệu ban đầu qua JSON đã escape.
 2. Chuyển theo từng trang có giá trị cao.
 3. Cân nhắc **Inertia** khi muốn trải nghiệm SPA mà vẫn dùng route và controller của Laravel. Chọn API riêng khi có app mobile hoặc bên thứ ba cùng dùng.
