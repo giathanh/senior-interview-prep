@@ -4,6 +4,14 @@ Tài liệu cho vị trí Senior PHP và Vue thiên về backend, nên phần l�
 
 **Cách học một mục:** đọc phần giải thích, đoán kết quả ví dụ trước khi xem comment, rồi trả lời thành tiếng các câu ở dòng **Luyện** trước khi mở lời giải. Các số ở dòng đó dẫn tới bộ câu hỏi có sẵn.
 
+**Đào sâu theo chương** ([mục lục và thứ tự ưu tiên](README.md)):
+
+- HTML và CSS: [HTML, CSS và khả năng tiếp cận](22-html-css.md)
+- JavaScript: [Nền tảng](23-js-1-nen-tang.md) · [Chuyên sâu](24-js-2-chuyen-sau.md) · [Bất đồng bộ và bài viết tay](25-js-3-bai-luyen.md)
+- TypeScript: [TypeScript cho senior](26-typescript.md)
+- Vue: [Component từ đầu](27-vue-1-component.md) · [Chuyên sâu](28-vue-2-chuyen-sau.md) · [Form, bảng và màn hình thật](29-vue-3-form-bang.md) · [Test, Nuxt và nâng cấp dự án cũ](30-vue-4-test-nuxt.md)
+- Trình duyệt và kiến trúc: [Trình duyệt, hiệu năng và bảo mật frontend](31-trinh-duyet-hieu-nang.md) · [Kiến trúc, công cụ và kiểm thử frontend](32-kien-truc-frontend.md)
+
 | Chặng | Mục | Học xong bạn làm được |
 |---|---|---|
 | [1. Cơ bản](#chặng-1-cơ-bản) | 1–6 | Giải thích được HTML, CSS, JavaScript và viết component Vue đúng luồng dữ liệu |

@@ -6,7 +6,7 @@ Mở [**index.html**](index.html) bằng trình duyệt. Trên macOS, có thể 
 
 Ôn Senior PHP/Laravel và Vue, thiên về backend, theo ba mức [P0 · Bắt buộc nắm vững (60)](index.html#p0), [P1 · Nên nắm vững (75)](index.html#p1) và [P2 · Tùy vị trí (73)](index.html#p2). Xem [tiêu chí, nguồn và bảng tra cứu 208 câu](docs/muc-uu-tien.md). Chọn **Chưa học** hoặc **Cần ôn lại** rồi bấm **Luyện từng câu**. Tiến độ dùng chung với bộ 208 câu.
 
-**Tài liệu ôn từ cơ bản tới nâng cao:** [Backend](docs/on-tap/backend.md) (21 mục) và [Frontend](docs/on-tap/frontend.md) (19 mục). Mỗi tài liệu chia ba chặng, có ví dụ và dẫn tới câu hỏi tương ứng trong sổ tay. Nên đọc trước khi luyện câu hỏi.
+**[Tài liệu ôn Backend và Frontend](docs/on-tap/README.md)** gồm hai bản tổng quan đi từ cơ bản tới nâng cao ([Backend](docs/on-tap/backend.md), [Frontend](docs/on-tap/frontend.md)) và 32 chương từ nền tảng tới mức senior, có ví dụ và dẫn tới câu hỏi tương ứng trong sổ tay. Nên đọc trước khi luyện câu hỏi.
 
 1. [PHP & Web](index.html#s1) gồm 208 câu trong 16 chủ đề. [16. AI-assisted Development](index.html#s16) gồm câu 207–210. Trong 40 tình huống theo JD, 26 tình huống trùng nội dung đã được gộp vào câu cũ và 14 tình huống còn lại mang số từ 167 đến 206. Câu 211–229 bổ sung bảo mật, cơ sở dữ liệu, queue, Laravel 11+, WordPress và Doctrine. Câu 230–234 bổ sung Redis, khóa chính InnoDB, session và trả lời bằng tiếng Anh. Số câu không đổi khi gộp, nên số đã gộp không còn trong danh sách nhưng tiến độ và liên kết cũ chuyển sang câu được giữ. [Xem danh sách gộp](docs/muc-uu-tien.md#câu-đã-gộp). Phần [Node.js và TypeScript](index.html#s14) có thêm 8 câu [NestJS](index.html#q151) từ 151 đến 158. [ReactJS](index.html#s15) gồm câu 159–166. Chọn **Tất cả chủ đề** để tìm trên toàn bộ ngân hàng câu hỏi. Nút **?** mở kế hoạch 14 ngày và công cụ chuyển tiến độ.
 2. [System Design](index.html#system-design) gồm 38 mục trong 6 tuần. Mở từng câu để xem gợi ý, câu hỏi tiếp theo và ví dụ liên quan.
@@ -40,7 +40,7 @@ Mỗi lần push lên `main`, [GitHub Actions](.github/workflows/pages.yml) tự
 | [`assets/app.css`](assets/app.css) | Toàn bộ giao diện: theme sáng/tối, hiệu ứng kính và dải màu khi hover. |
 | [`assets/app.js`](assets/app.js) | Mã chạy trang: lọc, tìm kiếm, luyện từng câu, lưu và chuyển tiến độ. |
 | [`assets/prism.js`](assets/prism.js), [`assets/highlight.js`](assets/highlight.js) | PrismJS 1.30.0 (MIT, đóng gói sẵn để dùng offline) và đoạn tô màu mã, đánh số dòng trong ví dụ. |
-| [`docs/on-tap/`](docs/on-tap/backend.md) | Tài liệu ôn Backend và Frontend theo ba chặng, từ cơ bản tới nâng cao. |
+| [`docs/on-tap/`](docs/on-tap/README.md) | Tài liệu ôn Backend (chương 1–21) và Frontend (chương 22–32), kèm hai bản tổng quan và thứ tự ưu tiên. |
 | [Biên bản rà soát](docs/ra-soat-phong-van.md) | Các điểm đã chỉnh, phạm vi kiểm thử và gợi ý cho vòng đánh giá tiếp theo. |
 | [`docs/claude-dev-tuan-1.md`](docs/claude-dev-tuan-1.md) | Tóm tắt chi tiết tuần 1 lộ trình Claude Developer, kèm code mẫu chatbot có streaming |
 | [`docs/claude-dev-tuan-2.md`](docs/claude-dev-tuan-2.md) | Tóm tắt chi tiết tuần 2: tool use, structured outputs, prompt engineering, kèm code mẫu app có 2 tool |

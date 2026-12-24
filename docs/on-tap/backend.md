@@ -4,6 +4,14 @@ Tài liệu cho vị trí Senior PHP và Vue thiên về backend. Đọc theo th
 
 **Cách học một mục:** đọc phần giải thích, tự viết lại ví dụ mà không nhìn, rồi trả lời thành tiếng các câu ở dòng **Luyện** trước khi mở lời giải. Các số ở dòng đó dẫn tới bộ câu hỏi có sẵn.
 
+**Đào sâu theo chương** ([mục lục và thứ tự ưu tiên](README.md)):
+
+- PHP: [Cú pháp, kiểu, chuỗi và mảng](01-php-1-cu-phap.md) · [Lập trình hướng đối tượng](02-php-2-oop.md) · [Lỗi, file, dòng lệnh và gọi mạng](03-php-3-loi-va-io.md) · [Request, session, PDO và bảo mật ở mức ngôn ngữ](04-php-4-web-va-pdo.md) · [Các phiên bản 7.4 đến 8.6 và nâng cấp](05-php-5-phien-ban.md) · [Bên trong PHP và production](06-php-6-ben-trong.md) · [Bài luyện và câu hỏi phỏng vấn](07-php-7-bai-luyen.md)
+- Kiến trúc mã: [OOP, design pattern và kiến trúc mã](08-kien-truc-ma.md)
+- Laravel: [Route, controller, validation, phân quyền](09-laravel-1-http.md) · [Eloquent và migration](10-laravel-2-eloquent.md) · [Queue, sự kiện, cache, test và triển khai](11-laravel-3-queue-van-hanh.md) · [Chuyên sâu, kèm CakePHP](12-laravel-4-chuyen-sau.md)
+- MySQL: [SQL thực hành](13-mysql-1-sql.md) · [Index, thiết kế và NoSQL](14-mysql-2-index-thiet-ke.md) · [Giao dịch và khóa, thực hành hai phiên](15-mysql-3-giao-dich.md) · [Vận hành, sự cố và các tình huống](16-mysql-4-van-hanh.md)
+- API, bảo mật, phân tán, kiểm thử, Node: [Mạng, HTTP và thiết kế API](17-api-http.md) · [Bảo mật ứng dụng](18-bao-mat.md) · [Redis, hàng đợi và hệ phân tán](19-redis-queue-phan-tan.md) · [Kiểm thử và chất lượng mã backend](20-kiem-thu.md) · [Node.js và NestJS cho backend](21-nodejs.md)
+
 | Chặng | Mục | Học xong bạn làm được |
 |---|---|---|
 | [1. Cơ bản](#chặng-1-cơ-bản) | 1–6 | Viết PHP và SQL đúng, giải thích được một request đi qua những đâu |
